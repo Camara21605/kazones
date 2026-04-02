@@ -1,0 +1,154 @@
+{% extends "administrateur/contenu/base_accueil.html" %}
+
+{% load static %}
+
+{% block lien_entete %}
+    <link href="{% static 'administrateur/formations.css' %}" rel="stylesheet">
+{% endblock lien_entete %}
+
+{% block contenu %}
+
+
+   
+ 
+ 
+ 
+        
+
+
+ 
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="container">
+            <h1>Nos Formations Professionnelles</h1>
+            <p class="mt-3">Des programmes adaptés aux réalités du marché.</p>
+        </div>
+    </header>
+
+    <!-- ===== FILTER BAR ===== -->
+    <div class="container">
+        <div class="filter-bar">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="fw-semibold mb-1">Catégorie</label>
+                    <select class="form-select">
+                    <option>Toutes les catégories</option>
+                    <option>Commerce & Marketing</option>
+                    <option>GRH</option>
+                    <option>Microfinance</option>
+                    <option>Top Management</option>
+                    <option>ISO</option>
+                    <option>Entrepreneuriat</option>
+                </select>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="fw-semibold mb-1">Recherche rapide</label>
+                    <input type="text" class="form-control" placeholder="Ex : Leadership, Marketing, ISO…">
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100">
+                    <i class="bi bi-search me-1"></i> Rechercher
+                </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== TRAININGS ===== -->
+    <section class="container py-5">
+
+        <div class="row g-4">
+
+            <!-- 1 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/img_12_1764402650384.jpg" alt="">
+                    <div class="content">
+                        <h5>Commerce & Marketing</h5>
+                        <p>Stratégies marketing, excellence commerciale, relation client.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/img_11_1764402615755.jpg" alt="">
+                    <div class="content">
+                        <h5>Microfinance</h5>
+                        <p>Crédit, risques, gestion opérationnelle des IMF.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/image6.jpg" alt="">
+                    <div class="content">
+                        <h5>GRH & Administration du personnel</h5>
+                        <p>Performance, recrutement, compétences, climat social.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/image5.jpg" alt="">
+                    <div class="content">
+                        <h5>Top Management</h5>
+                        <p>Leadership stratégique, gouvernance et performance.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/image4.jpg" alt="">
+                    <div class="content">
+                        <h5>Certifications ISO</h5>
+                        <p>ISO 9001, 14001, 45001, audit interne, SMQ.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img src="images/image3.jpg" alt="">
+                    <div class="content">
+                        <h5>Entrepreneuriat</h5>
+                        <p>Business model, étude de marché, stratégie de croissance.</p>
+                        <a href="{% url 'formation_detail'%}" class="text-primary fw-bold">Découvrir →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+        <h2>Besoin du catalogue complet de formations ?</h2>
+        <p class="mb-4">Téléchargez notre brochure ou contactez nos équipes.</p>
+        <a href="#" class="btn btn-light btn-lg fw-bold px-4">Télécharger le catalogue</a>
+    </section>
+
+
+
+{% endblock contenu %}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-OZONE | À propos</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+body { font-family: 'Poppins', sans-serif; background: #f7f9fc; color: #333; margin-top: 70px; }
+
+/* HERO */
+.hero {
+    height: 60vh;
+    background: linear-gradient(135deg, rgba(3,16,46,0.8), rgba(0,67,155,0.8)),
+                url('img/about_hero.jpg') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: 1px; animation: fadeInDown 1s ease forwards; }
+.hero p { font-size: 1.5rem; margin-top: 15px; opacity: 0.9; animation: fadeInUp 1.2s ease forwards; }
+
+/* SECTION TITLES */
+.section-title { text-align: center; font-weight: 800; margin-bottom: 50px; color: #002f61; }
+.section-title span { color: #0055c9; }
+
+/* ABOUT CAROUSEL */
+.carousel-item img { border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); object-fit: cover; height: 400px; width: 100%; }
+.carousel-caption { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 15px; }
+
+/* VALUES */
+.value-card { background: #fff; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.4s ease; }
+.value-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.value-card i { font-size: 50px; color: #0055c9; margin-bottom: 15px; transition: transform 0.3s ease; }
+.value-card:hover i { transform: rotate(15deg) scale(1.2); }
+.value-card h5 { font-weight: 700; margin-bottom: 10px; }
+.value-card p { color: #555; }
+
+/* NUMBERS */
+.number-card { background: #0055c9; color: #fff; border-radius: 20px; padding: 40px; text-align: center; transition: all 0.3s ease; }
+.number-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+.number-card h3 { font-size: 2.8rem; font-weight: 800; margin-bottom: 10px; }
+
+/* TEAM */
+.team-card { background: #fff; border-radius: 20px; text-align: center; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+.team-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.team-card img { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; margin-bottom: 20px; transition: transform 0.3s; }
+.team-card:hover img { transform: scale(1.1); }
+
+/* PARTNERS */
+.partner-logo { max-height: 80px; opacity: 0.7; transition: all 0.3s; }
+.partner-logo:hover { opacity: 1; transform: scale(1.1); }
+
+/* CTA */
+.cta-about { background: linear-gradient(135deg,#002f61,#0055c9); color: #fff; padding: 80px 30px; text-align: center; border-radius: 20px; margin-top: 60px; }
+.cta-about h2 { font-weight: 700; margin-bottom: 20px; }
+.cta-about p { font-size: 1.2rem; margin-bottom: 30px; }
+.btn-cta { background: #fff; color: #0055c9; font-weight: 600; padding: 14px 40px; border-radius: 12px; transition: all 0.3s ease; }
+.btn-cta:hover { background: #e6e6e6; color: #002f61; }
+
+footer { background: #0b0b0c; padding: 50px 0; color: white; text-align: center; margin-top: 60px; }
+
+@keyframes fadeInDown {0%{opacity:0; transform:translateY(-30px);}100%{opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp {0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+<div class="container">
+<a class="navbar-brand fw-bold fs-4" href="home.html"><span class="text-primary">K-OZONE</span></a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto fw-semibold">
+<li class="nav-item"><a href="home.html" class="nav-link">Accueil</a></li>
+<li class="nav-item"><a href="formations.html" class="nav-link">Formations</a></li>
+<li class="nav-item"><a href="jobs.html" class="nav-link">Recrutement</a></li>
+<li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+<li class="nav-item"><a href="about.html" class="nav-link active text-primary">À propos</a></li>
+<li class="nav-item"><a href="contact.html" class="btn btn-primary text-white ms-2 px-3">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="container text-center">
+<h1 class="animate__animated animate__fadeInDown">Découvrez K-OZONE</h1>
+<p class="animate__animated animate__fadeInUp">L’entreprise qui connecte les talents aux meilleures opportunités professionnelles</p>
+</div>
+</header>
+
+<!-- ABOUT & MISSION SLIDER -->
+<section class="about-section container py-5">
+<h2 class="section-title animate__animated animate__fadeInUp">Notre <span>Mission & Vision</span></h2>
+<div id="missionCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="image.jpeg?text=Mission+1" class="d-block w-100" alt="Mission 1">
+      <div class="carousel-caption d-none d-md-block">
+        <p>K-OZONE accompagne les talents depuis 2015 avec un suivi personnalisé.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="image.jpeg?text=Mission+2" class="d-block w-100" alt="Mission 2">
+      <div class="carousel-caption d-none d-md-block">
+        <p>Nous visons l’excellence dans la formation et le recrutement professionnel.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="image.jpeg?text=Mission+3" class="d-block w-100" alt="Mission 3">
+      <div class="carousel-caption d-none d-md-block">
+        <p>Innovation et fiabilité au service des talents et entreprises.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="image.jpeg?text=Mission+4" class="d-block w-100" alt="Mission 4">
+      <div class="carousel-caption d-none d-md-block">
+        <p>Créer un impact positif sur le marché de l’emploi guinéen et régional.</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#missionCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Précédent</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#missionCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Suivant</span>
+  </button>
+</div>
+</section>
+
+<!-- NUMBERS -->
+<section class="container py-5">
+<div class="row g-4 text-center">
+<div class="col-md-3 animate__animated animate__fadeInUp animate__delay-1s">
+<div class="number-card"><h3>500+</h3><p>Candidats accompagnés</p></div>
+</div>
+<div class="col-md-3 animate__animated animate__fadeInUp animate__delay-2s">
+<div class="number-card"><h3>200+</h3><p>Entreprises partenaires</p></div>
+</div>
+<div class="col-md-3 animate__animated animate__fadeInUp animate__delay-3s">
+<div class="number-card"><h3>50+</h3><p>Formations dispensées</p></div>
+</div>
+<div class="col-md-3 animate__animated animate__fadeInUp animate__delay-4s">
+<div class="number-card"><h3>10</h3><p>Ans d’expérience</p></div>
+</div>
+</div>
+</section>
+
+<!-- VALUES -->
+<section class="container py-5">
+<h2 class="section-title animate__animated animate__fadeInUp">Nos <span>Valeurs</span></h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="value-card animate__animated animate__fadeInUp animate__delay-1s">
+<i class="bi bi-people-fill"></i>
+<h5>Professionnalisme</h5>
+<p>Excellence et rigueur dans tous nos services</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="value-card animate__animated animate__fadeInUp animate__delay-2s">
+<i class="bi bi-lightning-fill"></i>
+<h5>Innovation</h5>
+<p>Solutions modernes pour accompagner nos talents</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="value-card animate__animated animate__fadeInUp animate__delay-3s">
+<i class="bi bi-shield-check"></i>
+<h5>Fiabilité</h5>
+<p>Services et offres vérifiés pour garantir la qualité</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="container py-5">
+<h2 class="section-title animate__animated animate__fadeInUp">Notre <span>Équipe</span></h2>
+<div class="row g-4 justify-content-center">
+<div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+<div class="team-card">
+<img src="image.jpeg" alt="CEO">
+<h5>Fatoumata Diallo</h5>
+<p>Directrice Générale</p>
+<p>Fondatrice de K-OZONE, experte en gestion des talents et développement professionnel.</p>
+</div>
+</div>
+<div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+<div class="team-card">
+<img src="image.jpeg" alt="RH Manager">
+<h5>Abdoulaye Camara</h5>
+<p>Responsable RH</p>
+<p>Supervise le recrutement et le suivi des talents pour garantir la satisfaction client.</p>
+</div>
+</div>
+<div class="col-md-4 animate__animated animate__fadeInUp animate__delay-3s">
+<div class="team-card">
+<img src="image.jpeg" alt="CTO">
+<h5>Moussa Keita</h5>
+<p>Directeur Technique</p>
+<p>En charge des solutions numériques, plateformes et innovations technologiques.</p>
+</div>
+</div>
+<div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+<div class="team-card">
+<img src="image.jpeg" alt="RH Manager">
+<h5>Abdoulaye Camara</h5>
+<p>Responsable RH</p>
+<p>Supervise le recrutement et le suivi des talents pour garantir la satisfaction client.</p>
+</div>
+</div>
+<div class="col-md-4 animate__animated animate__fadeInUp animate__delay-3s">
+<div class="team-card">
+<img src="image.jpeg" alt="CTO">
+<h5>Moussa Keita</h5>
+<p>Directeur Technique</p>
+<p>En charge des solutions numériques, plateformes et innovations technologiques.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PARTNERS -->
+<section class="container py-5 text-center">
+<h2 class="section-title animate__animated animate__fadeInUp">Nos <span>Partenaires</span></h2>
+<div class="d-flex flex-wrap justify-content-center align-items-center gap-4 mt-4">
+<img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-1s">
+<img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-2s">
+<img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-3s">
+<img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-4s">
+</div>
+</section>
+
+<!-- CTA -->
+<section class="container cta-about">
+<h2>Rejoignez K-OZONE dès maintenant</h2>
+<p>Contactez-nous pour découvrir nos services, formations et opportunités de carrière.</p>
+<a href="contact.html" class="btn btn-cta">Nous contacter</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p class="fw-bold">K-OZONE</p>
+<p>Ratoma, Nongo Tadi – Conakry, Guinée</p>
+<p>(+224) 669 074 611 — contactkozone01@gmail.com</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

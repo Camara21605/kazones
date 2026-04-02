@@ -1,0 +1,241 @@
+{% load static %}
+
+<main class="main">
+  <div class="container-fluid">
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center gap-3">
+          <i class="bi bi-building fs-2 text-primary"></i>
+          <div>
+            <h6 class="mb-0">Entreprises</h6>
+            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center gap-3">
+          <i class="bi bi-people-fill fs-2 text-success"></i>
+          <div>
+            <h6 class="mb-0">Responsables</h6>
+            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center gap-3">
+          <i class="bi bi-telephone-fill fs-2 text-warning"></i>
+          <div>
+            <h6 class="mb-0">Téléphones</h6>
+            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="kpi-card d-flex align-items-center gap-3">
+          <i class="bi bi-envelope-fill fs-2 text-info"></i>
+          <div>
+            <h6 class="mb-0">Emails</h6>
+            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Liste des entreprises</h5>
+
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEntrepriseModal">
+          <i class="bi bi-plus-circle"></i> Ajouter
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Logo</th>
+              <th>Nom entreprise</th>
+              <th>Responsable</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for entreprise in entreprises %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+
+              <td>
+                <img 
+                  src="{% if entreprise.profil %}{{ entreprise.profil.url }}{% else %}{% static 'images/default-logo.png' %}{% endif %}" 
+                  width="45" height="45"
+                  class="rounded shadow-sm"
+                >
+              </td>
+
+              <!-- Nom entreprise -->
+              <td>{{ entreprise.nom }}</td>
+
+              <!-- Responsable -->
+              <td>{{ entreprise.prenom }}</td>
+
+              <td>{{ entreprise.email }}</td>
+              <td>{{ entreprise.telephone }}</td>
+
+              <td class="text-center">
+                <button class="btn btn-warning btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editEntrepriseModal{{ entreprise.id }}">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+
+                <a href="{% url 'supprimer_entreprise' entreprise.id %}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer cette entreprise ?')">
+                  <i class="bi bi-trash-fill"></i>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="7" class="text-center text-muted">
+                Aucune entreprise trouvée
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+
+          {% if entreprises.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ entreprises.previous_page_number }}">Précédent</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled">
+              <span class="page-link">Précédent</span>
+            </li>
+          {% endif %}
+
+          {% for num in entreprises.paginator.page_range %}
+            <li class="page-item {% if entreprises.number == num %}active{% endif %}">
+              <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+          {% endfor %}
+
+          {% if entreprises.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ entreprises.next_page_number }}">Suivant</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled">
+              <span class="page-link">Suivant</span>
+            </li>
+          {% endif %}
+
+        </ul>
+      </nav>
+    </div>
+  </div>
+</main>
+
+
+<!-- ================= MODAL AJOUT ================= -->
+<div class="modal fade" id="addEntrepriseModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Ajouter une entreprise</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form method="POST" action="{% url 'ajouter_entreprise' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <input name="nom" class="form-control" placeholder="Nom entreprise" required>
+            </div>
+
+            <div class="col-md-6">
+              <input name="prenom" class="form-control" placeholder="Prénom responsable" required>
+            </div>
+
+            <div class="col-md-6">
+              <input name="email" type="email" class="form-control" placeholder="Email" required>
+            </div>
+
+            <div class="col-md-6">
+              <input name="telephone" class="form-control" placeholder="Téléphone" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="password" name="password" class="form-control" placeholder="Mot de passe" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="password" name="password2" class="form-control" placeholder="Confirmer mot de passe" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="file" name="profil" class="form-control">
+            </div>
+
+            <div class="col-12 text-end">
+              <button class="btn btn-primary">Ajouter</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= MODALS EDIT ================= -->
+{% for entreprise in entreprises %}
+<div class="modal fade" id="editEntrepriseModal{{ entreprise.id }}" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header">
+        <h5>Modifier Entreprise</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form method="POST" action="{% url 'modifier_entreprise' entreprise.id %}">
+          {% csrf_token %}
+
+          <input name="nom" value="{{ entreprise.nom }}" class="form-control mb-2">
+          <input name="prenom" value="{{ entreprise.prenom }}" class="form-control mb-2">
+          <input name="email" value="{{ entreprise.email }}" class="form-control mb-2">
+          <input name="telephone" value="{{ entreprise.telephone }}" class="form-control mb-2">
+
+          <button class="btn btn-primary">Modifier</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endfor %}

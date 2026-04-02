@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact • K-OZONE</title>
+<meta name="description" content="Contactez K-OZONE — solutions RH, recrutement, formations et services. Bureaux : Conakry (Hamdallaye). Téléphone, email et formulaire sécurisé." />
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<style>
+  /* ===========================
+     Design System — K-OZONE (Ultra Pro)
+     =========================== */
+  :root{
+    --bg: #f6f9ff;
+    --glass: rgba(255,255,255,0.78);
+    --muted: #6b7280;
+    --brand-500: #0057d9;
+    --brand-600: #0046b0;
+    --accent: #3b86ff;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-lg: 0 20px 50px rgba(3,16,46,0.12);
+    --shadow-md: 0 12px 30px rgba(3,16,46,0.08);
+    --smooth: 300ms cubic-bezier(.2,.9,.2,1);
+  }
+
+  /* Base */
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 400px at 10% 0%, rgba(59,134,255,0.04), transparent),
+                linear-gradient(180deg,#f7fbff 0%, #eef6ff 100%);
+    color: #0b1724;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-top:86px; /* navbar */
+    line-height:1.45;
+  }
+
+  a{ color:var(--brand-500); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  /* NAVBAR (glass + shadow) */
+  .navbar{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+    border-bottom: 1px solid rgba(8,20,40,0.04);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(4,12,32,0.06);
+  }
+  .navbar-brand{ font-weight:800; color:var(--brand-600); letter-spacing:.3px; }
+  .nav-link{ color: rgba(11,20,35,0.85); font-weight:600; padding:.55rem .7rem; border-radius:8px; }
+  .nav-link:hover, .nav-link:focus{ background: rgba(59,134,255,0.06); color:var(--brand-600); }
+  .btn-contact{ background:linear-gradient(90deg,var(--brand-500),var(--accent)); color:#fff; border-radius:10px; padding:.45rem .9rem; font-weight:700; box-shadow: 0 8px 26px rgba(59,134,255,0.12); }
+
+  /* HERO (SVG + subtle motion) */
+  .hero {
+    display:flex;
+    gap:28px;
+    align-items:center;
+    justify-content:space-between;
+    padding:64px;
+    border-radius:20px;
+    background: linear-gradient(120deg, rgba(0,87,217,0.95), rgba(0,47,120,0.92));
+    color:white;
+    box-shadow: var(--shadow-lg);
+    overflow:hidden;
+    position:relative;
+  }
+  .hero .content { max-width:720px; }
+  .hero .eyebrow{ display:inline-block; background:rgba(255,255,255,0.08); padding:7px 12px; border-radius:10px; font-weight:600; font-size:.95rem; }
+  .hero h1{ font-size:clamp(1.6rem, 3.2vw, 2.6rem); margin:.6rem 0 0; font-weight:800; line-height:1.02; letter-spacing:-.6px; }
+  .hero p.lead{ margin-top:12px; opacity:.95; font-size:1.05rem; color:rgba(255,255,255,0.92); }
+
+  /* decorative floating circles */
+  .hero .shape{
+    position:absolute; right:-60px; bottom:-60px; width:360px; height:360px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), transparent 30%);
+    filter: blur(20px); transform:rotate(15deg); opacity:.85;
+  }
+
+  /* Section spacing */
+  .container { max-width:1150px; }
+
+  /* Card styles */
+  .card-pro{
+    background: var(--glass);
+    border-radius: var(--radius-lg);
+    padding:22px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(8,20,40,0.04);
+    transition: transform var(--smooth), box-shadow var(--smooth);
+  }
+  .card-pro:hover{ transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+  .badge-ico{
+    width:64px; height:64px; display:inline-grid; place-items:center; border-radius:12px;
+    color:white; font-size:24px; margin-bottom:10px;
+    background: linear-gradient(180deg,var(--brand-500),var(--brand-700));
+    box-shadow: 0 8px 26px rgba(3,16,46,0.12);
+  }
+
+  /* Form panel */
+  .panel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,252,255,0.98));
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 16px 48px rgba(8,20,40,0.06);
+    border: 1px solid rgba(8,20,40,0.03);
+  }
+  .form-control, .form-select {
+    border-radius:10px; padding:12px 14px; border:1px solid rgba(11,20,35,0.06);
+    transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--brand-500);
+    box-shadow: 0 8px 30px rgba(3,16,46,0.08);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .btn-primary{
+    background: linear-gradient(90deg,var(--brand-500),var(--accent));
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight:700;
+    box-shadow: 0 12px 36px rgba(3,16,46,0.08);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 18px 46px rgba(3,16,46,0.12); }
+
+  /* Map */
+  .map-panel {
+    border-radius: 12px; overflow:hidden; min-height:420px; border:1px solid rgba(8,20,40,0.03);
+    box-shadow: 0 14px 40px rgba(8,20,40,0.06); position:relative;
+  }
+  .map-pin {
+    position:absolute; top:14px; left:14px; z-index:12;
+    background: #fff; padding:10px 14px; border-radius:12px; box-shadow: 0 10px 30px rgba(3,16,46,0.08);
+    font-weight:700; font-size:.95rem;
+  }
+  .map-panel iframe{ width:100%; height:100%; border:0; display:block; }
+
+  /* Quick cards */
+  .quick { background:#fff; border-radius:12px; padding:12px; box-shadow: var(--shadow-md); border:1px solid rgba(8,20,40,0.03); }
+
+  /* Footer */
+  footer{ background: linear-gradient(180deg,#04102b,#071227); color: #cbd5e1; padding:44px 0 24px; margin-top:34px; }
+  .footer-brand{ font-weight:800; color:#fff; font-size:1.05rem; }
+  .footer-links a{ color: #cbd5e1; display:block; margin:7px 0; }
+  .footer-links a:hover{ color:#fff; text-decoration:none; }
+
+  /* Accessibility focus */
+  a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 3px solid rgba(0,87,217,0.12);
+    outline-offset: 2px;
+  }
+
+  /* Small screens */
+  @media (max-width: 991px){
+    .hero{ padding:38px 20px; border-radius:12px; display:block; text-align:left; }
+    .hero .shape{ display:none; }
+    body{ padding-top:86px; }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    * { transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" aria-label="Navigation principale">
+  <div class="container">
+    <a class="navbar-brand" href="home.html" aria-label="K-OZONE accueil">
+      <img src="img/logo.png" alt="K-OZONE" style="height:36px; vertical-align:middle; margin-right:8px;">
+      K-OZONE
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Afficher le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="home.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="formations.html">Formations</a></li>
+        <li class="nav-item"><a class="nav-link" href="jobs.html">Recrutement</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-contact" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" role="region" aria-labelledby="contact-hero-title" data-aos="fade-up">
+    <div class="content">
+      <span class="eyebrow">Nous répondons sous 24–48h</span>
+      <h1 id="contact-hero-title">Contactez K-OZONE — Conakry (Hamdallaye) & services régionaux</h1>
+      <p class="lead">Pour candidatures, formations, partenariats ou besoins RH : contactez notre équipe dédiée ou laissez-nous un message. Nous garantissons confidentialité et suivi professionnel.</p>
+    </div>
+
+    <!-- decorative -->
+    <div class="shape" aria-hidden="true"></div>
+  </section>
+
+  <!-- CONTACT CARDS -->
+  <section class="mt-5" aria-label="Informations de contact">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-telephone-fill"></i></div>
+          <h5 class="mt-3 mb-1">Assistance téléphonique</h5>
+          <p class="muted mb-1"><a href="tel:+224669074611">(+224) 669 074 611</a></p>
+          <p class="muted">Lun–Ven • 08:00 – 18:00</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="140">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-envelope-fill"></i></div>
+          <h5 class="mt-3 mb-1">Email & support</h5>
+          <p class="muted mb-1"><a href="mailto:contactkozone01@gmail.com">contactkozone01@gmail.com</a></p>
+          <p class="muted">Support : support@k-ozone.com</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5 class="mt-3 mb-1">Bureaux</h5>
+          <p class="muted mb-0">Hamdallaye — Conakry</p>
+          <small class="muted d-block mt-2">Planifiez une visite à l’avance.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM + MAP -->
+  <section class="row g-4 align-items-stretch my-5">
+    <!-- Form -->
+    <div class="col-lg-6" data-aos="fade-right">
+      <div class="panel">
+        <div class="d-flex align-items-start justify-content-between mb-3">
+          <div>
+            <h4 class="mb-1">Envoyez-nous un message</h4>
+            <p class="muted mb-0">Notre équipe vous répondra sous 24–48 heures. Champs marqués d’une * obligatoires.</p>
+          </div>
+          <div class="text-end">
+            <small class="muted">Confidentiel & sécurisé</small>
+          </div>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="fullname" class="form-label">Nom complet *</label>
+              <input id="fullname" name="fullname" type="text" class="form-control" required autocomplete="name" aria-required="true">
+              <div class="invalid-feedback">Veuillez indiquer votre nom.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Téléphone</label>
+              <input id="phone" name="phone" type="tel" class="form-control" placeholder="+224 6X XX XX XX" autocomplete="tel">
+            </div>
+
+            <div class="col-12">
+              <label for="email" class="form-label">Email *</label>
+              <input id="email" name="email" type="email" class="form-control" required autocomplete="email">
+              <div class="invalid-feedback">Veuillez saisir une adresse email valide.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="subject" class="form-label">Objet *</label>
+              <select id="subject" name="subject" class="form-select" required>
+                <option value="">Choisir…</option>
+                <option>Demande d'information</option>
+                <option>Partenariat</option>
+                <option>Support technique</option>
+                <option>Recrutement / Candidature</option>
+              </select>
+              <div class="invalid-feedback">Sélectionnez un sujet.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="message" class="form-label">Message *</label>
+              <textarea id="message" name="message" rows="6" class="form-control" required></textarea>
+              <div class="invalid-feedback">Le message est requis.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Joindre un fichier (CV, doc) — facultatif</label>
+              <input id="file" name="file" type="file" class="form-control" accept=".pdf,.doc,.docx,.jpg,.png">
+            </div>
+
+            <div class="col-12 d-flex gap-2 align-items-start">
+              <input id="consent" name="consent" type="checkbox" class="form-check-input mt-1" required>
+              <label for="consent" class="muted">J'accepte que K-OZONE utilise ces informations pour me recontacter (voir <a href="privacy.html">politique de confidentialité</a>).</label>
+              <div class="invalid-feedback">Vous devez accepter pour continuer.</div>
+            </div>
+
+            <div class="col-12">
+              <button id="submitBtn" class="btn btn-primary w-100" type="submit" aria-live="polite">
+                <span class="btn-text">Envoyer le message</span>
+                <span class="spinner-border spinner-border-sm text-white ms-2 d-none btn-spinner" role="status" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="col-12">
+              <div id="formAlert" class="alert d-none mt-3" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map & Info -->
+    <div class="col-lg-6" data-aos="fade-left">
+      <div class="map-panel">
+        <div class="map-pin">Hamdallaye — Conakry</div>
+        <!-- Google Maps embed focused on Hamdallaye, Conakry -->
+        <iframe loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15729.123456789012!2d-13.622000!3d9.566800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf0afdfcbe5e007%3A0x7dc2f6e3c41b8b6e!2sHamdallaye%2C%20Conakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2sfr!4v1700000000000"
+          referrerpolicy="no-referrer-when-downgrade" aria-label="Carte — Hamdallaye, Conakry"></iframe>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-clock"></i></div>
+            <div>
+              <h6 class="mb-1">Horaires</h6>
+              <p class="muted mb-0">Lundi – Vendredi : 08:00 – 18:00 • Samedi sur RDV</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-people"></i></div>
+            <div>
+              <h6 class="mb-1">Réseaux</h6>
+              <p class="muted mb-0">Suivez-nous : 
+                <a href="#" aria-label="Facebook" class="ms-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn" class="ms-2"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram" class="ms-2"><i class="fab fa-instagram"></i></a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-question-circle"></i></div>
+            <div>
+              <h6 class="mb-1">FAQ rapide</h6>
+              <p class="muted mb-0">Consultez notre <a href="faq.html">FAQ</a> pour les questions fréquentes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA / Newsletter -->
+  <section class="mt-5">
+    <div class="card-pro d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 p-4" data-aos="zoom-in">
+      <div>
+        <h5 class="mb-1">Recevez nos offres & actualités</h5>
+        <p class="muted mb-0">Abonnez-vous pour recevoir les offres d'emploi, formations et événements.</p>
+      </div>
+
+      <form id="newsletterForm" class="d-flex gap-2 align-items-center" style="max-width:520px;">
+        <label for="newsletterEmail" class="visually-hidden">Email</label>
+        <input id="newsletterEmail" type="email" class="form-control" placeholder="votre.email@domaine.com" required>
+        <button class="btn btn-primary" type="submit">S'abonner</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="footer-brand">K-OZONE</div>
+        <p class="muted mt-2">Solutions numériques, recrutement, formations et consulting RH — accompagnement des talents et entreprises en Guinée et région.</p>
+        <p class="muted mb-0"><strong>Tél :</strong> <a href="tel:+224669074611">(+224) 669 074 611</a></p>
+        <p class="muted"><strong>Email :</strong> <a href="mailto:contactkozone01@gmail.com">contactkozone01@gmail.com</a></p>
+      </div>
+
+      <div class="col-md-2">
+        <h6 class="text-white">Liens</h6>
+        <div class="footer-links mt-3">
+          <a href="home.html">Accueil</a>
+          <a href="services.html">Services</a>
+          <a href="jobs.html">Recrutement</a>
+          <a href="about.html">À propos</a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <h6 class="text-white">Adresse</h6>
+        <p class="muted mt-3">Hamdallaye<br>Conakry — Guinée</p>
+        <a href="contact.html" class="btn btn-outline-light btn-sm mt-2">Planifier une visite</a>
+      </div>
+
+      <div class="col-md-3">
+        <h6 class="text-white">Suivez-nous</h6>
+        <div class="mt-3 d-flex gap-2">
+          <a class="btn btn-light btn-sm rounded-circle" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="btn btn-light btn-sm rounded-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a class="btn btn-light btn-sm rounded-circle" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom text-center mt-4 pt-3 border-top border-secondary">
+      <small class="muted">© <span id="year"></span> K-OZONE. Tous droits réservés. <a href="privacy.html">Politique de confidentialité</a> • <a href="terms.html">CGU</a></small>
+    </div>
+  </div>
+</footer>
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"K-OZONE",
+  "url":"https://www.k-ozone.com",
+  "logo":"https://www.k-ozone.com/img/logo.png",
+  "contactPoint":[{"@type":"ContactPoint","telephone":"+224669074611","contactType":"customer service","areaServed":"GN"}]
+}
+</script>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+  // Init AOS
+  AOS.init({ duration: 700, once: true });
+
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form handling (client-side)
+  (function(){
+    const form = document.getElementById('contactForm');
+    const alertBox = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // HTML5 validation
+      if(!form.checkValidity()){
+        form.classList.add('was-validated');
+        // focus first invalid
+        const invalid = form.querySelector(':invalid');
+        if(invalid) invalid.focus();
+        return;
+      }
+
+      // Visual spinner
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').textContent = 'Envoi en cours…';
+      submitBtn.querySelector('.btn-spinner').classList.remove('d-none');
+
+      // Simulated async submit — REPLACE with real fetch to your backend
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.btn-text').textContent = 'Envoyer le message';
+        submitBtn.querySelector('.btn-spinner').classList.add('d-none');
+
+        form.reset();
+        form.classList.remove('was-validated');
+
+        alertBox.className = 'alert alert-success mt-3';
+        alertBox.textContent = 'Merci — votre message a bien été envoyé. Nous vous répondrons sous 24–48h.';
+        alertBox.focus();
+      }, 1200);
+    });
+  })();
+
+  // Newsletter UX
+  document.getElementById('newsletterForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    const mail = document.getElementById('newsletterEmail');
+    if(!mail || !mail.checkValidity()){
+      mail?.classList.add('is-invalid');
+      return;
+    }
+    mail.classList.remove('is-invalid');
+    // quick toast
+    const t = document.createElement('div');
+    t.className = 'position-fixed bottom-0 end-0 p-3';
+    t.style.zIndex = 10800;
+    t.innerHTML = '<div class="toast show"><div class="toast-body">Merci ! Vous êtes abonné·e à la newsletter.</div></div>';
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(), 3000);
+    mail.value='';
+  });
+</script>
+</body>
+</html>

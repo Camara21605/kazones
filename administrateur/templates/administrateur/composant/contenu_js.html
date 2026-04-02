@@ -1,0 +1,338 @@
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+AOS.init({duration:600, once:true});
+
+/* --------- Demo dataset (replace with server data) --------- */
+const MESSAGES = [
+  {id:1, nome:"John Doe", email:"john@example.com", subject:"Demande d'information", body:"Bonjour, je souhaite en savoir plus sur vos formations.", date:"2025-12-04 09:20", read:false, attachment:null},
+  {id:2, nome:"Aissatou Camara", email:"aissatou@example.com", subject:"Inscription formation", body:"Bonjour, je veux m'inscrire à la formation GRH.", date:"2025-12-03 14:05", read:true, attachment:null},
+  {id:3, nome:"Ousmane Barry", email:"ousmane@example.com", subject:"Partenariat", body:"Proposition de partenariat B2B.", date:"2025-11-28 10:12", read:false, attachment:{name:"proposal.pdf", url:"#"}},
+];
+
+/* --------- State / Pagination --------- */
+let state = {
+  messages: [...MESSAGES], // clone
+  query: "",
+  status:"", // "", "lu", "nonlu"
+  order:"recent",
+  page:1,
+  pageSize:10
+};
+
+/* --------- Helpers DOM --------- */
+const tbody = document.getElementById("messagesTbody");
+const totalCountEl = document.getElementById("totalCount");
+const notifCountEl = document.getElementById("notifCount");
+const bellIcon = document.getElementById("bellIcon");
+
+/* Render list according to state */
+function render(){
+  // filters
+  let list = state.messages.filter(m=>{
+    const q = state.query.trim().toLowerCase();
+    if(q){
+      if(!(m.nome.toLowerCase().includes(q) || m.email.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.body.toLowerCase().includes(q))) return false;
+    }
+    if(state.status === "nonlu" && m.read) return false;
+    if(state.status === "lu" && !m.read) return false;
+    return true;
+  });
+
+  // order
+  list.sort((a,b)=>{
+    const da = new Date(a.date), db = new Date(b.date);
+    return state.order === "recent" ? db - da : da - db;
+  });
+
+  // pagination
+  const total = list.length;
+  const pageSize = state.pageSize;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  if(state.page > pageCount) state.page = pageCount;
+  const start = (state.page-1)*pageSize;
+  const pageItems = list.slice(start, start + pageSize);
+
+  // fill table
+  tbody.innerHTML = "";
+  pageItems.forEach(m=>{
+    const tr = document.createElement("tr");
+    tr.className = "message-row";
+    tr.dataset.id = m.id;
+    // click row => open view modal
+    tr.addEventListener("click", ()=> openViewModal(m.id) );
+
+    tr.innerHTML = `
+      <td>${m.read ? '<span class="badge badge-read">Lu</span>' : '<span class="badge badge-unread">Non lu</span>'}</td>
+      <td>${escapeHtml(m.nome)}<br><small class="text-muted">${escapeHtml(m.email)}</small></td>
+      <td>${escapeHtml(m.subject)}</td>
+      <td>${escapeHtml(m.date)}</td>
+      <td>
+        <button class="btn btn-sm btn-primary me-1" data-id="${m.id}" title="Répondre"><i class="bi bi-reply"></i></button>
+        <button class="btn btn-sm btn-danger" data-id="${m.id}" title="Supprimer"><i class="bi bi-trash"></i></button>
+      </td>
+    `;
+    // action buttons stopPropagation and attach handlers
+    const replyBtn = tr.querySelector('.btn-primary');
+    replyBtn.addEventListener('click', e=>{
+      e.stopPropagation();
+      openReplyModal(m.id);
+    });
+    const delBtn = tr.querySelector('.btn-danger');
+    delBtn.addEventListener('click', e=>{
+      e.stopPropagation();
+      if(confirm("Supprimer ce message ?")) {
+        deleteMessage(m.id);
+      }
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  totalCountEl.textContent = total;
+
+  renderPagination(pageCount);
+
+  // notif badge = count of unread overall
+  const unread = state.messages.filter(x=>!x.read).length;
+  if(unread>0){
+    notifCountEl.style.display = "inline-flex";
+    notifCountEl.textContent = unread;
+  } else {
+    notifCountEl.style.display = "none";
+  }
+}
+
+/* escape to avoid injection in demo */
+function escapeHtml(s){ return (s+"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+/* pagination renderer */
+function renderPagination(pageCount){
+  const ul = document.getElementById("pagination");
+  ul.innerHTML = "";
+  const createLi = (label, p, disabled=false, active=false)=>{
+    const li = document.createElement("li"); li.className = "page-item" + (disabled?" disabled":"") + (active?" active":"");
+    const a = document.createElement("a"); a.className = "page-link"; a.href="#"; a.textContent = label;
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      if(disabled) return;
+      state.page = p;
+      render();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    li.appendChild(a); return li;
+  };
+  ul.appendChild(createLi("Préc.", Math.max(1,state.page-1), state.page===1));
+  // show up to 7 pages with current in middle
+  let start = Math.max(1, state.page - 3);
+  let end = Math.min(pageCount, start + 6);
+  if(end - start < 6) start = Math.max(1, end - 6);
+  for(let i=start;i<=end;i++){
+    ul.appendChild(createLi(i, i, false, i===state.page));
+  }
+  ul.appendChild(createLi("Suiv.", Math.min(pageCount,state.page+1), state.page===pageCount));
+}
+
+/* delete */
+function deleteMessage(id){
+  state.messages = state.messages.filter(m=>m.id !== id);
+  render();
+}
+
+/* open view modal */
+function openViewModal(id){
+  const m = state.messages.find(x=>x.id===id);
+  if(!m) return;
+  // mark read
+  if(!m.read){
+    m.read = true;
+  }
+  // fill modal
+  document.getElementById("view_subject").textContent = "Message — " + m.subject;
+  document.getElementById("view_from").textContent = m.nome;
+  document.getElementById("view_email").textContent = m.email;
+  document.getElementById("view_date").textContent = m.date;
+  document.getElementById("view_body").textContent = m.body;
+  const att = document.getElementById("view_attachment");
+  att.innerHTML = "";
+  if(m.attachment){
+    att.innerHTML = `<div><strong>Pièce jointe :</strong> <a href="${m.attachment.url}" target="_blank">${m.attachment.name}</a></div>`;
+  }
+  // show mark-unread button only if it was previously read
+  document.getElementById("btnMarkUnread").style.display = m.read ? "" : "none";
+  // store current id on modal for reply action
+  document.getElementById("viewMessageModal").dataset.currentId = id;
+
+  // refresh table & notif
+  render();
+
+  // show modal
+  const vm = new bootstrap.Modal(document.getElementById("viewMessageModal"));
+  vm.show();
+}
+
+/* open reply modal prefilling */
+function openReplyModal(id){
+  const m = state.messages.find(x=>x.id===id);
+  if(!m) return;
+  // set reply form fields
+  document.getElementById("reply_to").value = m.email;
+  document.getElementById("reply_subject").value = "Re: " + m.subject;
+  document.getElementById("reply_body").value = `Bonjour ${m.nome},\n\n`; // starter
+  // show modal
+  const r = new bootstrap.Modal(document.getElementById("replyModal"));
+  r.show();
+}
+
+/* mark unread from view */
+document.getElementById("btnMarkUnread").addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById("viewMessageModal").dataset.currentId || 0);
+  const m = state.messages.find(x=>x.id===id);
+  if(m){ m.read = false; render(); }
+  // hide view modal
+  bootstrap.Modal.getInstance(document.getElementById("viewMessageModal")).hide();
+});
+
+/* reply form submit (demo) */
+document.getElementById("replyForm").addEventListener('submit', e=>{
+  e.preventDefault();
+  // in real app: send via AJAX / server
+  alert("Réponse envoyée (demo).");
+  bootstrap.Modal.getInstance(document.getElementById("replyModal")).hide();
+});
+
+/* private message form with file preview */
+document.getElementById("private_file").addEventListener('change', function(){
+  const f = this.files[0];
+  const preview = document.getElementById("privatePreview");
+  const nameEl = document.getElementById("privatePreviewName");
+  if(f){ preview.style.display = ""; nameEl.textContent = f.name; }
+  else { preview.style.display = "none"; nameEl.textContent = ""; }
+});
+document.getElementById("privateMessageForm").addEventListener('submit', e=>{
+  e.preventDefault();
+  // implement server send here
+  alert("Message individuel envoyé (demo).");
+  bootstrap.Modal.getInstance(document.getElementById("sendPrivateMessageModal")).hide();
+  e.target.reset();
+  document.getElementById("privatePreview").style.display = "none";
+});
+
+/* group message submit (demo) */
+document.getElementById("groupMessageForm").addEventListener('submit', e=>{
+  e.preventDefault();
+  alert("Message général envoyé (demo).");
+  bootstrap.Modal.getInstance(document.getElementById("sendGroupMessageModal")).hide();
+  e.target.reset();
+});
+
+/* filters apply */
+document.getElementById("applyFilters").addEventListener('click', ()=>{
+  state.query = document.getElementById("q").value;
+  state.status = document.getElementById("statusFilter").value === "nonlu" ? "nonlu" : (document.getElementById("statusFilter").value === "lu" ? "lu" : "");
+  state.order = document.getElementById("orderFilter").value;
+  state.page = 1;
+  render();
+});
+
+/* live search on enter or clearing */
+document.getElementById("q").addEventListener('keyup', (e)=>{
+  if(e.key === "Enter"){ document.getElementById("applyFilters").click(); }
+  if(e.target.value === ""){ state.query=""; render(); }
+});
+
+/* page size change */
+document.getElementById("pageSize").addEventListener('change', (e)=>{
+  state.pageSize = parseInt(e.target.value,10);
+  state.page = 1;
+  render();
+});
+
+/* -------- Sidebar responsive + overlay behavior -------- */
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+const overlaySidebar = document.getElementById("overlaySidebar");
+const menuBtn = document.getElementById("menuBtn");
+
+/* helper to check mobile breakpoint */
+function isMobile() { return window.innerWidth < 992; }
+
+/* Toggle menu */
+menuBtn.addEventListener("click", () => {
+  if(isMobile()){
+    sidebar.classList.toggle("show");
+    overlaySidebar.style.display = sidebar.classList.contains("show") ? "block" : "none";
+    menuBtn.setAttribute("aria-expanded", sidebar.classList.contains("show") ? "true" : "false");
+    overlaySidebar.setAttribute("aria-hidden", sidebar.classList.contains("show") ? "false" : "true");
+  } else {
+    sidebar.classList.toggle("collapsed");
+    main.classList.toggle("collapsed");
+  }
+});
+
+/* Close sidebar when clicking overlay */
+overlaySidebar.addEventListener("click", () => {
+  sidebar.classList.remove("show");
+  overlaySidebar.style.display = "none";
+  menuBtn.setAttribute("aria-expanded", "false");
+  overlaySidebar.setAttribute("aria-hidden", "true");
+});
+
+/* Close sidebar when clicking a nav link (mobile) */
+document.querySelectorAll('.sidebar .nav-link').forEach(link=>{
+  link.addEventListener('click', ()=>{
+    if(isMobile()){
+      sidebar.classList.remove('show');
+      overlaySidebar.style.display = 'none';
+      menuBtn.setAttribute("aria-expanded", "false");
+      overlaySidebar.setAttribute("aria-hidden", "true");
+    }
+  });
+});
+
+/* Close on ESC */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === "Escape" && sidebar.classList.contains('show')){
+    sidebar.classList.remove('show');
+    overlaySidebar.style.display = 'none';
+    menuBtn.setAttribute("aria-expanded", "false");
+    overlaySidebar.setAttribute("aria-hidden", "true");
+  }
+});
+
+/* Ensure overlay hidden when resizing to desktop */
+window.addEventListener("resize", () => {
+  if(!isMobile()){
+    overlaySidebar.style.display = "none";
+    sidebar.classList.remove("show");
+    menuBtn.setAttribute("aria-expanded", "false");
+    overlaySidebar.setAttribute("aria-hidden", "true");
+  }
+});
+
+/* clicking Reply from view modal should open reply modal with prefilled */
+document.getElementById("btnReplyFromView").addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById("viewMessageModal").dataset.currentId || 0);
+  openReplyModal(id);
+  // hide view modal after a short delay so reply modal stacks nicely
+  setTimeout(()=> bootstrap.Modal.getInstance(document.getElementById("viewMessageModal")).hide(), 150);
+});
+
+/* delete on keyboard delete when a row is focused (optional improvement) */
+/* initial state */
+function init(){
+  // compute unread / notification
+  render();
+}
+init();
+
+/* utility: when view modal hidden, clear currentId */
+document.getElementById("viewMessageModal").addEventListener('hidden.bs.modal', ()=>{
+  delete document.getElementById("viewMessageModal").dataset.currentId;
+});
+</script>
+je suis un informaiton de l'institut de mamouss et toi tu est 
+</body>
+</html>

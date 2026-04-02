@@ -1,0 +1,130 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mot de passe oublié • K-OZONE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#4169e1;
+  --bg:#f4f7ff;
+  --card:#fff;
+  --shadow:0 6px 20px rgba(0,0,0,0.08);
+  --radius:16px;
+}
+
+body{
+  background:var(--bg);
+  font-family:Inter,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.forgot-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:40px;
+  width:100%;
+  max-width:420px;
+}
+
+.logo{
+  width:65px;
+  height:65px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  font-size:1.6rem;
+  margin:auto;
+}
+
+.input-group-text{
+  background:#f0f4ff;
+  border:none;
+}
+
+.form-control{
+  border-left:none;
+}
+
+.form-control:focus{
+  box-shadow:none;
+  border-color:#ced4da;
+}
+
+.alert-login {
+  border: 1px solid #dc3545;
+  background-color: #f8d7da;
+  color: #842029;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="forgot-card">
+
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <div class="logo">K</div>
+    <h4 class="mt-3 fw-bold">Mot de passe oublié</h4>
+    <p class="text-muted">Entrez votre email ou téléphone pour réinitialiser votre mot de passe</p>
+  </div>
+
+  <!-- Formulaire -->
+  <form method="POST">
+    {% csrf_token %}
+    
+    <!-- Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert-login">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Email ou téléphone -->
+    <div class="mb-3">
+      <label class="form-label">Email ou Téléphone</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+        <input type="text" name="identifiant" class="form-control"
+               placeholder="admin@k-ozone.com ou 620000000"
+               value="{{ identifiant|default:'' }}" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Bouton -->
+    <button type="submit" class="btn btn-primary w-100 py-2">
+      <i class="bi bi-send-fill"></i> Réinitialiser le mot de passe
+    </button>
+
+    <!-- Lien retour -->
+    <div class="text-center mt-4">
+      <a href="{% url 'login' %}" class="text-primary fw-semibold">
+        ← Retour à la connexion
+      </a>
+    </div>
+
+  </form>
+</div>
+
+</body>
+</html>

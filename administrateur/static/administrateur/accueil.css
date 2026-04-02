@@ -1,0 +1,91 @@
+
+        /* Hero */
+        
+        .hero {
+            height: 92vh;
+            background: linear-gradient(135deg, rgba(2, 17, 35, 0.75), rgba(4, 47, 119, 0.75)), url('img/hero_background.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: left;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            animation: fadeUp 1.2s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            animation: fadeUp 1.5s ease-out;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Service Cards */
+        
+        .service-card {
+            padding: 35px 25px;
+            border-radius: 18px;
+            background: #fff;
+            transition: 0.3s ease;
+            text-align: center;
+            box-shadow: 0px 5px 18px rgba(0, 0, 0, 0.08);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .service-card i {
+            font-size: 45px;
+            color: #0055d4;
+        }
+        /* About Section */
+        
+        .about-section {
+            padding: 80px 0;
+        }
+        
+        .about-section img {
+            border-radius: 18px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        /* Training Cards */
+        
+        .training-card {
+            border: none;
+            background: #fff;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0px 3px 12px rgba(0, 0, 0, .08);
+            transition: .3s ease;
+        }
+        
+        .training-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, .12);
+        }
+        /* CTA */
+        
+        .cta {
+            background: linear-gradient(135deg, #002f61, #0055c9);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        /* Footer */
+        
+      
+
+       

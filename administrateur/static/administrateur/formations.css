@@ -1,0 +1,69 @@
+       /* ---------- HERO ---------- */
+        
+        .hero {
+            height: 55vh;
+            background: linear-gradient(135deg, rgba(3, 16, 46, 0.88), rgba(0, 67, 155, 0.88)), url('img/hero_formations.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        /* ---------- FILTER BAR ---------- */
+        
+        .filter-bar {
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+        /* ---------- TRAINING CARD (IMAGE EN HAUT) ---------- */
+        
+        .training-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 0;
+            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            transition: .35s ease;
+            cursor: pointer;
+        }
+        
+        .training-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.20);
+        }
+        
+        .training-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .training-card .content {
+            padding: 20px 22px;
+        }
+        
+        .training-card h5 {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .training-card p {
+            font-size: 0.95rem;
+            color: #6c757d;
+        }
+        /* ---------- CTA ---------- */
+        
+        .cta {
+            background: linear-gradient(135deg, #002f61, #0055c9);
+            padding: 70px 0;
+            color: white;
+            text-align: center;
+        }

@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réinitialisation du mot de passe • K-OZONE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#4169e1;
+  --bg:#f4f7ff;
+  --card:#fff;
+  --shadow:0 6px 20px rgba(0,0,0,0.08);
+  --radius:16px;
+}
+
+body{
+  background:var(--bg);
+  font-family:Inter,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.reset-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:40px;
+  width:100%;
+  max-width:420px;
+}
+
+.logo{
+  width:65px;
+  height:65px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  font-size:1.6rem;
+  margin:auto;
+}
+
+.input-group-text{
+  background:#f0f4ff;
+  border:none;
+}
+
+.form-control{
+  border-left:none;
+}
+
+.form-control:focus{
+  box-shadow:none;
+  border-color:#ced4da;
+}
+
+.alert-login {
+  border: 1px solid #dc3545;
+  background-color: #f8d7da;
+  color: #842029;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.alert-success {
+  border: 1px solid #198754;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="reset-card">
+
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <div class="logo">K</div>
+    <h4 class="mt-3 fw-bold">Réinitialiser le mot de passe</h4>
+    <p class="text-muted">Entrez le code reçu et votre nouveau mot de passe</p>
+  </div>
+
+  <!-- Formulaire -->
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        {% if message.tags == "success" %}
+          <div class="alert-success">{{ message }}</div>
+        {% else %}
+          <div class="alert-login">{{ message }}</div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    <!-- Code de réinitialisation -->
+    <div class="mb-3">
+      <label class="form-label">Code reçu</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+        <input type="text" name="reset_code" class="form-control" placeholder="123456" value="{{ reset_code|default:'' }}" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Nouveau mot de passe -->
+    <div class="mb-3">
+      <label class="form-label">Nouveau mot de passe</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+        <input type="password" name="new_password" id="new_password" class="form-control" placeholder="••••••••">
+        <span class="input-group-text" style="cursor:pointer;" onclick="togglePassword()">
+          <i class="bi bi-eye-fill" id="eyeIcon"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Confirmer mot de passe -->
+    <div class="mb-3">
+      <label class="form-label">Confirmer le mot de passe</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+        <input type="password" name="confirm_password" id="confirm_password" class="form-control" placeholder="••••••••">
+        <span class="input-group-text" style="cursor:pointer;" onclick="toggleConfirmPassword()">
+          <i class="bi bi-eye-fill" id="eyeConfirmIcon"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Bouton -->
+    <button type="submit" class="btn btn-primary w-100 py-2">
+      <i class="bi bi-arrow-repeat"></i> Réinitialiser
+    </button>
+
+    <div class="text-center mt-3">
+      <a href="{% url 'login' %}" class="text-primary fw-semibold">Retour à la connexion</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+function togglePassword() {
+  const pass = document.getElementById("new_password");
+  const icon = document.getElementById("eyeIcon");
+  if (pass.type === "password") {
+    pass.type = "text";
+    icon.classList.replace("bi-eye-fill", "bi-eye-slash-fill");
+  } else {
+    pass.type = "password";
+    icon.classList.replace("bi-eye-slash-fill", "bi-eye-fill");
+  }
+}
+
+function toggleConfirmPassword() {
+  const pass = document.getElementById("confirm_password");
+  const icon = document.getElementById("eyeConfirmIcon");
+  if (pass.type === "password") {
+    pass.type = "text";
+    icon.classList.replace("bi-eye-fill", "bi-eye-slash-fill");
+  } else {
+    pass.type = "password";
+    icon.classList.replace("bi-eye-slash-fill", "bi-eye-fill");
+  }
+}
+</script>
+
+</body>
+</html>

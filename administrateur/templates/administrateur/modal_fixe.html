@@ -1,0 +1,331 @@
+<!-- ================= MODAL : MESSAGE INDIVIDUEL ================= -->
+<div class="modal fade" id="sendPrivateMessageModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    
+    <form method="POST" enctype="multipart/form-data" action="{% url 'envoyer_message_individuel' %}" class="modal-content">
+      {% csrf_token %}
+      
+      <!-- HEADER -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">
+          <i class="bi bi-envelope-fill text-primary me-2"></i>
+          Envoyer un message individuel
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <!-- Affichage des messages de succès ou d'erreur -->
+        {% if private_message %}
+          <div class="alert alert-success">{{ private_message }}</div>
+        {% endif %}
+        {% if private_error %}
+          <div class="alert alert-danger">{{ private_error }}</div>
+        {% endif %}
+
+        <div class="row g-3">
+
+          <!-- Destinataire -->
+          <div class="col-md-6">
+            <label class="form-label">Nom du destinataire</label>
+            <input name="to_name" class="form-control" required autocomplete="off">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email du destinataire</label>
+            <input name="to_email" type="email" class="form-control" required autocomplete="off">
+          </div>
+
+          <!-- Sujet -->
+          <div class="col-12">
+            <label class="form-label">Sujet</label>
+            <input name="subject" class="form-control" required autocomplete="off">
+          </div>
+
+          <!-- Pièce jointe -->
+          <div class="col-md-6">
+            <label class="form-label">Pièce jointe (optionnel)</label>
+            <input id="private_file" name="file" type="file" class="form-control">
+            <div id="privatePreview" class="mt-1 small text-muted" style="display:none">
+              Pièce jointe sélectionnée : <span id="privatePreviewName"></span>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="col-12">
+            <label class="form-label">Message</label>
+            <textarea name="body" rows="6" class="form-control" required></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-send me-1"></i> Envoyer
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  // Preview du fichier
+  document.getElementById("private_file").addEventListener("change", function(e){
+    const file = e.target.files[0];
+    if(file){
+      document.getElementById("privatePreview").style.display = "block";
+      document.getElementById("privatePreviewName").textContent = file.name;
+    } else {
+      document.getElementById("privatePreview").style.display = "none";
+    }
+  });
+</script>
+
+<!-- ================= MODAL : MESSAGE GLOBAL ================= -->
+<div class="modal fade" id="sendGroupMessageModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    
+    <form method="POST" enctype="multipart/form-data" action="{% url 'envoyer_message_global' %}" class="modal-content">
+      
+      {% csrf_token %}
+
+      <!-- HEADER -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">
+          <i class="bi bi-send-fill text-primary me-2"></i>
+          Envoyer un message général
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <!-- TYPE ENVOI -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Envoyer à</label>
+          <select name="type_envoi" class="form-select" required>
+            <option value="tous">Tous les utilisateurs</option>
+            <option value="clients">Clients</option>
+            <option value="entreprises">Entreprises</option>
+            <option value="livreurs">Postuleur</option>
+          </select>
+        </div>
+
+        <!-- SUJET -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Sujet</label>
+          <input 
+            type="text" 
+            name="sujet" 
+            class="form-control" 
+            placeholder="Ex : Nouvelle mise à jour disponible..." 
+            required>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Message</label>
+          <textarea 
+            name="message" 
+            rows="6" 
+            class="form-control" 
+            placeholder="Écris ton message ici..." 
+            required></textarea>
+        </div>
+
+        <!-- FICHIER -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Pièce jointe (optionnel)</label>
+          <input 
+            type="file" 
+            name="fichier" 
+            id="fileInput"
+            class="form-control">
+
+          <!-- Preview -->
+          <div id="filePreview" class="mt-2 small text-muted"></div>
+        </div>
+
+        <div class="alert alert-info small mb-0">
+          📢 Ce message sera envoyé automatiquement aux utilisateurs sélectionnés.
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-send me-1"></i> Envoyer
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- ================= SCRIPT PREVIEW FICHIER ================= -->
+<script>
+document.getElementById("fileInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  const preview = document.getElementById("filePreview");
+
+  if(file) {
+    let size = (file.size / 1024).toFixed(2); // taille en Ko
+    preview.textContent = `Fichier sélectionné : ${file.name} (${size} Ko)`;
+  } else {
+    preview.textContent = "";
+  }
+});
+</script>
+
+<!-- ================= MODAL : PROFIL SUPER ADMIN ================= -->
+<div class="modal fade" id="profileModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" method="POST" action="{% url 'modifier_profil' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- HEADER -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">
+          <i class="bi bi-person-circle text-primary me-2"></i> Profil
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <!-- Messages -->
+        {% if profile_success %}
+          <div class="alert alert-success">{{ profile_success }}</div>
+        {% endif %}
+        {% if profile_error %}
+          <div class="alert alert-danger">{{ profile_error }}</div>
+        {% endif %}
+
+        <!-- Nom -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom</label>
+          <input name="nom" class="form-control" value="{{ admin.nom }}" required autocomplete="off">
+          {% if errors.nom %}<p class="text-danger small">{{ errors.nom }}</p>{% endif %}
+        </div>
+
+        <!-- Prénom -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Prénom</label>
+          <input name="prenom" class="form-control" value="{{ admin.prenom }}" required autocomplete="off">
+          {% if errors.prenom %}<p class="text-danger small">{{ errors.prenom }}</p>{% endif %}
+        </div>
+
+        <!-- Téléphone -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Numéro de téléphone</label>
+          <input name="telephone" class="form-control" value="{{ admin.telephone }}" required autocomplete="off">
+          {% if errors.telephone %}<p class="text-danger small">{{ errors.telephone }}</p>{% endif %}
+        </div>
+
+        <!-- Avatar -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Avatar</label>
+          <input name="photo" type="file" class="form-control" id="avatarInput">
+          {% if errors.photo %}<p class="text-danger small">{{ errors.photo }}</p>{% endif %}
+
+          <!-- Preview avatar -->
+          <div class="mt-2">
+            {% if admin.profil %}
+              <img id="avatarPreview" src="{{ admin.profil.url }}" 
+                   alt="Avatar" class="rounded-circle" style="width:80px; height:80px; object-fit:cover;">
+            {% else %}
+              <img id="avatarPreview" src="/static/images/default_avatar.png" 
+                   alt="Avatar" class="rounded-circle" style="width:80px; height:80px; object-fit:cover;">
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-save me-1"></i> Mettre à jour
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  // Prévisualisation avatar avant upload
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarPreview = document.getElementById('avatarPreview');
+
+  avatarInput.addEventListener('change', function() {
+    const file = this.files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(e){
+        avatarPreview.src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+<!-- MODAL: VIEW MESSAGE (single modal re-used) -->
+<div class="modal fade" id="viewMessageModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="view_subject"><i class="bi bi-envelope-open text-primary me-2"></i>Message</h5>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>De :</strong> <span id="view_from"></span></p>
+        <p><strong>Email :</strong> <span id="view_email"></span></p>
+        <p><strong>Date :</strong> <span id="view_date"></span></p>
+        <hr>
+        <div id="view_body" class="mb-3"></div>
+        <div id="view_attachment" class="mb-2"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnMarkUnread" class="btn btn-outline-secondary" style="display:none">Marquer non lu</button>
+        <button id="btnReplyFromView" class="btn btn-primary" data-bs-target="#replyModal" data-bs-toggle="modal">Répondre</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REPLY -->
+<div class="modal fade" id="replyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form id="replyForm" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Répondre</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-2"><label class="form-label">À</label><input id="reply_to" class="form-control" readonly></div>
+        <div class="mb-2"><label class="form-label">Sujet</label><input id="reply_subject" class="form-control"></div>
+        <div class="mb-2"><label class="form-label">Message</label><textarea id="reply_body" rows="6" class="form-control" required></textarea></div>
+        <div class="mb-2"><label class="form-label">Pièce jointe (optionnel)</label><input id="reply_file" type="file" class="form-control"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-success">Envoyer</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<!-- Modal Ajouter / Modifier Demande de Recrutement -->
+<div class="modal fade" id="addJobModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Ajouter / Modifier une offre</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Formulaire -->
+        <form id="jobForm" class="row g-3" method="POST" action="{% url 'ajouter_demande' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Entreprise (caché ou sélectionnable) -->
+          <input type="hidden" name="entreprise_id" value="{{ entreprise.id }}">
+
+          <!-- Type de besoin / poste -->
+          <div class="col-md-6">
+            <label class="form-label">Type de besoin / Poste</label>
+            <input name="type_besoin" class="form-control" required value="{{ form.type_besoin|default_if_none:'' }}">
+            {% if errors.type_besoin %}<p class="text-danger">{{ errors.type_besoin }}</p>{% endif %}
+          </div>
+
+          <!-- Description du poste -->
+          <div class="col-md-12">
+            <label class="form-label">Description du poste</label>
+            <textarea name="description_poste" class="form-control" rows="4">{{ form.description_poste|default_if_none:'' }}</textarea>
+            {% if errors.description_poste %}<p class="text-danger">{{ errors.description_poste }}</p>{% endif %}
+          </div>
+
+          <!-- Mission -->
+          <div class="col-md-6">
+            <label class="form-label">Mission</label>
+            <textarea name="mission" class="form-control">{{ form.mission|default_if_none:'' }}</textarea>
+            {% if errors.mission %}<p class="text-danger">{{ errors.mission }}</p>{% endif %}
+          </div>
+
+          <!-- Compétences requises -->
+          <div class="col-md-6">
+            <label class="form-label">Compétences requises</label>
+            <textarea name="competence_requise" class="form-control">{{ form.competence_requise|default_if_none:'' }}</textarea>
+            {% if errors.competence_requise %}<p class="text-danger">{{ errors.competence_requise }}</p>{% endif %}
+          </div>
+
+          <!-- Exigences -->
+          <div class="col-md-6">
+            <label class="form-label">Exigences</label>
+            <textarea name="exigence" class="form-control">{{ form.exigence|default_if_none:'' }}</textarea>
+            {% if errors.exigence %}<p class="text-danger">{{ errors.exigence }}</p>{% endif %}
+          </div>
+
+          <!-- Salaire -->
+          <div class="col-md-6">
+            <label class="form-label">Salaire</label>
+            <input name="salaire" class="form-control" value="{{ form.salaire|default_if_none:'' }}">
+            {% if errors.salaire %}<p class="text-danger">{{ errors.salaire }}</p>{% endif %}
+          </div>
+
+          <!-- Type de contrat -->
+          <div class="col-md-6">
+            <label class="form-label">Type de contrat</label>
+            <select name="type_contrat" class="form-select">
+                <option {% if form.type_contrat|default:'' == "CDI" %}selected{% endif %}>CDI</option>
+                <option {% if form.type_contrat|default:'' == "CDD" %}selected{% endif %}>CDD</option>
+                <option {% if form.type_contrat|default:'' == "Stage" %}selected{% endif %}>Stage</option>
+
+            </select>
+            {% if errors.type_contrat %}<p class="text-danger">{{ errors.type_contrat }}</p>{% endif %}
+          </div>
+
+          <!-- Date limite -->
+          <div class="col-md-6">
+            <label class="form-label">Date limite</label>
+            <input type="date" name="date_limite" class="form-control" value="{{ form.date_limite|default_if_none:'' }}">
+            {% if errors.date_limite %}<p class="text-danger">{{ errors.date_limite }}</p>{% endif %}
+          </div>
+
+          <!-- Image / logo (optionnel) -->
+          <div class="col-md-6">
+            <label class="form-label">Image / Logo (optionnel)</label>
+            <input type="file" name="image" accept="image/*" class="form-control">
+            <img id="imgPreview" src="" style="display:none; max-height:120px; border-radius:8px; margin-top:5px;">
+            {% if errors.image %}<p class="text-danger">{{ errors.image }}</p>{% endif %}
+          </div>
+
+          <!-- Bouton soumettre -->
+          <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script pour prévisualiser l'image -->
+<script>
+document.querySelector('input[name="image"]').addEventListener('change', function(e){
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const img = document.getElementById('imgPreview');
+        img.src = e.target.result;
+        img.style.display = 'block';
+    }
+    reader.readAsDataURL(this.files[0]);
+});
+</script>

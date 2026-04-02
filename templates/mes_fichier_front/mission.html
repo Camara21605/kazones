@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-OZONE | Mission & Vision</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+body { font-family: 'Poppins', sans-serif; background: #f7f9fc; color: #333; margin-top: 70px; }
+
+/* NAVBAR */
+.navbar .dropdown:hover .dropdown-menu { display: block; margin-top:0; }
+.dropdown-menu { border-radius: 12px; }
+
+/* HERO */
+.hero {
+    height: 50vh;
+    background: linear-gradient(135deg, rgba(3,16,46,0.8), rgba(0,67,155,0.8)),
+                url('img/mission_hero.jpg') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+.hero h1 { font-size: 3rem; font-weight: 800; animation: fadeInDown 1s ease forwards; }
+.hero p { font-size: 1.5rem; margin-top: 15px; animation: fadeInUp 1.2s ease forwards; }
+
+/* CAROUSEL */
+.carousel-item img { border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); object-fit: cover; height: 400px; width: 100%; }
+.carousel-caption { background: rgba(0,0,0,0.5); border-radius: 12px; padding: 15px; }
+
+/* CTA */
+.cta-about { background: linear-gradient(135deg,#002f61,#0055c9); color: #fff; padding: 80px 30px; text-align: center; border-radius: 20px; margin-top: 60px; }
+.cta-about h2 { font-weight: 700; margin-bottom: 20px; }
+.cta-about p { font-size: 1.2rem; margin-bottom: 30px; }
+.btn-cta { background: #fff; color: #0055c9; font-weight: 600; padding: 14px 40px; border-radius: 12px; transition: all 0.3s ease; }
+.btn-cta:hover { background: #e6e6e6; color: #002f61; }
+
+footer { background: #0b0b0c; padding: 50px 0; color: white; text-align: center; margin-top: 60px; }
+
+@keyframes fadeInDown {0%{opacity:0; transform:translateY(-30px);}100%{opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp {0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="home.html"><span class="text-primary">K-OZONE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto fw-semibold">
+        <li class="nav-item"><a href="home.html" class="nav-link">Accueil</a></li>
+        <li class="nav-item"><a href="formations.html" class="nav-link">Formations</a></li>
+        <li class="nav-item"><a href="jobs.html" class="nav-link">Recrutement</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active text-primary" href="about.html" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            À propos
+          </a>
+          <ul class="dropdown-menu shadow border-0" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="mission.html">Mission & Vision</a></li>
+            <li><a class="dropdown-item" href="about.html#team">Équipe</a></li>
+            <li><a class="dropdown-item" href="about.html#values">Nos Valeurs</a></li>
+            <li><a class="dropdown-item" href="about.html#partners">Partenaires</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="contact.html" class="btn btn-primary text-white ms-2 px-3">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container text-center">
+    <h1 class="animate__animated animate__fadeInDown">Notre Mission & Vision</h1>
+    <p class="animate__animated animate__fadeInUp">K-OZONE : accompagner talents et entreprises vers l’excellence</p>
+  </div>
+</header>
+
+<!-- MISSION & VISION SLIDER -->
+<section class="container py-5" id="missionSlider">
+  <div id="missionCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="image.jpeg?text=Mission+1" class="d-block w-100" alt="Mission 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Notre Mission</h5>
+          <p>Accompagner les talents et entreprises dans leur développement grâce à des solutions concrètes et adaptées.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="image.jpeg?text=Vision+1" class="d-block w-100" alt="Vision 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Notre Vision</h5>
+          <p>Être le partenaire de référence pour le développement professionnel et la transformation organisationnelle en Guinée et en Afrique de l’Ouest.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="image.jpeg?text=Mission+2" class="d-block w-100" alt="Mission 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Innovation & Expertise</h5>
+          <p>Mettre l’innovation et l’expertise au service des entreprises et des talents pour un impact durable.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#missionCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Précédent</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#missionCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Suivant</span>
+    </button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="container cta-about">
+  <h2>Découvrez nos services et formations</h2>
+  <p>Rejoignez K-OZONE pour bénéficier d’un accompagnement sur mesure et des meilleures opportunités professionnelles.</p>
+  <a href="contact.html" class="btn btn-cta">Nous contacter</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="fw-bold">K-OZONE</p>
+  <p>Ratoma, Nongo Tadi – Conakry, Guinée</p>
+  <p>(+224) 669 074 611 — contactkozone01@gmail.com</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
