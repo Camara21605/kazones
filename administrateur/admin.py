@@ -1,7 +1,7 @@
 # administrateur/admin.py
 
 from django.contrib import admin
-from .models import User
+from .models import RetourVisiteur, User
 
 
 @admin.register(User)
@@ -12,6 +12,7 @@ class UserAdmin(admin.ModelAdmin):
     ordering = ('nom',)
 
 
+<<<<<<< HEAD
 
 from .models import CandidatureOffre
 
@@ -198,3 +199,11 @@ class OffreAdmin(admin.ModelAdmin):
         self.message_user(request, "Offres clôturées.")
 
     mark_closed.short_description = "Clôturer les offres"
+=======
+@admin.register(RetourVisiteur)
+class RetourVisiteurAdmin(admin.ModelAdmin):
+    list_display = ("nom_complet", "fonction", "note", "statut", "date_creation")
+    list_filter = ("statut", "note", "date_creation")
+    search_fields = ("nom_complet", "email", "fonction", "commentaire")
+    ordering = ("-date_creation",)
+>>>>>>> developpeur

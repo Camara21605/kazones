@@ -1,0 +1,21 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="{% url 'home' %}"><span class="text-primary">K-OZONE</span></a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto fw-semibold">
+                {% with request.resolver_match.url_name as current %}
+                    <li class="nav-item"><a href="{% url 'home' %}" class="nav-link {% if current == 'home' %}active{% endif %}">Accueil</a></li>
+                    <li class="nav-item"><a href="{% url 'formations' %}" class="nav-link {% if current == 'formations' or current == 'detail_formation' %}active{% endif %}">Formations</a></li>
+                    <li class="nav-item"><a href="{% url 'job' %}" class="nav-link {% if current == 'job' or current == 'detail_job' %}active{% endif %}">Recrutement</a></li>
+                    <li class="nav-item"><a href="{% url 'services' %}" class="nav-link {% if current == 'services' %}active{% endif %}">Services</a></li>
+                    <li class="nav-item"><a href="{% url 'about' %}" class="nav-link {% if current == 'about' %}active{% endif %}">A propos</a></li>
+                    <li class="nav-item"><a href="{% url 'contact' %}" class="btn btn-primary px-3 text-white ms-2">Contact</a></li>
+                {% endwith %}
+            </ul>
+        </div>
+    </div>
+</nav>

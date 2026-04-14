@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block newletter %}{% endblock newletter %}
+
+{% block content %}
+<main class="privacy-page container legal-wrap py-5">
+  <section class="legal-hero mb-4" data-aos="fade-up">
+    <span class="eyebrow">Mentions legales</span>
+    <h1 class="mt-3 mb-3">Politique de confidentialite</h1>
+    <p class="mini-note mb-0">
+      Cette page explique comment K-OZONE collecte, utilise, protege et conserve les informations
+      transmises via le formulaire de contact et l'abonnement a la newsletter.
+    </p>
+  </section>
+
+  <section class="legal-grid">
+    <div class="legal-card" data-aos="fade-up" data-aos-delay="80">
+      <h2>1. Donnees collectees</h2>
+      <p>
+        Lorsque vous nous contactez ou vous abonnez a la newsletter, nous pouvons collecter votre nom,
+        votre adresse email, votre numero de telephone, l'objet de votre demande et le contenu de votre message.
+      </p>
+
+      <h2 class="mt-4">2. Finalites du traitement</h2>
+      <ul>
+        <li>Repondre a vos demandes de contact, d'information, de partenariat ou de candidature.</li>
+        <li>Vous envoyer les actualites, offres d'emploi, formations et informations K-OZONE si vous choisissez la newsletter.</li>
+        <li>Assurer le suivi administratif et ameliorer la qualite de notre relation client.</li>
+      </ul>
+
+      <h2 class="mt-4">3. Conservation des informations</h2>
+      <p>
+        Les informations sont conservees uniquement pendant la duree necessaire au traitement de votre demande
+        ou a la gestion de votre abonnement, sauf obligation legale contraire.
+      </p>
+
+      <h2 class="mt-4">4. Vos droits</h2>
+      <p>
+        Vous pouvez demander l'acces, la rectification ou la suppression de vos donnees en nous ecrivant a
+        <a href="mailto:contactkozone01@gmail.com">contactkozone01@gmail.com</a>.
+      </p>
+    </div>
+
+    <div class="legal-card" id="confidentialite-securite" data-aos="fade-up" data-aos-delay="140">
+      <h2>Confidentialite & securite</h2>
+      <div class="trust-list">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-shield-lock"></i></div>
+          <div>
+            <h6 class="mb-1">Acces limite</h6>
+            <p class="mb-0">Les donnees recues sont destinees uniquement aux equipes autorisees en charge du suivi.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-envelope-check"></i></div>
+          <div>
+            <h6 class="mb-1">Usage encadre</h6>
+            <p class="mb-0">Vos informations ne sont pas utilisees pour un autre usage que celui annonce dans le formulaire.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-database-lock"></i></div>
+          <div>
+            <h6 class="mb-1">Stockage protege</h6>
+            <p class="mb-0">Les informations enregistrees sont stockees dans l'application et protegees par les mecanismes de securite du site.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-eye-slash"></i></div>
+          <div>
+            <h6 class="mb-1">Pas de diffusion non autorisee</h6>
+            <p class="mb-0">K-OZONE s'engage a ne pas divulguer vos donnees personnelles en dehors des besoins legitimes de traitement.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <h2>Contact confidentialite</h2>
+      <p class="mb-0">
+        Pour toute question sur vos donnees ou notre politique de confidentialite, contactez-nous via
+        <a href="{% url 'contact' %}">la page contact</a> ou par email a
+        <a href="mailto:contactkozone01@gmail.com">contactkozone01@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+</main>
+{% endblock content %}

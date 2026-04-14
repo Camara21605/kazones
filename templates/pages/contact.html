@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="contact-page container">
+  <section class="contact-page-hero" role="region" aria-labelledby="contact-hero-title" data-aos="fade-up">
+    <div class="content">
+      <span class="eyebrow">Nous repondons sous 24-48h</span>
+      <h1 id="contact-hero-title">Contactez K-OZONE - Conakry (Hamdallaye)</h1>
+      <p class="lead">Pour candidatures, formations, partenariats ou besoins RH : contactez notre equipe dediee ou laissez-nous un message. Nous garantissons confidentialite et suivi professionnel.</p>
+    </div>
+    <div class="shape" aria-hidden="true"></div>
+  </section>
+
+  <section class="mt-5" aria-label="Informations de contact">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-telephone-fill"></i></div>
+          <h5 class="mt-3 mb-1">Assistance telephonique</h5>
+          <p class="muted mb-1"><a href="tel:+224669074611">(+224) 669 074 611</a></p>
+          <p class="muted">Lun-Ven - 08:00 - 18:00</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="140">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-envelope-fill"></i></div>
+          <h5 class="mt-3 mb-1">Email & support</h5>
+          <p class="muted mb-1"><a href="mailto:contactkozone01@gmail.com">contactkozone01@gmail.com</a></p>
+          <p class="muted">Support : support@k-ozone.com</p>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-pro text-center p-4">
+          <div class="badge-ico mx-auto"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5 class="mt-3 mb-1">Bureaux</h5>
+          <p class="muted mb-0">Hamdallaye - Conakry</p>
+          <small class="muted d-block mt-2">Planifiez une visite a l'avance.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 align-items-stretch my-5">
+    {% if messages %}
+      <div class="mt-4">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="col-lg-6" data-aos="fade-right">
+      <div class="panel">
+        <div class="d-flex align-items-start justify-content-between mb-5">
+          <div>
+            <h4 class="mb-1">Envoyez-nous un message</h4>
+            <p class="muted mb-0">Notre equipe vous repondra sous 24-48 heures. <br> Les champs marques d'une <span class="text-danger fw-bold">*</span> sont obligatoires.</p>
+          </div>
+          <div class="text-end">
+            <small class="text-muted">
+              <a href="{% url 'privacy' %}#confidentialite-securite" class="text-decoration-none">
+                Confidentiel & securise
+              </a>
+            </small>
+          </div>
+        </div>
+
+        <form id="contactForm" method="POST" action="{% url 'contact' %}" novalidate>
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="fullname" class="form-label fw-bold">Nom complet <span class="text-danger fw-bold">*</span></label>
+              <input id="fullname" name="fullname" type="text" class="form-control" required autocomplete="name" aria-required="true" placeholder="Souleymane Sylla" value="{{ form_data.fullname|default:'' }}">
+              <div class="invalid-feedback">Veuillez indiquer votre nom.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="phone" class="form-label fw-bold">Telephone</label>
+              <input id="phone" name="phone" type="tel" class="form-control" placeholder="+224 6XX XX XX XX" autocomplete="tel" value="{{ form_data.phone|default:'' }}">
+            </div>
+
+            <div class="col-12">
+              <label for="email" class="form-label fw-bold">Email <span class="text-danger fw-bold">*</span></label>
+              <input id="email" name="email" type="email" class="form-control" required autocomplete="email" placeholder="exemple@gmail.com" value="{{ form_data.email|default:'' }}">
+              <div class="invalid-feedback">Veuillez saisir une adresse email valide.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="objet" class="form-label fw-bold">Objet <span class="text-danger fw-bold">*</span></label>
+              <input type="text" name="objet" id="objet" placeholder="Objet" class="form-control" required value="{{ form_data.objet|default:'' }}">
+              <div class="invalid-feedback">Selectionnez un sujet.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="message" class="form-label fw-bold">Message <span class="text-danger fw-bold">*</span></label>
+              <textarea id="message" name="message" rows="6" class="form-control" placeholder="Message ici..." required>{{ form_data.message|default:'' }}</textarea>
+              <div class="invalid-feedback">Le message est requis.</div>
+            </div>
+
+            <div class="col-12 d-flex gap-2 align-items-start">
+              <input id="consent" name="consent" type="checkbox" class="form-check-input mt-1" required {% if form_data.consent %}checked{% endif %}>
+              <label for="consent" class="muted">J'accepte que K-OZONE utilise ces informations pour me recontacter (voir <a href="{% url 'privacy' %}">politique de confidentialite</a>).</label>
+              <div class="invalid-feedback">Vous devez accepter pour continuer.</div>
+            </div>
+
+            <div class="col-12">
+              <button id="submitBtn" class="btn btn-primary w-100" type="submit" aria-live="polite">
+                <span class="btn-text">Envoyer le message</span>
+                <span class="spinner-border spinner-border-sm text-white ms-2 d-none btn-spinner" role="status" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="col-12">
+              <div id="formAlert" class="alert d-none mt-3" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-6" data-aos="fade-left">
+      <div class="map-panel">
+        <div class="map-pin">Hamdallaye - Conakry</div>
+        <iframe loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15729.123456789012!2d-13.622000!3d9.566800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf0afdfcbe5e007%3A0x7dc2f6e3c41b8b6e!2sHamdallaye%2C%20Conakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2sfr!4v1700000000000"
+          referrerpolicy="no-referrer-when-downgrade" aria-label="Carte - Hamdallaye, Conakry"></iframe>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-clock"></i></div>
+            <div>
+              <h6 class="mb-1">Horaires</h6>
+              <p class="muted mb-0">Lundi - Vendredi : 08:00 - 18:00 - Samedi sur RDV</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-people"></i></div>
+            <div>
+              <h6 class="mb-1">Reseaux</h6>
+              <p class="muted mb-0">Suivez-nous :
+                <a href="#" aria-label="Facebook" class="ms-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn" class="ms-2"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram" class="ms-2"><i class="fab fa-instagram"></i></a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="quick d-flex gap-3 align-items-start p-3">
+            <div class="fs-3 text-primary"><i class="bi bi-question-circle"></i></div>
+            <div>
+              <h6 class="mb-1">FAQ rapide</h6>
+              <p class="muted mb-0">Consultez notre <a href="faq.html">FAQ</a> pour les questions frequentes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-5">
+    <div class="card-pro d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 p-4" data-aos="zoom-in">
+      <div>
+        <h5 class="mb-1">Recevez nos offres & actualites</h5>
+        <p class="muted mb-0">Abonnez-vous pour recevoir les offres d'emploi, formations et evenements.</p>
+      </div>
+
+      <form id="newsletterForm" method="POST" action="{% url 'newsletter_subscribe' %}" class="contact-newsletter-form d-flex flex-column gap-2 align-items-stretch">
+        {% csrf_token %}
+        <div class="d-flex gap-2 align-items-center">
+          <label for="newsletterEmail" class="visually-hidden">Email</label>
+          <input id="newsletterEmail" name="email" type="email" class="form-control" placeholder="votre.email@gmail.com">
+          <button id="newsletterSubmitBtn" class="btn btn-primary" type="submit" aria-live="polite">
+            <span class="btn-text">S'abonner</span>
+            <span class="spinner-border spinner-border-sm text-white ms-2 d-none btn-spinner" role="status" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="newsletterFeedback" class="alert d-none mb-0" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="{% static 'composant/js/contactNewsletter.js' %}"></script>
+{% endblock content %}

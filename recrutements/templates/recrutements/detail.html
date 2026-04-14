@@ -1,0 +1,795 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .job-hero {
+        padding: 122px 0 68px;
+        background:
+            radial-gradient(circle at top right, rgba(255,255,255,0.2), transparent 26%),
+            linear-gradient(135deg, #071935 0%, #0d3d83 58%, #176ccd 100%);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+    }
+    .job-hero::after {
+        content: "";
+        position: absolute;
+        left: -120px;
+        bottom: -100px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        filter: blur(6px);
+    }
+    .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.18);
+        margin-bottom: 18px;
+        font-size: 0.92rem;
+    }
+    .job-hero h1 {
+        font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        margin-bottom: 16px;
+    }
+    .job-hero p {
+        max-width: 720px;
+        color: rgba(255,255,255,0.84);
+        line-height: 1.75;
+        font-size: 1.04rem;
+    }
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+    }
+    .hero-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: rgba(255,255,255,0.9);
+    }
+    .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    .hero-panel {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 28px;
+        padding: 24px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 18px 55px rgba(8, 26, 56, 0.24);
+    }
+    .hero-panel .panel-box {
+        background: rgba(255,255,255,0.1);
+        border-radius: 22px;
+        padding: 18px;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-panel .panel-box + .panel-box {
+        margin-top: 14px;
+    }
+    .hero-panel h5 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .hero-panel p,
+    .hero-panel li {
+        color: rgba(255,255,255,0.82);
+        line-height: 1.7;
+        margin: 0;
+    }
+    .content-shell {
+        background: #f5f8fc;
+        padding: 42px 0 72px;
+    }
+    .section-card,
+    .info-card,
+    .apply-card,
+    .related-card {
+        background: #fff;
+        border-radius: 28px;
+        border: 1px solid rgba(10, 33, 70, 0.06);
+        box-shadow: 0 18px 50px rgba(10, 33, 70, 0.08);
+    }
+    .section-card,
+    .apply-card {
+        padding: 30px;
+    }
+    .section-card + .section-card {
+        margin-top: 20px;
+    }
+    .section-card h2,
+    .apply-card h2,
+    .related-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 16px;
+    }
+    .section-card p,
+    .apply-card p {
+        color: #526173;
+        line-height: 1.8;
+    }
+    .list-block {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+    }
+    .list-block-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: #f8fbff;
+        color: #213246;
+    }
+    .list-block-item i {
+        color: #0f5cc0;
+        margin-top: 4px;
+    }
+    .info-card {
+        padding: 24px;
+        position: sticky;
+        top: 96px;
+    }
+    .info-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+    .info-status.open {
+        background: #ecf9f0;
+        color: #16734a;
+    }
+    .info-status.closed {
+        background: #fff2f1;
+        color: #b84945;
+    }
+    .info-grid {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0 24px;
+    }
+    .info-grid div {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 16px;
+        border-radius: 18px;
+        background: #f8fbff;
+        color: #1f3148;
+    }
+    .info-grid strong {
+        font-weight: 700;
+    }
+    .info-points {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        display: grid;
+        gap: 14px;
+    }
+    .info-points li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: #334155;
+    }
+    .info-points i {
+        color: #0f5cc0;
+        margin-top: 4px;
+    }
+    .apply-card {
+        margin-top: 30px;
+    }
+    .apply-grid {
+        display: grid;
+        gap: 18px;
+    }
+    .field-label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #10233f;
+    }
+    .field-input,
+    .field-select,
+    .field-textarea {
+        width: 100%;
+        border-radius: 18px;
+        border: 1px solid rgba(16, 35, 63, 0.12);
+        background: #f8fbff;
+        min-height: 54px;
+        padding: 14px 16px;
+        box-shadow: none;
+    }
+    .field-textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+        border-color: rgba(15, 92, 192, 0.45);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(15, 92, 192, 0.08);
+        outline: none;
+    }
+    .field-error {
+        color: #c73e3a;
+        font-size: 0.9rem;
+        margin-top: 6px;
+    }
+    .privacy-note {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: #f4f8ff;
+        border: 1px solid rgba(15, 92, 192, 0.08);
+        color: #536274;
+        line-height: 1.65;
+        font-size: 0.95rem;
+    }
+    .feedback-card {
+        margin-top: 24px;
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+        border-radius: 28px;
+        border: 1px solid rgba(10, 33, 70, 0.06);
+        box-shadow: 0 18px 50px rgba(10, 33, 70, 0.08);
+        padding: 30px;
+    }
+    .feedback-card h2 {
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+    }
+    .feedback-card p {
+        color: #556277;
+        line-height: 1.75;
+    }
+    .feedback-context {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: #eef5ff;
+        color: #0f4ea8;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    .feedback-profile {
+        display: grid;
+        gap: 12px;
+        margin: 18px 0 24px;
+    }
+    .feedback-profile div {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 16px;
+        border-radius: 18px;
+        background: #fff;
+        color: #213246;
+        border: 1px solid rgba(10, 33, 70, 0.06);
+    }
+    .rating-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .rating-grid input {
+        display: none;
+    }
+    .rating-grid label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 84px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(16, 35, 63, 0.1);
+        color: #556277;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .rating-grid label i {
+        color: #f3a712;
+        font-size: 1.1rem;
+    }
+    .rating-grid input:checked + label {
+        border-color: rgba(15, 92, 192, 0.45);
+        background: #eef5ff;
+        color: #0f4ea8;
+        box-shadow: 0 0 0 4px rgba(15, 92, 192, 0.08);
+    }
+    .related-card {
+        padding: 26px;
+        height: 100%;
+    }
+    .related-card p {
+        color: #5a687b;
+        line-height: 1.7;
+    }
+    @media (max-width: 991.98px) {
+        .job-hero {
+            padding-top: 108px;
+        }
+        .info-card {
+            position: static;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .section-card,
+        .apply-card,
+        .info-card,
+        .related-card,
+        .feedback-card {
+            padding: 22px;
+        }
+        .rating-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="job-hero">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-pill">
+                    <i class="bi bi-briefcase-fill"></i>
+                    Opportunite publiee par {{ job.entreprise }}
+                </span>
+                <h1>{{ job.type_besoin }}</h1>
+                <p>{{ job.description_poste }}</p>
+
+                <div class="hero-meta">
+                    <span><i class="bi bi-building"></i>{{ job.entreprise }}</span>
+                    <span><i class="bi bi-briefcase"></i>{{ job.get_type_contrat_display }}</span>
+                    <span><i class="bi bi-laptop"></i>{{ job.get_mode_travail_display }}</span>
+                    {% if job.lieu %}
+                        <span><i class="bi bi-geo-alt"></i>{{ job.lieu }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="hero-actions">
+                    {% if can_apply %}
+                        <a href="#application-form" class="btn btn-light btn-lg rounded-pill fw-semibold px-4">Postuler maintenant</a>
+                    {% endif %}
+                    <a href="{% url 'job' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">Retour aux offres</a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="panel-box">
+                        <h5>Ce que vous trouvez ici</h5>
+                        <p>Une fiche detaillee de l'offre, le cadre du poste et un formulaire de candidature directement accessible.</p>
+                    </div>
+                    <div class="panel-box">
+                        <h5>Delai de reponse</h5>
+                        <p>K-OZONE centralise les candidatures pour un suivi plus simple et plus professionnel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-shell">
+    <div class="container">
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="section-card">
+                    <h2 class="fw-bold">Resume de l'opportunite</h2>
+                    <p class="mb-0">{{ job.description_poste|linebreaksbr }}</p>
+                </div>
+
+                <div class="section-card">
+                    <h2 class="fw-bold">Missions principales</h2>
+                    {% if job.mission_items %}
+                        <div class="list-block">
+                            {% for line in job.mission_items %}
+                                <div class="list-block-item">
+                                    <i class="bi bi-check2-circle"></i>
+                                    <span>{{ line }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="mb-0">Les missions detaillees seront precisees lors des echanges avec l'entreprise.</p>
+                    {% endif %}
+                </div>
+
+                <div class="section-card">
+                    <h2 class="fw-bold">Profil recherche</h2>
+                    {% if job.competence_items %}
+                        <div class="list-block">
+                            {% for line in job.competence_items %}
+                                <div class="list-block-item">
+                                    <i class="bi bi-person-check"></i>
+                                    <span>{{ line }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="mb-0">Le profil attendu sera partage apres reception de votre dossier.</p>
+                    {% endif %}
+                </div>
+
+                <div class="section-card">
+                    <h2 class="fw-bold">Exigences et conditions</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="list-block-item h-100">
+                                <i class="bi bi-flag"></i>
+                                <span>
+                                    {% if job.exigence_items %}
+                                        {% for line in job.exigence_items %}
+                                            {{ line }}{% if not forloop.last %}<br>{% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        Les exigences specifiques seront detaillees pendant le recrutement.
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="list-block-item h-100">
+                                <i class="bi bi-gift"></i>
+                                <span>
+                                    {% if job.avantage_items %}
+                                        {% for line in job.avantage_items %}
+                                            {{ line }}{% if not forloop.last %}<br>{% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        Les avantages ou conditions complementaires pourront etre confirmes selon le profil.
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="info-card">
+                    <span class="info-status {% if can_apply %}open{% else %}closed{% endif %}">
+                        <i class="bi {% if can_apply %}bi-unlock{% else %}bi-lock{% endif %}"></i>
+                        {% if can_apply %}Candidatures ouvertes{% else %}Offre cloturee{% endif %}
+                    </span>
+
+                    <h2 class="h4 fw-bold">Informations clefs</h2>
+                    <p class="mb-0">Tout ce qu'il faut verifier avant de postuler a cette opportunite.</p>
+
+                    <div class="info-grid">
+                        <div><span>Entreprise</span><strong>{{ job.entreprise }}</strong></div>
+                        <div><span>Type de contrat</span><strong>{{ job.get_type_contrat_display }}</strong></div>
+                        <div><span>Mode</span><strong>{{ job.get_mode_travail_display }}</strong></div>
+                        <div><span>Lieu</span><strong>{{ job.lieu|default:"A preciser" }}</strong></div>
+                        <div><span>Salaire</span><strong>{{ job.salaire|default:"Selon profil" }}</strong></div>
+                        <div><span>Experience</span><strong>{{ job.niveau_experience|default:"A preciser" }}</strong></div>
+                        <div><span>Postes</span><strong>{{ job.nombre_postes }}</strong></div>
+                        <div><span>Date limite</span><strong>{{ job.date_limite|date:"d/m/Y" }}</strong></div>
+                        <div><span>Candidatures recues</span><strong>{{ application_count }}</strong></div>
+                    </div>
+
+                    <ul class="info-points">
+                        <li><i class="bi bi-envelope"></i><span>{{ job.email_contact|default:"Le contact sera partage apres analyse des candidatures." }}</span></li>
+                        <li><i class="bi bi-telephone"></i><span>{{ job.telephone_contact|default:"Le suivi se fera par email ou telephone selon votre dossier." }}</span></li>
+                        <li><i class="bi bi-calendar-event"></i><span>
+                            {% if can_apply %}
+                                Il reste {{ job.jours_restants }} jour{{ job.jours_restants|pluralize }} pour postuler.
+                            {% else %}
+                                Cette offre n'accepte plus de nouvelles candidatures.
+                            {% endif %}
+                        </span></li>
+                    </ul>
+
+                    {% if can_apply %}
+                        <a href="#application-form" class="btn btn-primary btn-lg w-100 rounded-pill fw-semibold">Envoyer ma candidature</a>
+                    {% else %}
+                        <a href="{% url 'job' %}" class="btn btn-outline-primary btn-lg w-100 rounded-pill fw-semibold">Voir d'autres offres</a>
+                    {% endif %}
+                </aside>
+            </div>
+        </div>
+
+        <div id="application-form" class="apply-card">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                    <h2 class="fw-bold">Postuler a cette offre</h2>
+                    <p>
+                        Remplissez les informations utiles, joignez votre CV et laissez un message court
+                        pour aider l'equipe a comprendre votre profil.
+                    </p>
+                    <div class="list-block">
+                        <div class="list-block-item"><i class="bi bi-1-circle"></i><span>Renseignez vos coordonnees et votre niveau d'etude.</span></div>
+                        <div class="list-block-item"><i class="bi bi-2-circle"></i><span>Ajoutez votre experience, votre disponibilite et vos liens utiles.</span></div>
+                        <div class="list-block-item"><i class="bi bi-3-circle"></i><span>Deposez votre CV puis envoyez votre candidature en une seule fois.</span></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    {% if can_apply %}
+                        <form method="POST" action="{% url 'postuler_job' job.id %}" enctype="multipart/form-data" class="apply-grid">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="field-label" for="nom_complet">Nom complet</label>
+                                    <input id="nom_complet" name="nom_complet" type="text" class="field-input" value="{{ application_form.nom_complet.value|default_if_none:'' }}" required>
+                                    {% for error in application_form.nom_complet.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="telephone">Telephone</label>
+                                    <input id="telephone" name="telephone" type="text" class="field-input" value="{{ application_form.telephone.value|default_if_none:'' }}" required>
+                                    {% for error in application_form.telephone.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="email">Adresse email</label>
+                                    <input id="email" name="email" type="email" class="field-input" value="{{ application_form.email.value|default_if_none:'' }}" required>
+                                    {% for error in application_form.email.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="ville">Ville</label>
+                                    <input id="ville" name="ville" type="text" class="field-input" value="{{ application_form.ville.value|default_if_none:'' }}">
+                                    {% for error in application_form.ville.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="niveau_etude">Niveau d'etude</label>
+                                    <input id="niveau_etude" name="niveau_etude" type="text" class="field-input" value="{{ application_form.niveau_etude.value|default_if_none:'' }}" placeholder="Ex : Bac+3, Master, BTS">
+                                    {% for error in application_form.niveau_etude.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="disponibilite">Disponibilite</label>
+                                    <select id="disponibilite" name="disponibilite" class="field-select">
+                                        <option value="">Choisir</option>
+                                        {% for value, label in application_form.fields.disponibilite.choices %}
+                                            <option value="{{ value }}" {% if application_form.disponibilite.value == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in application_form.disponibilite.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="field-label" for="experience">Experience ou points forts</label>
+                                    <textarea id="experience" name="experience" class="field-textarea" placeholder="Resumez brievement votre experience, vos outils ou vos resultats.">{{ application_form.experience.value|default_if_none:'' }}</textarea>
+                                    {% for error in application_form.experience.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="cv_fichier">CV</label>
+                                    <input id="cv_fichier" name="cv_fichier" type="file" class="field-input" accept=".pdf,.doc,.docx" required>
+                                    {% for error in application_form.cv_fichier.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="field-label" for="linkedin_url">Lien LinkedIn</label>
+                                    <input id="linkedin_url" name="linkedin_url" type="url" class="field-input" value="{{ application_form.linkedin_url.value|default_if_none:'' }}" placeholder="https://linkedin.com/in/...">
+                                    {% for error in application_form.linkedin_url.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="field-label" for="portefeuille_url">Portfolio ou autre lien utile</label>
+                                    <input id="portefeuille_url" name="portefeuille_url" type="url" class="field-input" value="{{ application_form.portefeuille_url.value|default_if_none:'' }}" placeholder="https://...">
+                                    {% for error in application_form.portefeuille_url.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="field-label" for="lettre_motivation">Message ou lettre de motivation</label>
+                                    <textarea id="lettre_motivation" name="lettre_motivation" class="field-textarea" placeholder="Expliquez pourquoi ce poste vous interesse et ce que vous pouvez apporter.">{{ application_form.lettre_motivation.value|default_if_none:'' }}</textarea>
+                                    {% for error in application_form.lettre_motivation.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="d-flex align-items-start gap-3">
+                                        <input type="checkbox" name="consentement" value="on" {% if application_form.consentement.value %}checked{% endif %} style="margin-top: 4px;">
+                                        <span>J'accepte que mes informations soient utilisees uniquement pour traiter cette candidature et me recontacter.</span>
+                                    </label>
+                                    {% for error in application_form.consentement.errors %}
+                                        <div class="field-error">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            {% if application_form.non_field_errors %}
+                                {% for error in application_form.non_field_errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <div class="privacy-note">
+                                Votre dossier est lie a cette offre uniquement. K-OZONE collecte juste les informations necessaires
+                                a l'etude de votre candidature et au suivi de contact.
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <span class="text-muted">Formats de CV acceptes : PDF, DOC et DOCX.</span>
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold px-4">Envoyer ma candidature</button>
+                            </div>
+                        </form>
+                    {% else %}
+                        <div class="list-block">
+                            <div class="list-block-item">
+                                <i class="bi bi-lock"></i>
+                                <span>Cette opportunite n'accepte plus de nouvelles candidatures.</span>
+                            </div>
+                            <div class="list-block-item">
+                                <i class="bi bi-arrow-left-circle"></i>
+                                <span>Consultez les autres offres disponibles pour poursuivre votre recherche.</span>
+                            </div>
+                        </div>
+                        <a href="{% url 'job' %}" class="btn btn-primary btn-lg rounded-pill mt-4 px-4">Voir les autres opportunites</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if feedback_prompt %}
+            <div class="feedback-card">
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-5">
+                        <span class="feedback-context">
+                            <i class="bi bi-chat-square-quote"></i>
+                            Retour apres candidature
+                        </span>
+                        <h2 class="fw-bold mt-3">Comment s'est passee votre experience sur la plateforme ?</h2>
+                        <p>
+                            Votre candidature a deja ete enregistree pour <strong>{{ feedback_prompt.source_title }}</strong>.
+                            Vous pouvez maintenant laisser une note et un commentaire, sans ressaisir vos informations.
+                        </p>
+
+                        <div class="feedback-profile">
+                            <div><span>Nom</span><strong>{{ feedback_prompt.nom_complet }}</strong></div>
+                            <div><span>Email</span><strong>{{ feedback_prompt.email }}</strong></div>
+                            <div><span>Contexte</span><strong>{{ feedback_prompt.fonction }}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <form method="POST" action="{% url 'retour_job' job.id %}" class="apply-grid">
+                            {% csrf_token %}
+
+                            <div>
+                                <label class="field-label">Votre note</label>
+                                <div class="rating-grid">
+                                    {% for value, label in feedback_form.fields.note.choices %}
+                                        <div>
+                                            <input
+                                                type="radio"
+                                                id="feedback-note-{{ value }}"
+                                                name="note"
+                                                value="{{ value }}"
+                                                {% if feedback_form.note.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}
+                                            >
+                                            <label for="feedback-note-{{ value }}">
+                                                <i class="bi bi-star-fill"></i>
+                                                <span>{{ label }}</span>
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                {% for error in feedback_form.note.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div>
+                                <label class="field-label" for="feedback-commentaire">Votre commentaire</label>
+                                <textarea
+                                    id="feedback-commentaire"
+                                    name="commentaire"
+                                    class="field-textarea"
+                                    placeholder="Partagez votre ressenti sur la clarte des informations, le formulaire ou votre experience generale."
+                                >{{ feedback_form.commentaire.value|default_if_none:'' }}</textarea>
+                                {% for error in feedback_form.commentaire.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            {% if feedback_form.non_field_errors %}
+                                {% for error in feedback_form.non_field_errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <div class="privacy-note">
+                                Votre note et votre commentaire servent a construire la section temoignages de la plateforme
+                                affichee sur l'accueil, a partir des parcours reels apres candidature ou inscription.
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold">
+                                    Envoyer mon retour
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if related_jobs %}
+            <div class="mt-5">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Autres opportunites</h2>
+                        <p class="text-muted mb-0">Quelques offres proches pour poursuivre votre recherche.</p>
+                    </div>
+                    <a href="{% url 'job' %}" class="btn btn-outline-primary rounded-pill px-4">Toutes les offres</a>
+                </div>
+
+                <div class="row g-4">
+                    {% for related_job in related_jobs %}
+                        <div class="col-lg-4">
+                            <article class="related-card">
+                                <span class="badge text-bg-light mb-3">{{ related_job.get_type_contrat_display }}</span>
+                                <h3 class="h5 fw-bold">{{ related_job.type_besoin }}</h3>
+                                <p class="mb-3">{{ related_job.description_poste|truncatewords:22 }}</p>
+                                <div class="d-flex flex-column gap-2 text-muted mb-4">
+                                    <span><i class="bi bi-building me-2"></i>{{ related_job.entreprise }}</span>
+                                    {% if related_job.lieu %}
+                                        <span><i class="bi bi-geo-alt me-2"></i>{{ related_job.lieu }}</span>
+                                    {% endif %}
+                                    <span><i class="bi bi-calendar-event me-2"></i>Limite {{ related_job.date_limite|date:"d/m/Y" }}</span>
+                                </div>
+                                <a href="{% url 'detail_job' related_job.id %}" class="btn btn-outline-primary rounded-pill fw-semibold w-100">Voir l'offre</a>
+                            </article>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock content %}

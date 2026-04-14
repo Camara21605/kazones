@@ -1,241 +1,235 @@
 {% load static %}
 
-<main class="main">
+<style>
+  .recruit-shell .hero-box {
+    background:
+      radial-gradient(circle at top right, rgba(255,255,255,0.2), transparent 26%),
+      linear-gradient(135deg, #081a38 0%, #104183 58%, #1e76d1 100%);
+    color: #fff;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 26px 65px rgba(8, 26, 56, 0.18);
+  }
+  .recruit-shell .hero-box p {
+    color: rgba(255,255,255,0.82);
+    max-width: 760px;
+    margin: 12px 0 0;
+  }
+  .recruit-shell .mini-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    height: 100%;
+  }
+  .recruit-shell .mini-card strong {
+    display: block;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .recruit-shell .table-card h5 {
+    font-weight: 700;
+  }
+  .recruit-shell .section-note {
+    color: #637084;
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+  .recruit-shell .offer-title {
+    font-weight: 700;
+    color: #10233f;
+  }
+  .recruit-shell .offer-subtitle {
+    color: #637084;
+    font-size: 0.92rem;
+  }
+  .recruit-shell .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.84rem;
+  }
+  .recruit-shell .status-pill.open {
+    background: #ecf9f0;
+    color: #16734a;
+  }
+  .recruit-shell .status-pill.draft {
+    background: #fff7e8;
+    color: #b97712;
+  }
+  .recruit-shell .status-pill.closed {
+    background: #fff2f1;
+    color: #b84945;
+  }
+  .recruit-shell .app-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(16, 35, 63, 0.08);
+  }
+  .recruit-shell .app-card:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .recruit-shell .app-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    color: #114a9a;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+</style>
+
+<main id="main" class="main recruit-shell">
   <div class="container-fluid">
+    {% if messages %}
+      <div class="mb-4">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-    <!-- KPI Cards -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-3">
-        <div class="kpi-card d-flex align-items-center gap-3">
-          <i class="bi bi-building fs-2 text-primary"></i>
-          <div>
-            <h6 class="mb-0">Entreprises</h6>
-            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
-          </div>
+    <section class="hero-box mb-4">
+      <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+        <div>
+          <span class="badge rounded-pill text-bg-light text-primary mb-3">Administration recrutement</span>
+          <h1 class="h3 fw-bold mb-0">Publiez les offres et centralisez les candidatures.</h1>
+          <p>
+            Cette vue est dediee au recrutement: publication d'opportunites, suivi des dates limites
+            et lecture rapide des candidatures recues depuis le site public.
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="{% url 'job' %}" class="btn btn-outline-light rounded-pill px-4">Voir la page publique</a>
+          <button class="btn btn-light rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#addJobModal">
+            <i class="bi bi-plus-circle me-2"></i>Nouvelle offre
+          </button>
         </div>
       </div>
 
-      <div class="col-md-3">
-        <div class="kpi-card d-flex align-items-center gap-3">
-          <i class="bi bi-people-fill fs-2 text-success"></i>
-          <div>
-            <h6 class="mb-0">Responsables</h6>
-            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+      <div class="row g-3 mt-1">
+        <div class="col-md-4">
+          <div class="mini-card">
+            <strong>{{ recruitment_total }}</strong>
+            <span>offres en base</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mini-card">
+            <strong>{{ recruitment_open_total }}</strong>
+            <span>offres actuellement ouvertes</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mini-card">
+            <strong>{{ recruitment_application_total }}</strong>
+            <span>candidatures recues</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="col-md-3">
-        <div class="kpi-card d-flex align-items-center gap-3">
-          <i class="bi bi-telephone-fill fs-2 text-warning"></i>
-          <div>
-            <h6 class="mb-0">Téléphones</h6>
-            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+    <div class="row g-4">
+      <div class="col-xl-8">
+        <section class="table-card h-100">
+          <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+            <div>
+              <h5 class="mb-1">Offres publiees</h5>
+              <p class="section-note">Chaque ligne resume l'offre, sa date limite et le volume de candidatures.</p>
+            </div>
+            <span class="badge text-bg-primary fs-6">{{ recruitment_closing_soon_total }} cloture{{ recruitment_closing_soon_total|pluralize }} bientot</span>
           </div>
-        </div>
-      </div>
 
-      <div class="col-md-3">
-        <div class="kpi-card d-flex align-items-center gap-3">
-          <i class="bi bi-envelope-fill fs-2 text-info"></i>
-          <div>
-            <h6 class="mb-0">Emails</h6>
-            <h4 class="mb-0">{{ entreprises.paginator.count }}</h4>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Offre</th>
+                  <th>Contrat</th>
+                  <th>Lieu</th>
+                  <th>Date limite</th>
+                  <th>Statut</th>
+                  <th>Candidatures</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for recrutement in recrutements %}
+                  <tr>
+                    <td>
+                      <div class="offer-title">{{ recrutement.type_besoin }}</div>
+                      <div class="offer-subtitle">{{ recrutement.entreprise }}</div>
+                    </td>
+                    <td>{{ recrutement.get_type_contrat_display }}</td>
+                    <td>{{ recrutement.lieu|default:"-" }}</td>
+                    <td>{{ recrutement.date_limite|date:"d/m/Y" }}</td>
+                    <td>
+                      <span class="status-pill
+                        {% if recrutement.statut == 'publiee' %}open
+                        {% elif recrutement.statut == 'brouillon' %}draft
+                        {% else %}closed{% endif %}">
+                        {{ recrutement.get_statut_display }}
+                      </span>
+                    </td>
+                    <td>{{ recrutement.total_candidatures }}</td>
+                    <td class="text-end">
+                      <a href="{% url 'detail_job' recrutement.id %}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Voir</a>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                      Aucune offre n'a encore ete publiee. Utilisez le bouton "Nouvelle offre" pour commencer.
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TABLE -->
-    <div class="table-card mb-4">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5>Liste des entreprises</h5>
-
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEntrepriseModal">
-          <i class="bi bi-plus-circle"></i> Ajouter
-        </button>
+        </section>
       </div>
 
-      <div class="table-responsive">
-        <table class="table table-hover align-middle">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Logo</th>
-              <th>Nom entreprise</th>
-              <th>Responsable</th>
-              <th>Email</th>
-              <th>Téléphone</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
+      <div class="col-xl-4">
+        <section class="table-card h-100">
+          <div class="mb-3">
+            <h5 class="mb-1">Candidatures recentes</h5>
+            <p class="section-note">Les derniers dossiers transmis depuis la page publique.</p>
+          </div>
 
-          <tbody>
-            {% for entreprise in entreprises %}
-            <tr>
-              <td>{{ forloop.counter }}</td>
-
-              <td>
-                <img 
-                  src="{% if entreprise.profil %}{{ entreprise.profil.url }}{% else %}{% static 'images/default-logo.png' %}{% endif %}" 
-                  width="45" height="45"
-                  class="rounded shadow-sm"
-                >
-              </td>
-
-              <!-- Nom entreprise -->
-              <td>{{ entreprise.nom }}</td>
-
-              <!-- Responsable -->
-              <td>{{ entreprise.prenom }}</td>
-
-              <td>{{ entreprise.email }}</td>
-              <td>{{ entreprise.telephone }}</td>
-
-              <td class="text-center">
-                <button class="btn btn-warning btn-sm"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editEntrepriseModal{{ entreprise.id }}">
-                  <i class="bi bi-pencil-fill"></i>
-                </button>
-
-                <a href="{% url 'supprimer_entreprise' entreprise.id %}"
-                   class="btn btn-danger btn-sm"
-                   onclick="return confirm('Supprimer cette entreprise ?')">
-                  <i class="bi bi-trash-fill"></i>
-                </a>
-              </td>
-            </tr>
-            {% empty %}
-            <tr>
-              <td colspan="7" class="text-center text-muted">
-                Aucune entreprise trouvée
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-
-      <!-- PAGINATION -->
-      <nav class="mt-3">
-        <ul class="pagination justify-content-center">
-
-          {% if entreprises.has_previous %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ entreprises.previous_page_number }}">Précédent</a>
-            </li>
-          {% else %}
-            <li class="page-item disabled">
-              <span class="page-link">Précédent</span>
-            </li>
-          {% endif %}
-
-          {% for num in entreprises.paginator.page_range %}
-            <li class="page-item {% if entreprises.number == num %}active{% endif %}">
-              <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-            </li>
+          {% for candidature in recent_candidatures %}
+            <article class="app-card">
+              <div class="app-avatar">{{ candidature.nom_affiche|first|upper }}</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between gap-3 flex-wrap">
+                  <div>
+                    <div class="offer-title">{{ candidature.nom_affiche }}</div>
+                    <div class="offer-subtitle">{{ candidature.recrutement.type_besoin }}</div>
+                  </div>
+                  <span class="status-pill
+                    {% if candidature.statut == 'nouvelle' %}open
+                    {% elif candidature.statut == 'analyse' or candidature.statut == 'preselection' %}draft
+                    {% else %}closed{% endif %}">
+                    {{ candidature.get_statut_display }}
+                  </span>
+                </div>
+                <div class="offer-subtitle mt-2">{{ candidature.email }}{% if candidature.telephone %} - {{ candidature.telephone }}{% endif %}</div>
+                <div class="offer-subtitle">{{ candidature.date_candidature|date:"d/m/Y H:i" }}</div>
+              </div>
+            </article>
+          {% empty %}
+            <p class="text-muted mb-0">Aucune candidature n'a encore ete recue.</p>
           {% endfor %}
-
-          {% if entreprises.has_next %}
-            <li class="page-item">
-              <a class="page-link" href="?page={{ entreprises.next_page_number }}">Suivant</a>
-            </li>
-          {% else %}
-            <li class="page-item disabled">
-              <span class="page-link">Suivant</span>
-            </li>
-          {% endif %}
-
-        </ul>
-      </nav>
+        </section>
+      </div>
     </div>
   </div>
 </main>
-
-
-<!-- ================= MODAL AJOUT ================= -->
-<div class="modal fade" id="addEntrepriseModal" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-
-      <div class="modal-header">
-        <h5 class="modal-title">Ajouter une entreprise</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-
-      <div class="modal-body">
-        <form method="POST" action="{% url 'ajouter_entreprise' %}" enctype="multipart/form-data">
-          {% csrf_token %}
-
-          <div class="row g-3">
-
-            <div class="col-md-6">
-              <input name="nom" class="form-control" placeholder="Nom entreprise" required>
-            </div>
-
-            <div class="col-md-6">
-              <input name="prenom" class="form-control" placeholder="Prénom responsable" required>
-            </div>
-
-            <div class="col-md-6">
-              <input name="email" type="email" class="form-control" placeholder="Email" required>
-            </div>
-
-            <div class="col-md-6">
-              <input name="telephone" class="form-control" placeholder="Téléphone" required>
-            </div>
-
-            <div class="col-md-6">
-              <input type="password" name="password" class="form-control" placeholder="Mot de passe" required>
-            </div>
-
-            <div class="col-md-6">
-              <input type="password" name="password2" class="form-control" placeholder="Confirmer mot de passe" required>
-            </div>
-
-            <div class="col-md-6">
-              <input type="file" name="profil" class="form-control">
-            </div>
-
-            <div class="col-12 text-end">
-              <button class="btn btn-primary">Ajouter</button>
-            </div>
-
-          </div>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-
-<!-- ================= MODALS EDIT ================= -->
-{% for entreprise in entreprises %}
-<div class="modal fade" id="editEntrepriseModal{{ entreprise.id }}" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-
-      <div class="modal-header">
-        <h5>Modifier Entreprise</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-
-      <div class="modal-body">
-        <form method="POST" action="{% url 'modifier_entreprise' entreprise.id %}">
-          {% csrf_token %}
-
-          <input name="nom" value="{{ entreprise.nom }}" class="form-control mb-2">
-          <input name="prenom" value="{{ entreprise.prenom }}" class="form-control mb-2">
-          <input name="email" value="{{ entreprise.email }}" class="form-control mb-2">
-          <input name="telephone" value="{{ entreprise.telephone }}" class="form-control mb-2">
-
-          <button class="btn btn-primary">Modifier</button>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</div>
-{% endfor %}

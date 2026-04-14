@@ -4,186 +4,56 @@
 {% block lien_entete %}
     <link href="{% static 'administrateur/recrutements.css' %}" rel="stylesheet">
 {% endblock lien_entete %}
+
 {% block contenu %}
-
-
-
-
-
-
-<!-- HERO -->
 <header class="hero">
-<div class="container">
-<h1>Offres d'emploi</h1>
-<p class="mt-2">Trouvez des opportunités adaptées à votre profil et boostez votre carrière.</p>
-</div>
+    <div class="container">
+        <h1>Offres d'emploi</h1>
+        <p class="mt-2">Un apercu des opportunites publiees par K-OZONE.</p>
+    </div>
 </header>
 
-<!-- FILTER BAR -->
-<div class="container">
-<div class="filter-bar">
-<div class="row g-3 align-items-end">
-
-<div class="col-md-4">
-<label class="fw-semibold mb-1">Domaine</label>
-<select class="form-select">
-<option>Tout</option>
-<option>Administration</option>
-<option>Gestion / Finance</option>
-<option>Techniques / Ingénierie</option>
-<option>Marketing / Commercial</option>
-<option>Ressources Humaines</option>
-</select>
-</div>
-
-<div class="col-md-4">
-<label class="fw-semibold mb-1">Lieu</label>
-<select class="form-select">
-<option>Indifférent</option>
-<option>Conakry</option>
-<option>Boké</option>
-<option>Kindia</option>
-<option>Kankan</option>
-</select>
-</div>
-
-<div class="col-md-4">
-<label class="fw-semibold mb-1">Recherche</label>
-<input class="form-control" placeholder="Ex : assistant, comptable, superviseur…">
-</div>
-
-</div>
-
-<div class="row mt-3">
-<div class="col-md-3 ms-auto">
-<button class="btn btn-primary w-100 fw-semibold"><i class="bi bi-search me-1"></i> Rechercher</button>
-</div>
-</div>
-</div>
-</div>
-
-<!-- JOB LIST -->
-<!-- JOB LIST -->
 <section class="container py-5">
-  <div class="row g-4 justify-content-center">
-
-    <!-- JOB CARD 1 -->
-    <div class="col-md-4">
-      <div class="job-card">
-        <img src="image.jpeg" alt="Assistant Administratif" class="img-fluid rounded-3 mb-3">
-        <div class="job-card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold">Assistant Administratif</h5>
-            <span class="badge bg-primary">CDI</span>
-          </div>
-          <p class="text-muted mt-2">Soutenir la gestion administrative, suivi des dossiers, coordination interne.</p>
-          <div class="d-flex align-items-center text-muted mb-3">
-            <i class="bi bi-geo-alt me-2"></i> Conakry
-            <i class="bi bi-calendar-event ms-4 me-2"></i> Limite : 20 Jan
-          </div>
-          <a href="job_detail.html" class="btn btn-outline-primary w-100 fw-semibold">Voir l'offre →</a>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="job-card">
+                <img src="{% static 'administrateur/images/personne.jpg' %}" alt="Assistant administratif" class="img-fluid rounded-3 mb-3">
+                <div class="job-card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold">Assistant Administratif</h5>
+                        <span class="badge bg-primary">CDI</span>
+                    </div>
+                    <p class="text-muted mt-2">Suivi administratif, coordination interne et appui operationnel.</p>
+                    <a href="{% url 'job' %}" class="btn btn-outline-primary w-100 fw-semibold">Voir les offres -></a>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-
-    <!-- JOB CARD 2 -->
-    <div class="col-md-4">
-      <div class="job-card">
-        <img src="image.jpeg" alt="Responsable RH" class="img-fluid rounded-3 mb-3">
-        <div class="job-card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold">Responsable RH</h5>
-            <span class="badge bg-success">CDD</span>
-          </div>
-          <p class="text-muted mt-2">Gestion du personnel, recrutement, supervision RH, stratégie.</p>
-          <div class="d-flex align-items-center text-muted mb-3">
-            <i class="bi bi-geo-alt me-2"></i> Kindia
-            <i class="bi bi-calendar-event ms-4 me-2"></i> Limite : 25 Jan
-          </div>
-          <a href="job_detail.html" class="btn btn-outline-primary w-100 fw-semibold">Voir l'offre →</a>
+        <div class="col-md-4">
+            <div class="job-card">
+                <img src="{% static 'administrateur/images/personne.jpg' %}" alt="Responsable RH" class="img-fluid rounded-3 mb-3">
+                <div class="job-card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold">Responsable RH</h5>
+                        <span class="badge bg-success">CDD</span>
+                    </div>
+                    <p class="text-muted mt-2">Gestion du personnel, recrutement et supervision RH.</p>
+                    <a href="{% url 'job' %}" class="btn btn-outline-primary w-100 fw-semibold">Voir les offres -></a>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-
-    <!-- JOB CARD 3 -->
-    <div class="col-md-4">
-      <div class="job-card">
-        <img src="image.jpeg" alt="Comptable Junior" class="img-fluid rounded-3 mb-3">
-        <div class="job-card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold">Comptable Junior</h5>
-            <span class="badge bg-warning text-dark">Intérim</span>
-          </div>
-          <p class="text-muted mt-2">Traitement comptable, archivage, saisie, états financiers.</p>
-          <div class="d-flex align-items-center text-muted mb-3">
-            <i class="bi bi-geo-alt me-2"></i> Boké
-            <i class="bi bi-calendar-event ms-4 me-2"></i> Limite : 12 Fév
-          </div>
-          <a href="job_detail.html" class="btn btn-outline-primary w-100 fw-semibold">Voir l'offre →</a>
+        <div class="col-md-4">
+            <div class="job-card">
+                <img src="{% static 'administrateur/images/personne.jpg' %}" alt="Chef de projet" class="img-fluid rounded-3 mb-3">
+                <div class="job-card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold">Chef de Projet</h5>
+                        <span class="badge bg-danger">Urgent</span>
+                    </div>
+                    <p class="text-muted mt-2">Coordination technique, reporting et pilotage d'equipe.</p>
+                    <a href="{% url 'job' %}" class="btn btn-outline-primary w-100 fw-semibold">Voir les offres -></a>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-
-    <!-- JOB CARD 4 -->
-    <div class="col-md-4">
-      <div class="job-card">
-        <img src="image.jpeg" alt="Chef de Projet" class="img-fluid rounded-3 mb-3">
-        <div class="job-card-body">
-          <div class="d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold">Chef de Projet</h5>
-            <span class="badge bg-danger">Urgent</span>
-          </div>
-          <p class="text-muted mt-2">Supervision, coordination technique, reporting, gestion d'équipe.</p>
-          <div class="d-flex align-items-center text-muted mb-3">
-            <i class="bi bi-geo-alt me-2"></i> Conakry
-            <i class="bi bi-calendar-event ms-4 me-2"></i> Limite : 05 Fév
-          </div>
-          <a href="job_detail.html" class="btn btn-outline-primary w-100 fw-semibold">Voir l'offre →</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
 </section>
-
-
-
-<!-- WHY K-OZONE -->
-<section class="container pb-5">
-<h3 class="fw-bold mb-4">Pourquoi postuler via K-OZONE ?</h3>
-<div class="row g-4">
-<div class="col-md-4">
-<div class="why-card h-100">
-<i class="bi bi-person-badge"></i>
-<h5 class="fw-bold mt-3">Accompagnement complet</h5>
-<p class="text-muted">Nous vous guidons dans tout le processus de recrutement.</p>
-</div>
-</div>
-<div class="col-md-4">
-<div class="why-card h-100">
-<i class="bi bi-stars"></i>
-<h5 class="fw-bold mt-3">Accès à des entreprises fiables</h5>
-<p class="text-muted">Un réseau national de partenaires et d’employeurs sérieux.</p>
-</div>
-</div>
-<div class="col-md-4">
-<div class="why-card h-100">
-<i class="bi bi-check2-circle"></i>
-<h5 class="fw-bold mt-3">Opportunités réelles</h5>
-<p class="text-muted">Nos offres sont vérifiées, fiables et adaptées au marché guinéen.</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-<h2 class="fw-bold">Vous ne trouvez pas une offre adaptée ?</h2>
-<p class="mb-4">Déposez votre CV et rejoignez notre base de talents.</p>
-<a href="candidate_register.html" class="btn btn-light btn-lg px-4 fw-bold">Déposer mon CV</a>
-</section>
-
-
-
-
 {% endblock contenu %}

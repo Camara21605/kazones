@@ -17,7 +17,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-dev-key')
 
 DEBUG = True  # ⚠️ mettre False en production
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 
 
 # =========================================
@@ -75,6 +75,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'k-ozone.wsgi.application'
 
+# =========================================
+# UTILISATEUR PERSONNALISÉ
+# =========================================
+AUTH_USER_MODEL = 'administrateur.User'
 
 # =========================================
 # BASE DE DONNÉES
@@ -87,10 +91,6 @@ DATABASES = {
 }
 
 
-# =========================================
-# UTILISATEUR PERSONNALISÉ
-# =========================================
-AUTH_USER_MODEL = 'administrateur.User'
 
 
 # =========================================
@@ -146,6 +146,9 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD')
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# Email de contact (destination)
+CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'yyh73325@gmail.com')
 
 
 # =========================================

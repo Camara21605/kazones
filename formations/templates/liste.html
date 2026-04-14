@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content%}
+ <!-- Styles -->
+    <style>
+        /* ---------- HERO ---------- */
+        .hero {
+            height: 55vh;
+            background: linear-gradient(135deg, rgba(3,16,46,0.88), rgba(0,67,155,0.88)),
+                        url('img/hero_formations.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+    </style>
+
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+    <div class="container">
+        <h1>Nos Formations Professionnelles</h1>
+        <p class="mt-3">Des programmes adaptés aux réalités du marché.</p>
+    </div>
+</header>
+
+<!-- ===== FILTER BAR ===== -->
+<div class="container">
+    <div class="filter-bar">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+                <label class="fw-semibold mb-1">Catégorie</label>
+                <select class="form-select">
+                    <option>Toutes les catégories</option>
+                    <option>Commerce & Marketing</option>
+                    <option>GRH</option>
+                    <option>Microfinance</option>
+                    <option>Top Management</option>
+                    <option>ISO</option>
+                    <option>Entrepreneuriat</option>
+                </select>
+            </div>
+
+            <div class="col-md-5">
+                <label class="fw-semibold mb-1">Recherche rapide</label>
+                <input type="text" class="form-control" placeholder="Ex : Leadership, Marketing, ISO…">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary w-100">
+                    <i class="bi bi-search me-1"></i> Rechercher
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ===== TRAININGS ===== -->
+<section class="container py-5">
+
+    <div class="row g-4">
+
+        <!-- 1 -->
+        <div class="col-md-4">
+            <div class="training-card">
+                <img src="image.jpeg" alt="">
+                <div class="content">
+                    <h5>Commerce & Marketing</h5>
+                    <p>Stratégies marketing, excellence commerciale, relation client.</p>
+                    <a href="formation_detail.html" class="text-primary fw-bold">Découvrir →</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+{% endblock content %}

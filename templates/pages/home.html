@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block services %}
+    {% include "composants/services.html" %}
+{% endblock services %}
+
+{% block content %}
+<main class="home-page">
+    <section class="home-section">
+        <div class="container">
+            <div class="section-shell">
+                <span class="section-badge">
+                    <i class="bi bi-collection-play-fill"></i>
+                    Parcours formations et opportunites
+                </span>
+
+                <div class="section-title-wrap">
+                    <div>
+                        <h2 class="fw-bold">Des parcours concrets pour se former, postuler et evoluer.</h2>
+                        <p>
+                            La page d'accueil met en avant quelques formations et opportunites reelles,
+                            puis les temoignages partages apres inscription a une formation ou candidature a une offre.
+                        </p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="{% url 'formations' %}" class="btn btn-outline-primary rounded-pill px-4">Voir les formations</a>
+                        <a href="{% url 'job' %}" class="btn btn-primary rounded-pill px-4">Voir les opportunites</a>
+                    </div>
+                </div>
+
+                <div class="counter-strip">
+                    <div class="counter-card">
+                        <strong>{{ formations_total }}</strong>
+                        <span>formation{{ formations_total|pluralize }} disponible{{ formations_total|pluralize }}</span>
+                    </div>
+                    <div class="counter-card">
+                        <strong>{{ jobs_total }}</strong>
+                        <span>offre{{ jobs_total|pluralize }} publiee{{ jobs_total|pluralize }}</span>
+                    </div>
+                    <div class="counter-card">
+                        <strong>{{ jobs_open_total }}</strong>
+                        <span>opportunite{{ jobs_open_total|pluralize }} encore ouverte{{ jobs_open_total|pluralize }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="container">
+            <div class="section-title-wrap mb-4">
+                <div>
+                    <span class="section-badge">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        Quelques formations
+                    </span>
+                </div>
+                <a href="{% url 'formations' %}" class="link-arrow">Tout voir <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-4">
+                {% for formation in formations_preview %}
+                    <div class="col-lg-4">
+                        <article class="preview-card">
+                            <img
+                                src="{% if formation.image %}{{ formation.image.url }}{% else %}{% static 'administrateur/images/image6.jpg' %}{% endif %}"
+                                alt="{{ formation.titre }}"
+                            >
+                            <div class="preview-card-body">
+                                <div class="meta-row">
+                                    <span class="soft-badge">{{ formation.categorie.nom }}</span>
+                                    <span class="text-muted">{{ formation.duree }}</span>
+                                </div>
+                                <h3 class="fw-bold">{{ formation.titre }}</h3>
+                                <p>{{ formation.description|truncatewords:24 }}</p>
+                                <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                                    <small class="text-muted">{{ formation.get_niveau_display }} | {{ formation.get_modalite_display }}</small>
+                                    <a href="{% url 'detail_formation' formation.slug %}" class="link-arrow">Decouvrir <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-panel">
+                            Aucune formation n'est encore visible. Cette zone affichera automatiquement les prochaines formations publiees.
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="container">
+            <div class="section-title-wrap mb-4">
+                <div>
+                    <span class="section-badge">
+                        <i class="bi bi-briefcase-fill"></i>
+                        Quelques opportunites
+                    </span>
+                </div>
+                <a href="{% url 'job' %}" class="link-arrow">Toutes les offres <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-4">
+                {% for opportunity in opportunities_preview %}
+                    <div class="col-lg-4">
+                        <article class="opportunity-card">
+                            <div class="meta-row">
+                                <span class="soft-badge">{{ opportunity.get_type_contrat_display }}</span>
+                                <span class="soft-badge">{{ opportunity.get_mode_travail_display }}</span>
+                            </div>
+                            <h3 class="fw-bold">{{ opportunity.type_besoin }}</h3>
+                            <p>{{ opportunity.description_poste|truncatewords:26 }}</p>
+
+                            <div class="opportunity-meta">
+                                <span><i class="bi bi-building"></i>{{ opportunity.entreprise }}</span>
+                                <span><i class="bi bi-geo-alt"></i>{{ opportunity.lieu|default:"Lieu a preciser" }}</span>
+                                <span><i class="bi bi-calendar-event"></i>Limite {{ opportunity.date_limite|date:"d/m/Y" }}</span>
+                            </div>
+
+                            <a href="{% url 'detail_job' opportunity.id %}" class="btn btn-outline-primary rounded-pill w-100 fw-semibold">
+                                Voir l'opportunite
+                            </a>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-panel">
+                            Aucune opportunite n'est encore publiee. Les nouvelles offres apparaitront ici automatiquement.
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section testimonials-section">
+        <div class="container">
+            <div class="section-title-wrap mb-4">
+                <div>
+                    <span class="section-badge">
+                        <i class="bi bi-chat-quote-fill"></i>
+                        Temoignages de la plateforme
+                    </span>
+                    <p>
+                        Ces avis sont la vitrine de l'experience vecue sur la plateforme apres une inscription a une formation
+                        ou une candidature a une opportunite.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                {% for testimonial in testimonials %}
+                    <div class="col-lg-4">
+                        <article class="testimonial-card">
+                            <div class="rating-line" aria-label="{{ testimonial.note }} sur 5">
+                                {% for _ in testimonial.stars_filled %}
+                                    <i class="bi bi-star-fill"></i>
+                                {% endfor %}
+                                {% for _ in testimonial.stars_empty %}
+                                    <i class="bi bi-star"></i>
+                                {% endfor %}
+                                <span class="score">{{ testimonial.note }}/5</span>
+                            </div>
+
+                            <p>"{{ testimonial.commentaire }}"</p>
+
+                            <div class="testimonial-head">
+                                <div class="testimonial-person">
+                                    <strong>{{ testimonial.nom_complet }}</strong>
+                                    <span>{{ testimonial.fonction|default:"Visiteur K-OZONE" }}</span>
+                                </div>
+                                <div class="quote-icon">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-panel">
+                            Les temoignages s'afficheront ici apres les premieres inscriptions ou candidatures finalisees,
+                            puis le depot d'une note et d'un commentaire.
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}
