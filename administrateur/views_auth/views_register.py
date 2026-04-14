@@ -95,6 +95,6 @@ def register(request):
         )
 
         messages.success(request, "Compte super administrateur créé avec succès 🎉")
-        return redirect("login")
+        return redirect("admin_kozone:login")
 
     return render(request, "administrateur/register.html")

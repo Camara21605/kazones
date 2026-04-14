@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
-from .models import DemandeRecrutement, Entreprise
+from recrutements.models import Offre, Entreprise
 
 
 # Create your views here.

@@ -1,0 +1,62 @@
+{% load static %}
+
+<!-- ══════ TOPBAR ══════ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="menuToggle" aria-label="Menu">
+      <i class="bi bi-list" style="font-size:1.3rem"></i>
+    </button>
+    <div class="logo-box">
+      <img src="{% static 'administrateur/images/logo.jpg' %}" 
+          alt="logo"
+          style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+    </div>
+
+    <div>
+      <div class="brand-name">K-OZONE</div>
+      <div class="brand-sub" id="currentPageName">Tableau de bord</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="tb-action-btn outline" onclick="openModal('modalPrivate')">
+      <i class="bi bi-envelope-plus"></i><span>Message individuel</span>
+    </button>
+    <button class="tb-action-btn filled" onclick="openModal('modalGroup')">
+      <i class="bi bi-send-fill"></i><span>Message général</span>
+    </button>
+    <button class="tb-btn" id="notifBtn" title="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+    </button>
+    <div class="dropdown" style="position:relative">
+
+  <!-- Avatar bouton -->
+  <button class="avatar-btn" id="avatarBtn">
+    {% if admin.profil %}
+      <img src="{{ admin.profil.url }}" alt="avatar" style="width:35px; height:35px; border-radius:50%; object-fit:cover;">
+    {% else %}
+      {{ admin.prenom|slice:":1" }}{{ admin.nom|slice:":1" }}
+    {% endif %}
+  </button>
+
+  <!-- Menu dropdown -->
+  <div id="avatarMenu" style="display:none; position:absolute; right:0; top:44px; background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-lg); width:160px; z-index:200;">
+
+    <!-- Infos admin -->
+    <div style="padding:10px 14px; border-bottom:1px solid var(--border);">
+      <div style="font-weight:700; font-size:.83rem;">{{ admin.prenom }} {{ admin.nom }}</div>
+      <div style="font-size:.73rem; color:var(--muted);">{{ admin.email }}</div>
+    </div>
+
+    <!-- Boutons -->
+    <button onclick="openModal('modalProfile'); closeAvatarMenu()" style="width:100%; padding:9px 14px; background:none; border:none; cursor:pointer; text-align:left; font-size:.83rem; font-family:inherit;">
+      Profil
+    </button>
+    <button onclick="closeAvatarMenu()" style="width:100%; padding:9px 14px; background:none; border:none; text-align:left; font-size:.83rem; color:var(--danger); font-family:inherit; cursor:pointer;">
+      Déconnexion
+    </button>
+
+  </div>
+</div>
+  </div>
+</header>

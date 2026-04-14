@@ -46,7 +46,7 @@ def login(request):
         request.session['admin_profil'] = user.profil.url if user.profil else '/static/images/default_avatar.png'
         request.session['admin_role'] = user.role
 
-        return redirect('tableau_de_bord')
+        return redirect('admin_kozone:tableau_de_bord')
 
     # GET : formulaire vide
     return render(request, "administrateur/login.html", {"login_error": login_error})

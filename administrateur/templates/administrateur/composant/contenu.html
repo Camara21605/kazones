@@ -1,0 +1,426 @@
+<!-- ══════ MAIN ══════ -->
+<main class="main" id="main">
+
+  <!-- ── PAGE: DASHBOARD ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-speedometer2"></i> Tableau de bord</h1>
+      <div style="font-size:.82rem;color:var(--muted);" id="currentDate"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="stat-num">1 248</div>
+          <div class="stat-label">Utilisateurs inscrits</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+8% ce mois</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-briefcase-fill"></i></div>
+        <div>
+          <div class="stat-num">94</div>
+          <div class="stat-label">Offres actives</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>+3 nouvelles</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="stat-num">27</div>
+          <div class="stat-label">Formations publiées</div>
+          <div class="stat-change down"><i class="bi bi-arrow-down-short"></i>-1 ce mois</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="bi bi-envelope-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashMsgCount">3</div>
+          <div class="stat-label">Messages reçus</div>
+          <div class="stat-change up" id="dashUnreadChange"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card-ui">
+        <div class="card-header-ui">
+          <div class="card-title">Activité récente</div>
+          <span class="badge badge-active">En direct</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-dot blue"></div>
+            <div>
+              <div class="activity-text">Nouvel utilisateur inscrit — <strong>Fatoumata Diallo</strong></div>
+              <div class="activity-time">Il y a 5 minutes</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div>
+              <div class="activity-text">Offre publiée — <strong>Développeur Full Stack</strong></div>
+              <div class="activity-time">Il y a 23 minutes</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot amber"></div>
+            <div>
+              <div class="activity-text">Message reçu de <strong>Ousmane Barry</strong> — Partenariat</div>
+              <div class="activity-time">Il y a 2 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot red"></div>
+            <div>
+              <div class="activity-text">Formation <strong>GRH Avancé</strong> mise à jour</div>
+              <div class="activity-time">Il y a 3 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot blue"></div>
+            <div>
+              <div class="activity-text">Actualité publiée — <strong>K-OZONE ouvre à Kindia</strong></div>
+              <div class="activity-time">Hier, 16h04</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div>
+              <div class="activity-text">Nouvelle inscription à la formation <strong>Python IA</strong></div>
+              <div class="activity-time">Hier, 10h30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-ui">
+          <div class="card-header-ui">
+            <div class="card-title">Aperçu rapide</div>
+          </div>
+          <div class="quick-stat-row">
+            <div class="quick-stat">
+              <div class="num">94%</div>
+              <div class="lbl">Taux remplissage</div>
+            </div>
+            <div class="quick-stat" style="background:linear-gradient(135deg,#10b981,#059669)">
+              <div class="num">4.8</div>
+              <div class="lbl">Note moyenne</div>
+            </div>
+          </div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Offres pourvues</span>
+              <span style="font-weight:700;">68 / 94</span>
+            </div>
+            <div style="height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;">
+              <div style="width:72%;height:100%;background:linear-gradient(90deg,var(--primary),#6366f1);border-radius:3px;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <span>Formations complètes</span>
+              <span style="font-weight:700;">18 / 27</span>
+            </div>
+            <div style="height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;">
+              <div style="width:67%;height:100%;background:linear-gradient(90deg,var(--success),#34d399);border-radius:3px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-ui">
+          <div class="card-header-ui">
+            <div class="card-title">Accès rapides</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button onclick="navigate('offres')" style="padding:10px;background:var(--primary-light);border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--primary);">
+              <i class="bi bi-plus-circle me-1"></i>Ajouter offre
+            </button>
+            <button onclick="navigate('formations')" style="padding:10px;background:#fef3c7;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#d97706;">
+              <i class="bi bi-plus-circle me-1"></i>Ajouter formation
+            </button>
+            <button onclick="navigate('actualites')" style="padding:10px;background:#ede9fe;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#7c3aed;">
+              <i class="bi bi-plus-circle me-1"></i>Publier actualité
+            </button>
+            <button onclick="navigate('messagerie')" style="padding:10px;background:#d1fae5;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#059669;">
+              <i class="bi bi-envelope me-1"></i>Messagerie
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ <!-- ── PAGE: OFFRES ── -->
+<div class="page" id="page-offres">
+  <div class="page-header">
+    <h1 class="page-title"><i class="bi bi-briefcase-fill"></i> Offres d'emploi</h1>
+    <button class="tb-action-btn filled" onclick="openModal('modalAddOffre')">
+      <i class="bi bi-plus-lg"></i><span>Nouvelle offre</span>
+    </button>
+  </div>
+  <div class="card-ui">
+    <div class="filter-bar">
+      <input class="filter-input" id="offreSearch" placeholder="Rechercher une offre…">
+      <select class="filter-select" id="offreStatus">
+        <option value="">Tous les statuts</option>
+        <option value="active">Actif</option>
+        <option value="pending">En attente</option>
+        <option value="closed">Clôturé</option>
+      </select>
+      <button class="btn-filter" onclick="renderOffres()">Filtrer</button>
+    </div>
+    <div class="table-responsive">
+      <table class="table" id="offresTable">
+        <thead>
+          <tr>
+            <th>Titre du poste</th>
+            <th>Entreprise</th>
+            <th>Localisation</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for offre in offres %}
+          <tr>
+            <td>{{ offre.titre }}</td>
+            <td>{{ offre.entreprise.nom_entreprise }}</td>
+            <td>{{ offre.localisation }}</td>
+            <td>{{ offre.statut|title }}</td>
+            <td>{{ offre.date_creation|date:"d/m/Y" }}</td>
+            <td>
+              <a href="{% url 'administrateur:modifier_offre' offre.id %}" class="btn btn-sm btn-primary">Modifier</a>
+              <a href="{% url 'administrateur:supprimer_offre' offre.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" style="text-align:center;">Aucune offre disponible</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination-wrap">
+      <div style="font-size:.82rem;color:var(--muted);">
+        Total : <strong>{{ offres.count }}</strong> offres
+      </div>
+      <div class="pager" id="offresPages"></div>
+    </div>
+  </div>
+</div>
+
+  <!-- ── PAGE: FORMATIONS ── -->
+  <div class="page" id="page-formations">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-mortarboard-fill"></i> Formations</h1>
+      <button class="tb-action-btn filled" onclick="openModal('modalAddFormation')">
+        <i class="bi bi-plus-lg"></i><span>Nouvelle formation</span>
+      </button>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="formSearch" placeholder="Rechercher une formation…">
+        <select class="filter-select" id="formCat">
+          <option value="">Toutes catégories</option>
+          <option value="tech">Technologie</option>
+          <option value="gestion">Gestion</option>
+          <option value="langues">Langues</option>
+        </select>
+        <button class="btn-filter" onclick="renderFormations()">Filtrer</button>
+      </div>
+      <div class="grid-cards" id="formationsGrid"></div>
+      <div style="margin-top:16px;text-align:center;font-size:.82rem;color:var(--muted);" id="formTotal"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: ACTUALITES ── -->
+  <div class="page" id="page-actualites">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-newspaper"></i> Actualités</h1>
+      <button class="tb-action-btn filled" onclick="openModal('modalAddActu')">
+        <i class="bi bi-plus-lg"></i><span>Nouvelle actualité</span>
+      </button>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="actuSearch" placeholder="Rechercher une actualité…">
+        <button class="btn-filter" onclick="renderActus()">Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr><th>Titre</th><th>Catégorie</th><th>Date</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="actusTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: UTILISATEURS ── -->
+  <div class="page" id="page-utilisateurs">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-people-fill"></i> Utilisateurs</h1>
+      <button class="tb-action-btn filled" onclick="openModal('modalAddUser')">
+        <i class="bi bi-person-plus-fill"></i><span>Ajouter</span>
+      </button>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="userSearch" placeholder="Nom, email…">
+        <select class="filter-select" id="userRole">
+          <option value="">Tous les rôles</option>
+          <option value="admin">Admin</option>
+          <option value="user">Utilisateur</option>
+          <option value="recruteur">Recruteur</option>
+        </select>
+        <button class="btn-filter" onclick="renderUsers()">Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr><th>Utilisateur</th><th>Email</th><th>Rôle</th><th>Inscrit le</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-wrap">
+        <div style="font-size:.82rem;color:var(--muted);">Total : <strong id="userTotal">0</strong> utilisateurs</div>
+        <div class="pager" id="usersPages"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: MESSAGERIE ── -->
+  <div class="page" id="page-messagerie">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-envelope-paper-fill"></i> Messagerie</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="tb-action-btn outline" onclick="openModal('modalPrivate')">
+          <i class="bi bi-envelope-plus"></i><span>Message individuel</span>
+        </button>
+        <button class="tb-action-btn filled" onclick="openModal('modalGroup')">
+          <i class="bi bi-send-fill"></i><span>Message général</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-envelope-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgTotalStat">0</div>
+          <div class="stat-label">Total messages</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i class="bi bi-envelope-exclamation-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgUnreadStat">0</div>
+          <div class="stat-label">Non lus</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-envelope-check-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgReadStat">0</div>
+          <div class="stat-label">Lus</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="msgSearch" placeholder="Nom, email, sujet…" oninput="if(this.value==='')renderMessages()">
+        <select class="filter-select" id="msgStatus">
+          <option value="">Tous les statuts</option>
+          <option value="nonlu">Non lu</option>
+          <option value="lu">Lu</option>
+        </select>
+        <select class="filter-select" id="msgOrder">
+          <option value="recent">Plus récents</option>
+          <option value="old">Plus anciens</option>
+        </select>
+        <button class="btn-filter" onclick="applyMsgFilters()">Filtrer</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table" id="messagesTable">
+          <thead>
+            <tr>
+              <th style="width:9%">État</th>
+              <th style="width:22%">Expéditeur</th>
+              <th style="width:38%">Objet</th>
+              <th style="width:16%">Date</th>
+              <th style="width:15%">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="messagesTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-wrap">
+        <div class="page-size-sel">
+          Afficher
+          <select id="pageSize" onchange="msgState.pageSize=parseInt(this.value);msgState.page=1;renderMessages()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+          </select>
+          par page — Total : <strong id="msgTotalCount">0</strong>
+        </div>
+        <div class="pager" id="msgPager"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: PARAMÈTRES ── -->
+  <div class="page" id="page-parametres">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-gear-fill"></i> Paramètres</h1>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <div class="card-ui">
+        <div class="card-title" style="margin-bottom:16px">Informations du site</div>
+        <div class="form-group"><label class="form-label">Nom du site</label><input class="form-control" value="K-OZONE"></div>
+        <div class="form-group"><label class="form-label">Email de contact</label><input class="form-control" value="contact@k-ozone.com" type="email"></div>
+        <div class="form-group"><label class="form-label">Téléphone</label><input class="form-control" value="+224 620 000 000"></div>
+        <div class="form-group"><label class="form-label">Adresse</label><textarea class="form-control" rows="2">Conakry, Guinée</textarea></div>
+        <button class="btn-modal primary" onclick="showToast('Paramètres sauvegardés !','success')">Enregistrer</button>
+      </div>
+      <div class="card-ui">
+        <div class="card-title" style="margin-bottom:16px">Sécurité</div>
+        <div class="form-group"><label class="form-label">Mot de passe actuel</label><input class="form-control" type="password"></div>
+        <div class="form-group"><label class="form-label">Nouveau mot de passe</label><input class="form-control" type="password"></div>
+        <div class="form-group"><label class="form-label">Confirmer</label><input class="form-control" type="password"></div>
+        <button class="btn-modal primary" onclick="showToast('Mot de passe mis à jour !','success')">Mettre à jour</button>
+      </div>
+      <div class="card-ui">
+        <div class="card-title" style="margin-bottom:16px">Notifications</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+            <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;">
+            Nouveaux messages
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+            <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;">
+            Nouvelles inscriptions
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+            <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px;">
+            Alertes de sécurité
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+            <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;">
+            Rapports hebdomadaires
+          </label>
+        </div>
+        <button class="btn-modal primary" style="margin-top:16px;" onclick="showToast('Préférences sauvegardées !','success')">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+</main>

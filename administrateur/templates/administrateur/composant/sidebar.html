@@ -1,0 +1,58 @@
+<!-- ══════ SIDEBAR ══════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-scroll">
+    <div class="sidebar-section">Navigation</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+      <li class="nav-item">
+        <button class="nav-link active" data-page="dashboard">
+          <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="offres">
+          <i class="bi bi-briefcase-fill"></i><span>Offres</span>
+          <span class="nav-badge" id="badgeOffres">12</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="formations">
+          <i class="bi bi-mortarboard-fill"></i><span>Formations</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="actualites">
+          <i class="bi bi-newspaper"></i><span>Actualités</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="utilisateurs">
+          <i class="bi bi-people-fill"></i><span>Utilisateurs</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="messagerie">
+          <i class="bi bi-envelope-fill"></i><span>Messagerie</span>
+          <span class="nav-badge" id="badgeMsgs">0</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-section" style="margin-top:14px">Paramètres</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+      <li class="nav-item">
+        <button class="nav-link" data-page="parametres">
+          <i class="bi bi-gear-fill"></i><span>Paramètres</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="openModal('modalProfile')">
+      <div class="user-avatar">AD</div>
+      <div class="user-info">
+        <div class="name">Admin K-OZONE</div>
+        <div class="role">Super administrateur</div>
+      </div>
+    </div>
+  </div>
+</aside>
