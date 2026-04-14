@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="formation-page">
+    <header class="formation-page-hero">
+        <div class="container">
+            <h1>Nos Formations Professionnelles</h1>
+            <p class="mt-3">Des programmes adaptes aux realites du marche.</p>
+        </div>
+    </header>
+
+    <section class="container py-5">
+        <div class="row g-4">
+            {% for formation in formations %}
+            <div class="col-md-4">
+                <div class="training-card">
+                    <img
+                        src="{% if formation.image %}{{ formation.image.url }}{% else %}{% static 'administrateur/images/image6.jpg' %}{% endif %}"
+                        alt="{{ formation.titre }}"
+                    >
+                    <div class="content">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary-subtle text-primary">{{ formation.categorie.nom }}</span>
+                            <small class="text-muted">{{ formation.duree }}</small>
+                        </div>
+                        <h5>{{ formation.titre }}</h5>
+                        <p>{{ formation.description|truncatewords:18 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">{{ formation.get_niveau_display }} | {{ formation.get_modalite_display }}</small>
+                            <a href="{% url 'detail_formation' formation.slug %}" class="text-primary fw-bold">Decouvrir -></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info mb-0">Aucune formation n'est encore publiee.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock content %}

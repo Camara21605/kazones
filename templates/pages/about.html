@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="about-page">
+    <header class="about-page-hero">
+        <div class="container text-center">
+            <h1 class="animate__animated animate__fadeInDown">Decouvrez K-OZONE</h1>
+            <p class="animate__animated animate__fadeInUp">L'entreprise qui connecte les talents aux meilleures opportunites professionnelles</p>
+        </div>
+    </header>
+
+    <section class="about-section container py-5">
+        <h2 class="section-title animate__animated animate__fadeInUp">Notre <span>Mission & Vision</span></h2>
+        <div id="missionCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="image.jpeg?text=Mission+1" class="d-block w-100" alt="Mission 1">
+              <div class="carousel-caption d-none d-md-block">
+                <p>K-OZONE accompagne les talents depuis 2015 avec un suivi personnalise.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="image.jpeg?text=Mission+2" class="d-block w-100" alt="Mission 2">
+              <div class="carousel-caption d-none d-md-block">
+                <p>Nous visons l'excellence dans la formation et le recrutement professionnel.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="image.jpeg?text=Mission+3" class="d-block w-100" alt="Mission 3">
+              <div class="carousel-caption d-none d-md-block">
+                <p>Innovation et fiabilite au service des talents et entreprises.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="image.jpeg?text=Mission+4" class="d-block w-100" alt="Mission 4">
+              <div class="carousel-caption d-none d-md-block">
+                <p>Creer un impact positif sur le marche de l'emploi guineen et regional.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#missionCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Precedent</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#missionCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+          </button>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="number-card"><h3>500+</h3><p>Candidats accompagnes</p></div>
+            </div>
+            <div class="col-md-3 animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="number-card"><h3>200+</h3><p>Entreprises partenaires</p></div>
+            </div>
+            <div class="col-md-3 animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="number-card"><h3>50+</h3><p>Formations dispensees</p></div>
+            </div>
+            <div class="col-md-3 animate__animated animate__fadeInUp animate__delay-4s">
+                <div class="number-card"><h3>10</h3><p>Ans d'experience</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="section-title animate__animated animate__fadeInUp">Nos <span>Valeurs</span></h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <i class="bi bi-people-fill"></i>
+                    <h5>Professionnalisme</h5>
+                    <p>Excellence et rigueur dans tous nos services</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <i class="bi bi-lightning-fill"></i>
+                    <h5>Innovation</h5>
+                    <p>Solutions modernes pour accompagner nos talents</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card animate__animated animate__fadeInUp animate__delay-3s">
+                    <i class="bi bi-shield-check"></i>
+                    <h5>Fiabilite</h5>
+                    <p>Services et offres verifies pour garantir la qualite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="section-title animate__animated animate__fadeInUp">Notre <span>Equipe</span></h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="team-card">
+                    <img src="image.jpeg" alt="CEO">
+                    <h5>Fatoumata Diallo</h5>
+                    <p>Directrice Generale</p>
+                    <p>Fondatrice de K-OZONE, experte en gestion des talents et developpement professionnel.</p>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="team-card">
+                    <img src="image.jpeg" alt="RH Manager">
+                    <h5>Abdoulaye Camara</h5>
+                    <p>Responsable RH</p>
+                    <p>Supervise le recrutement et le suivi des talents pour garantir la satisfaction client.</p>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="team-card">
+                    <img src="image.jpeg" alt="CTO">
+                    <h5>Moussa Keita</h5>
+                    <p>Directeur Technique</p>
+                    <p>En charge des solutions numeriques, plateformes et innovations technologiques.</p>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="team-card">
+                    <img src="image.jpeg" alt="RH Manager">
+                    <h5>Abdoulaye Camara</h5>
+                    <p>Responsable RH</p>
+                    <p>Supervise le recrutement et le suivi des talents pour garantir la satisfaction client.</p>
+                </div>
+            </div>
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="team-card">
+                    <img src="image.jpeg" alt="CTO">
+                    <h5>Moussa Keita</h5>
+                    <p>Directeur Technique</p>
+                    <p>En charge des solutions numeriques, plateformes et innovations technologiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 text-center">
+        <h2 class="section-title animate__animated animate__fadeInUp">Nos <span>Partenaires</span></h2>
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 mt-4">
+            <img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-1s">
+            <img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-2s">
+            <img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-3s">
+            <img src="image.jpeg" alt="Partenaire" class="partner-logo animate__animated animate__fadeInUp animate__delay-4s">
+        </div>
+    </section>
+</main>
+{% endblock content %}

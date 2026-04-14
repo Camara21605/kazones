@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main class="jobs-page">
+    <header class="jobs-hero">
+        <div class="container">
+            <h1>Offres d'emploi</h1>
+            <p>
+                Trouvez des opportunites adaptees a votre profil, ouvrez la fiche detaillee et
+                postulez directement depuis K-OZONE avec un parcours plus clair et plus rapide.
+            </p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>{{ jobs_total }}</strong>
+                    <span>offre{{ jobs_total|pluralize }} publiee{{ jobs_total|pluralize }}</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>{{ jobs_ouvertes }}</strong>
+                    <span>opportunite{{ jobs_ouvertes|pluralize }} ouverte{{ jobs_ouvertes|pluralize }}</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>{{ jobs_urgent }}</strong>
+                    <span>cloture{{ jobs_urgent|pluralize }} dans les 7 jours</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="filter-shell">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-4">
+                    <div>
+                        <h2 class="h4 fw-bold mb-1">Rechercher une opportunite</h2>
+                        <p class="text-muted mb-0">Affinez les offres par mot-cle, contrat, mode de travail et lieu.</p>
+                    </div>
+                    <span class="result-pill">
+                        <i class="bi bi-stars"></i>
+                        {{ jobs|length }} resultat{{ jobs|length|pluralize }}
+                    </span>
+                </div>
+
+                <form method="GET" class="row g-3 align-items-end">
+                    <div class="col-lg-4">
+                        <label class="fw-semibold mb-2" for="q">Recherche</label>
+                        <input
+                            id="q"
+                            name="q"
+                            class="form-control"
+                            placeholder="Ex : assistant, comptable, superviseur..."
+                            value="{{ query }}"
+                        >
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <label class="fw-semibold mb-2" for="contrat">Contrat</label>
+                        <select id="contrat" name="contrat" class="form-select">
+                            <option value="">Tous</option>
+                            {% for value, label in contract_choices %}
+                                <option value="{{ value }}" {% if selected_contrat == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <label class="fw-semibold mb-2" for="mode">Mode</label>
+                        <select id="mode" name="mode" class="form-select">
+                            <option value="">Tous</option>
+                            {% for value, label in mode_choices %}
+                                <option value="{{ value }}" {% if selected_mode == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <label class="fw-semibold mb-2" for="lieu">Lieu</label>
+                        <select id="lieu" name="lieu" class="form-select">
+                            <option value="">Tous</option>
+                            {% for item in locations %}
+                                <option value="{{ item }}" {% if selected_lieu == item %}selected{% endif %}>{{ item }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-lg-2 d-grid">
+                        <button type="submit" class="btn btn-primary fw-semibold">Rechercher</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="jobs-section">
+        <div class="container">
+            {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-4">
+                {% for job in jobs %}
+                    <div class="col-md-6 col-xl-4">
+                        <article class="job-card">
+                            <img src="{% static 'administrateur/images/image6.jpg' %}" alt="{{ job.type_besoin }}">
+                            <div class="job-card-body">
+                                <div class="job-card-head">
+                                    <div>
+                                        <h3 class="fw-bold">{{ job.type_besoin }}</h3>
+                                        <p class="company">{{ job.entreprise }}</p>
+                                    </div>
+                                    <span class="soft-tag {% if job.est_ouverte %}open{% else %}closed{% endif %}">
+                                        {% if job.est_ouverte %}Ouverte{% else %}Cloturee{% endif %}
+                                    </span>
+                                </div>
+
+                                <div class="d-flex gap-2 flex-wrap mb-3">
+                                    <span class="soft-tag">{{ job.get_type_contrat_display }}</span>
+                                    <span class="soft-tag">{{ job.get_mode_travail_display }}</span>
+                                </div>
+
+                                <p class="summary">{{ job.description_poste|truncatewords:24 }}</p>
+
+                                <div class="job-meta">
+                                    <span><i class="bi bi-geo-alt"></i>{{ job.lieu|default:"Lieu a preciser" }}</span>
+                                    <span><i class="bi bi-calendar-event"></i>Limite : {{ job.date_limite|date:"d/m/Y" }}</span>
+                                    <span><i class="bi bi-people"></i>{{ job.nombre_postes }} poste{{ job.nombre_postes|pluralize }}</span>
+                                </div>
+
+                                <a href="{% url 'detail_job' job.id %}" class="btn btn-outline-primary w-100 fw-semibold rounded-pill">
+                                    Voir l'offre
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <h3 class="fw-bold">Aucune offre ne correspond a votre recherche</h3>
+                            <p class="mb-3">Essayez un autre mot-cle, changez un filtre ou revenez plus tard.</p>
+                            <a href="{% url 'job' %}" class="btn btn-primary rounded-pill px-4">Reinitialiser</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Pourquoi postuler via K-OZONE ?</h2>
+                <p class="text-muted mb-0">Un parcours centralise, plus lisible pour les candidats et plus simple pour le suivi.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <i class="bi bi-person-badge"></i>
+                        <h3 class="h5 fw-bold">Accompagnement complet</h3>
+                        <p>Nous guidons les visiteurs depuis la consultation de l'offre jusqu'au depot de leur candidature.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <i class="bi bi-stars"></i>
+                        <h3 class="h5 fw-bold">Offres plus lisibles</h3>
+                        <p>Chaque fiche centralise le poste, les missions, les exigences et le formulaire de candidature.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <i class="bi bi-check2-circle"></i>
+                        <h3 class="h5 fw-bold">Temoignages apres parcours</h3>
+                        <p>Une fois la candidature envoyee, le visiteur peut laisser un retour avec note et commentaire.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-band">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="fw-bold mb-2">Une offre vous interesse ?</h2>
+                        <p>Ouvrez la fiche detaillee pour comprendre le poste, envoyer votre candidature et laisser ensuite votre retour sur la plateforme.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="#q" class="btn btn-light btn-lg rounded-pill fw-semibold px-4">Lancer une recherche</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

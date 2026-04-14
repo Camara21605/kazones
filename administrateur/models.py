@@ -85,10 +85,12 @@ class User(AbstractBaseUser, PermissionsMixin):
 
 
 class MessageContact(models.Model):
-    titre = models.CharField(max_length=255)
+    fullname = models.CharField(max_length=255)
     email = models.EmailField()
+    phone = models.CharField(max_length=50, blank=True)
     objet = models.CharField(max_length=255)
     message = models.TextField()
+    consent = models.BooleanField(default=False)
     date_envoi = models.DateTimeField(auto_now_add=True)
 
 
@@ -97,5 +99,60 @@ class MessageContact(models.Model):
         verbose_name_plural = "Messages de contact"
 
 
+class AbonneNewsletter(models.Model):
+    email = models.EmailField(unique=True)
+    date_abonnement = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Abonne newsletter"
+        verbose_name_plural = "Abonnes newsletter"
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.email
 
 
+class RetourVisiteur(models.Model):
+    STATUS_PENDING = "en_attente"
+    STATUS_PUBLISHED = "publie"
+    STATUS_HIDDEN = "masque"
+
+    STATUS_CHOICES = [
+        (STATUS_PENDING, "En attente"),
+        (STATUS_PUBLISHED, "Publie"),
+        (STATUS_HIDDEN, "Masque"),
+    ]
+
+    NOTE_CHOICES = [(index, f"{index}/5") for index in range(1, 6)]
+
+    nom_complet = models.CharField(max_length=255)
+    email = models.EmailField(blank=True)
+    fonction = models.CharField(max_length=255, blank=True)
+    note = models.PositiveSmallIntegerField(choices=NOTE_CHOICES)
+    commentaire = models.TextField()
+    statut = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default=STATUS_PUBLISHED,
+    )
+    date_creation = models.DateTimeField(auto_now_add=True)
+    date_modification = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Retour visiteur"
+        verbose_name_plural = "Retours visiteurs"
+        ordering = ["-date_creation"]
+
+    def __str__(self):
+        return f"{self.nom_complet} - {self.note}/5"
+
+    @property
+    def stars_filled(self):
+        return range(self.note)
+
+    @property
+    def stars_empty(self):
+        return range(5 - self.note)

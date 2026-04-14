@@ -4,11 +4,10 @@
 
 <body>
 
-   <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg fixed-top" aria-label="Navigation principale">
   <div class="container">
-    <a class="navbar-brand" href="home.html" aria-label="K-OZONE accueil">
-      <img src="images/logo.jpg" alt="K-OZONE" style="height:36px; vertical-align:middle; margin-right:8px;">
+    <a class="navbar-brand" href="{% url 'home' %}" aria-label="K-OZONE accueil">
+      <img src="{% static 'administrateur/images/logo.jpg' %}" alt="K-OZONE" style="height:36px; vertical-align:middle; margin-right:8px;">
       K-OZONE
     </a>
 
@@ -18,12 +17,12 @@
 
     <div class="collapse navbar-collapse" id="navMain">
       <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="{% url 'accueil'%}">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'services'%}">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'formations'%}">Formations</a></li>
-        <li class="nav-item"><a class="nav-link" href="{%url 'recrutements'%}">Recrutement</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'a_propos'%}">À propos</a></li>
-        <li class="nav-item ms-3"><a class="btn btn-contact" href="{% url 'contacts'%}">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'formations' %}">Formations</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'job' %}">Recrutement</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">A propos</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-contact" href="{% url 'contact' %}">Contact</a></li>
       </ul>
     </div>
   </div>

@@ -1,0 +1,802 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .hero {
+        padding: 122px 0 72px;
+        background:
+            radial-gradient(circle at top right, rgba(111, 195, 255, 0.25), transparent 28%),
+            linear-gradient(135deg, #061a3a 0%, #0c3d84 58%, #1260c9 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -12% -34% auto;
+        width: 360px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 65%);
+        filter: blur(10px);
+        pointer-events: none;
+    }
+    .hero-copy h1 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 16px;
+    }
+    .hero-copy p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: rgba(255,255,255,0.88);
+        max-width: 640px;
+    }
+    .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.16);
+        font-size: 0.92rem;
+        margin-bottom: 18px;
+    }
+    .hero-visual {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 28px;
+        padding: 16px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 26px 70px rgba(6, 26, 58, 0.28);
+    }
+    .hero-visual img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+    .info-box,
+    .section-card,
+    .inscription-panel {
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 18px 45px rgba(13, 36, 73, 0.08);
+        border: 1px solid rgba(13, 36, 73, 0.06);
+    }
+    .info-box {
+        padding: 24px;
+        text-align: center;
+        height: 100%;
+    }
+    .info-box .icon-wrap {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        margin: 0 auto 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(18,96,201,0.16), rgba(12,61,132,0.08));
+        color: #0f5cc0;
+        font-size: 1.35rem;
+    }
+    .info-box h6 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .info-box p {
+        color: #556277;
+        margin-bottom: 0;
+    }
+    .section-card {
+        padding: 30px;
+    }
+    .section-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 22px;
+    }
+    .objective {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(13, 36, 73, 0.08);
+    }
+    .objective:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+    .objective i {
+        color: #0f5cc0;
+        font-size: 1.1rem;
+        margin-top: 4px;
+    }
+    .objective p {
+        margin: 0;
+        color: #334155;
+        line-height: 1.7;
+    }
+    .program-accordion .accordion-item {
+        border: 1px solid rgba(13, 36, 73, 0.08);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+    .program-accordion .accordion-button {
+        font-weight: 700;
+        color: #10233f;
+        background: #f8fbff;
+        box-shadow: none;
+        padding: 20px 22px;
+    }
+    .program-accordion .accordion-button:not(.collapsed) {
+        color: #0f5cc0;
+        background: #eef5ff;
+    }
+    .program-accordion .accordion-body {
+        color: #526173;
+        line-height: 1.8;
+        padding: 20px 22px 24px;
+    }
+    .inscription-panel {
+        padding: 28px;
+        position: sticky;
+        top: 96px;
+    }
+    .inscription-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #edf7f1;
+        color: #1b7a45;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    .inscription-panel h3 {
+        font-size: 1.5rem;
+        margin: 18px 0 12px;
+    }
+    .inscription-panel p {
+        color: #536274;
+        line-height: 1.7;
+    }
+    .inscription-points {
+        padding: 0;
+        list-style: none;
+        margin: 22px 0;
+    }
+    .inscription-points li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        color: #334155;
+    }
+    .inscription-points i {
+        color: #0f5cc0;
+        margin-top: 3px;
+    }
+    .inscription-meta {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+    .inscription-meta div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 16px;
+        border-radius: 16px;
+        background: #f8fbff;
+        color: #1f2d3d;
+        font-size: 0.95rem;
+    }
+    .cta-section {
+        background: linear-gradient(135deg, #071936 0%, #0d3e87 100%);
+        color: white;
+        border-radius: 30px;
+        padding: 42px;
+        box-shadow: 0 24px 60px rgba(8, 25, 54, 0.22);
+    }
+    .cta-section p {
+        color: rgba(255,255,255,0.82);
+        margin-bottom: 0;
+    }
+    .inscription-modal {
+        border: 0;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 32px 90px rgba(7, 25, 54, 0.35);
+    }
+    .inscription-modal .modal-header {
+        padding: 26px 30px;
+        background: linear-gradient(135deg, #071936 0%, #0d3e87 100%);
+        color: white;
+        border-bottom: 0;
+    }
+    .inscription-modal .modal-header .btn-close {
+        filter: invert(1);
+        opacity: 0.9;
+    }
+    .inscription-modal .modal-title {
+        font-size: 1.45rem;
+        font-weight: 800;
+    }
+    .inscription-modal .modal-subtitle {
+        color: rgba(255,255,255,0.78);
+        margin: 8px 0 0;
+    }
+    .modal-aside {
+        height: 100%;
+        background:
+            radial-gradient(circle at top left, rgba(255,255,255,0.2), transparent 32%),
+            linear-gradient(160deg, #0d3e87 0%, #071936 100%);
+        color: white;
+        padding: 34px 28px;
+    }
+    .modal-aside .aside-card {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 22px;
+        padding: 22px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(10px);
+    }
+    .modal-aside h5,
+    .modal-aside h6 {
+        font-weight: 700;
+    }
+    .modal-aside p,
+    .modal-aside li {
+        color: rgba(255,255,255,0.82);
+        line-height: 1.7;
+    }
+    .modal-aside ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .modal-aside li {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    .modal-form-pane {
+        padding: 34px 30px 28px;
+        background: #ffffff;
+    }
+    .form-section-label {
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0f5cc0;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+    .form-group-pro {
+        margin-bottom: 18px;
+    }
+    .form-group-pro label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #10233f;
+    }
+    .input-pro,
+    .select-pro,
+    .textarea-pro {
+        border-radius: 16px;
+        border: 1px solid rgba(16, 35, 63, 0.12);
+        background: #f8fbff;
+        padding: 14px 16px;
+        min-height: 54px;
+        box-shadow: none;
+    }
+    .textarea-pro {
+        min-height: 132px;
+        resize: vertical;
+    }
+    .input-pro:focus,
+    .select-pro:focus,
+    .textarea-pro:focus {
+        border-color: rgba(15, 92, 192, 0.45);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(15, 92, 192, 0.08);
+    }
+    .form-note {
+        background: #f4f8ff;
+        border: 1px solid rgba(15, 92, 192, 0.08);
+        border-radius: 18px;
+        padding: 16px 18px;
+        color: #526173;
+        line-height: 1.65;
+        font-size: 0.95rem;
+    }
+    .feedback-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+        border-radius: 30px;
+        border: 1px solid rgba(13, 36, 73, 0.06);
+        box-shadow: 0 18px 45px rgba(13, 36, 73, 0.08);
+        padding: 30px;
+        margin-top: 28px;
+    }
+    .feedback-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: #eef5ff;
+        color: #0f4ea8;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    .feedback-card p {
+        color: #556277;
+        line-height: 1.75;
+    }
+    .feedback-meta {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0 24px;
+    }
+    .feedback-meta div {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 16px;
+        border-radius: 18px;
+        background: #fff;
+        color: #1f3148;
+        border: 1px solid rgba(13, 36, 73, 0.06);
+    }
+    .rating-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .rating-grid input {
+        display: none;
+    }
+    .rating-grid label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 84px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(16, 35, 63, 0.12);
+        color: #556277;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .rating-grid label i {
+        color: #f3a712;
+        font-size: 1.1rem;
+    }
+    .rating-grid input:checked + label {
+        border-color: rgba(15, 92, 192, 0.45);
+        background: #eef5ff;
+        color: #0f4ea8;
+        box-shadow: 0 0 0 4px rgba(15, 92, 192, 0.08);
+    }
+    .feedback-error {
+        color: #c73e3a;
+        font-size: 0.9rem;
+        margin-top: 6px;
+    }
+    .inscription-modal .modal-footer {
+        border-top: 1px solid rgba(16, 35, 63, 0.08);
+        padding: 18px 30px 24px;
+        background: #fff;
+    }
+    @media (max-width: 991.98px) {
+        .hero {
+            padding-top: 110px;
+        }
+        .hero-visual img {
+            height: 260px;
+        }
+        .inscription-panel {
+            position: static;
+        }
+        .modal-aside,
+        .modal-form-pane {
+            padding: 28px 22px;
+        }
+        .rating-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .cta-section {
+            padding: 28px 22px;
+        }
+        .section-card,
+        .inscription-panel,
+        .feedback-card {
+            padding: 24px 20px;
+        }
+        .inscription-modal .modal-header,
+        .inscription-modal .modal-footer {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }
+</style>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 hero-copy">
+                <span class="hero-tag">
+                    <i class="bi bi-stars"></i>
+                    Formation professionnelle K-OZONE
+                </span>
+                <h1>{{ formation.titre }}</h1>
+                <p>{{ formation.description }}</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-visual">
+                    <img
+                        src="{% if formation.image %}{{ formation.image.url }}{% else %}{% static 'administrateur/images/image6.jpg' %}{% endif %}"
+                        alt="{{ formation.titre }}"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="info-box">
+                <div class="icon-wrap"><i class="bi bi-clock-history"></i></div>
+                <h6>Duree</h6>
+                <p>{{ formation.duree }}</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="info-box">
+                <div class="icon-wrap"><i class="bi bi-layers"></i></div>
+                <h6>Categorie</h6>
+                <p>{{ formation.categorie.nom }}</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="info-box">
+                <div class="icon-wrap"><i class="bi bi-bar-chart"></i></div>
+                <h6>Niveau</h6>
+                <p>{{ formation.get_niveau_display }}</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="info-box">
+                <div class="icon-wrap"><i class="bi bi-person-workspace"></i></div>
+                <h6>Modalite</h6>
+                <p>{{ formation.get_modalite_display }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+            <div class="section-card mb-4">
+                <h3 class="fw-bold">Objectifs de la formation</h3>
+                {% for objectif in formation.objectifs.all %}
+                    <div class="objective">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <p>{{ objectif.contenu }}</p>
+                    </div>
+                {% empty %}
+                    <p class="mb-0 text-muted">Le contenu detaille des objectifs sera ajoute prochainement.</p>
+                {% endfor %}
+            </div>
+
+            <div class="section-card">
+                <h3 class="fw-bold">Programme</h3>
+                <div class="accordion program-accordion" id="programAccordion">
+                    {% for programme in formation.programmes.all %}
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading-{{ forloop.counter }}">
+                                <button
+                                    class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#programme-{{ forloop.counter }}"
+                                    aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                                    aria-controls="programme-{{ forloop.counter }}"
+                                >
+                                    {{ programme.titre }}
+                                </button>
+                            </h2>
+                            <div
+                                id="programme-{{ forloop.counter }}"
+                                class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                                aria-labelledby="heading-{{ forloop.counter }}"
+                                data-bs-parent="#programAccordion"
+                            >
+                                <div class="accordion-body">{{ programme.contenu|linebreaksbr }}</div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="mb-0 text-muted">Le programme detaille sera bientot disponible.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <aside class="inscription-panel">
+                <span class="inscription-badge">
+                    <i class="bi bi-check2-circle"></i>
+                    Inscriptions ouvertes
+                </span>
+                <h3>Inscription accompagnee et suivi professionnel</h3>
+                <p>
+                    Remplissez votre demande en quelques minutes. Notre equipe verifie votre
+                    profil, confirme la disponibilite de la session et vous recontacte rapidement.
+                </p>
+
+                <div class="inscription-meta">
+                    <div><span>Delai de retour</span><strong>24h a 48h</strong></div>
+                    <div><span>Accompagnement</span><strong>100% humain</strong></div>
+                    <div><span>Canal de suivi</span><strong>Email ou telephone</strong></div>
+                </div>
+
+                <ul class="inscription-points">
+                    <li><i class="bi bi-shield-check"></i><span>Traitement professionnel et confidentiel de votre inscription.</span></li>
+                    <li><i class="bi bi-clipboard-check"></i><span>Validation simple avec les informations utiles pour organiser votre participation.</span></li>
+                    <li><i class="bi bi-chat-square-text"></i><span>Possibilite de preciser votre motivation ou vos attentes des le premier contact.</span></li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="btn btn-primary btn-lg w-100 rounded-pill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalInscription"
+                >
+                    S'inscrire maintenant
+                </button>
+            </aside>
+        </div>
+    </div>
+
+    <div class="cta-section mt-5">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-2">Pret a rejoindre cette formation ?</h2>
+                <p>Nous vous aidons a finaliser votre inscription avec un parcours clair, rassurant et professionnel.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <button
+                    type="button"
+                    class="btn btn-light btn-lg fw-bold rounded-pill px-4"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalInscription"
+                >
+                    Demarrer l'inscription
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% if feedback_prompt %}
+        <div class="feedback-card">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                    <span class="feedback-pill">
+                        <i class="bi bi-chat-square-quote"></i>
+                        Retour apres inscription
+                    </span>
+                    <h3 class="fw-bold mt-3">Votre inscription est enregistree. Partagez maintenant votre avis.</h3>
+                    <p>
+                        Le formulaire d'avis recupere automatiquement les informations de votre inscription
+                        a <strong>{{ feedback_prompt.source_title }}</strong> pour vous laisser uniquement la note et le commentaire.
+                    </p>
+
+                    <div class="feedback-meta">
+                        <div><span>Nom</span><strong>{{ feedback_prompt.nom_complet }}</strong></div>
+                        <div><span>Email</span><strong>{{ feedback_prompt.email }}</strong></div>
+                        <div><span>Contexte</span><strong>{{ feedback_prompt.fonction }}</strong></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <form method="POST" action="{% url 'retour_formation' formation.slug %}">
+                        {% csrf_token %}
+
+                        <div class="form-group-pro">
+                            <label>Votre note</label>
+                            <div class="rating-grid">
+                                {% for value, label in feedback_form.fields.note.choices %}
+                                    <div>
+                                        <input
+                                            type="radio"
+                                            id="formation-feedback-note-{{ value }}"
+                                            name="note"
+                                            value="{{ value }}"
+                                            {% if feedback_form.note.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}
+                                        >
+                                        <label for="formation-feedback-note-{{ value }}">
+                                            <i class="bi bi-star-fill"></i>
+                                            <span>{{ label }}</span>
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% for error in feedback_form.note.errors %}
+                                <div class="feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group-pro">
+                            <label for="feedback-commentaire">Votre commentaire</label>
+                            <textarea
+                                id="feedback-commentaire"
+                                name="commentaire"
+                                rows="5"
+                                class="form-control textarea-pro"
+                                placeholder="Dites-nous comment vous avez vecu l'inscription a cette formation et la clarte du parcours sur la plateforme."
+                            >{{ feedback_form.commentaire.value|default_if_none:'' }}</textarea>
+                            {% for error in feedback_form.commentaire.errors %}
+                                <div class="feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        {% if feedback_form.non_field_errors %}
+                            {% for error in feedback_form.non_field_errors %}
+                                <div class="feedback-error">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <div class="form-note mb-3">
+                            Ce temoignage pourra ensuite apparaitre sur la page d'accueil parmi les retours de la plateforme,
+                            apres un parcours formation ou recrutement reel.
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                                Envoyer mon retour
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+<div class="modal fade" id="modalInscription" tabindex="-1" aria-labelledby="modalInscriptionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <form method="POST" action="{% url 'inscription_formation' formation.slug %}" class="modal-content inscription-modal">
+            {% csrf_token %}
+            <div class="modal-header">
+                <div>
+                    <h4 class="modal-title" id="modalInscriptionLabel">Inscription a la formation {{ formation.titre }}</h4>
+                    <p class="modal-subtitle">Renseignez votre profil et vos disponibilites. Notre equipe vous recontacte pour la suite.</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <div class="modal-aside">
+                            <div class="aside-card">
+                                <h5 class="mb-3">{{ formation.titre }}</h5>
+                                <p class="mb-0">{{ formation.description|truncatewords:30 }}</p>
+                            </div>
+
+                            <div class="aside-card">
+                                <h6 class="mb-3">Resume de la session</h6>
+                                <ul>
+                                    <li><i class="bi bi-clock-history"></i><span>Duree : {{ formation.duree }}</span></li>
+                                    <li><i class="bi bi-grid"></i><span>Categorie : {{ formation.categorie.nom }}</span></li>
+                                    <li><i class="bi bi-bar-chart"></i><span>Niveau : {{ formation.get_niveau_display }}</span></li>
+                                    <li><i class="bi bi-laptop"></i><span>Modalite : {{ formation.get_modalite_display }}</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="aside-card">
+                                <h6 class="mb-3">Ce qui se passe ensuite</h6>
+                                <ul>
+                                    <li><i class="bi bi-1-circle"></i><span>Nous recevons votre demande d'inscription.</span></li>
+                                    <li><i class="bi bi-2-circle"></i><span>Notre equipe verifie vos informations et votre disponibilite.</span></li>
+                                    <li><i class="bi bi-3-circle"></i><span>Vous etes recontacte avec les prochaines etapes.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="modal-form-pane">
+                            <div class="form-section-label">Informations du participant</div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group-pro">
+                                        <label for="nom">Nom complet</label>
+                                        <input id="nom" name="nom" type="text" class="form-control input-pro" placeholder="Votre nom complet" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-pro">
+                                        <label for="telephone">Telephone</label>
+                                        <input id="telephone" name="telephone" type="text" class="form-control input-pro" placeholder="620 00 00 00" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-pro">
+                                        <label for="email">Adresse email</label>
+                                        <input id="email" name="email" type="email" class="form-control input-pro" placeholder="exemple@gmail.com" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-pro">
+                                        <label for="disponibilite">Disponibilite</label>
+                                        <select id="disponibilite" name="disponibilite" class="form-select select-pro" required>
+                                            <option value="" selected disabled>Choisissez votre disponibilite</option>
+                                            <option value="immediate">Immediate</option>
+                                            <option value="1_semaine">Dans 1 semaine</option>
+                                            <option value="2_semaines">Dans 2 semaines</option>
+                                            <option value="1_mois">Dans 1 mois</option>
+                                            <option value="a_preciser">Autre disponibilite a preciser</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-pro">
+                                        <label for="message">Motivation ou precision utile</label>
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            rows="5"
+                                            class="form-control textarea-pro"
+                                            placeholder="Parlez-nous brievement de votre besoin, de votre contexte ou de vos attentes pour cette formation."
+                                        ></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-note">
+                                        En envoyant ce formulaire, vous transmettez uniquement les informations necessaires
+                                        au traitement de votre inscription. Elles seront utilisees pour vous recontacter
+                                        et organiser votre participation a la formation.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer d-flex justify-content-between flex-wrap gap-3">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                    Annuler
+                </button>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-send-fill me-2"></i>Envoyer mon inscription
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

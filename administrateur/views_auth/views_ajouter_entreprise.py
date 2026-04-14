@@ -1,44 +1,34 @@
-# administrateur/views.py
-
-from django.shortcuts import render, redirect, get_object_or_404
-from django.core.paginator import Paginator
 from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+
 from administrateur.models import User
+
 import random
 import string
 
 
 def gestion_entreprises(request):
     """
-    View unique qui gère :
+    View unique qui gere:
     - affichage
     - ajout
-    - modification
-    - suppression
     """
-
-    # =========================
-    # 🔥 AJOUT ENTREPRISE
-    # =========================
     if request.method == "POST" and "ajouter" in request.POST:
+        nom = request.POST.get("nom")
+        prenom = request.POST.get("prenom")
+        email = request.POST.get("email")
+        telephone = request.POST.get("telephone")
+        profil = request.FILES.get("profil")
 
-        nom = request.POST.get('nom')
-        prenom = request.POST.get('prenom')
-        email = request.POST.get('email')
-        telephone = request.POST.get('telephone')
-        profil = request.FILES.get('profil')
-
-        # Vérifications
         if User.objects.filter(email=email).exists():
-            messages.error(request, "Email déjà utilisé ❌")
-            return redirect('gestion_entreprises')
+            messages.error(request, "Email deja utilise.")
+            return redirect("tableau_de_bord")
 
         if User.objects.filter(telephone=telephone).exists():
-            messages.error(request, "Téléphone déjà utilisé ❌")
-            return redirect('gestion_entreprises')
+            messages.error(request, "Telephone deja utilise.")
+            return redirect("tableau_de_bord")
 
-        # Mot de passe automatique (non utilisé)
-        password = ''.join(random.choices(string.ascii_letters + string.digits, k=10))
+        password = "".join(random.choices(string.ascii_letters + string.digits, k=10))
 
         User.objects.create_user(
             email=email,
@@ -46,62 +36,40 @@ def gestion_entreprises(request):
             nom=nom,
             prenom=prenom,
             telephone=telephone,
-            role='entreprise',
+            role="entreprise",
             profil=profil,
-            is_active=False
+            is_active=False,
         )
 
-        messages.success(request, "Entreprise ajoutée avec succès ✅")
-        return redirect('gestion_entreprises')
+        messages.success(request, "Entreprise ajoutee avec succes.")
+        return redirect("tableau_de_bord")
+
+    return redirect("tableau_de_bord")
 
 
-    # =========================
-    # ✏️ MODIFIER ENTREPRISE
-    # =========================
-    if request.method == "POST" and "modifier" in request.POST:
+def modifier_entreprise(request, user_id):
+    entreprise = get_object_or_404(User, id=user_id, role="entreprise")
 
-        entreprise_id = request.POST.get('entreprise_id')
-        entreprise = get_object_or_404(User, id=entreprise_id, role='entreprise')
+    if request.method == "POST":
+        entreprise.nom = request.POST.get("nom", entreprise.nom)
+        entreprise.prenom = request.POST.get("prenom", entreprise.prenom)
+        entreprise.email = request.POST.get("email", entreprise.email)
+        entreprise.telephone = request.POST.get("telephone", entreprise.telephone)
 
-        entreprise.nom = request.POST.get('nom')
-        entreprise.prenom = request.POST.get('prenom')
-        entreprise.email = request.POST.get('email')
-        entreprise.telephone = request.POST.get('telephone')
-
-        if request.FILES.get('profil'):
-            entreprise.profil = request.FILES.get('profil')
+        if request.FILES.get("profil"):
+            entreprise.profil = request.FILES["profil"]
 
         entreprise.save()
+        messages.success(request, "Entreprise modifiee avec succes.")
 
-        messages.success(request, "Entreprise modifiée avec succès ✏️")
-        return redirect('gestion_entreprises')
+    return redirect("tableau_de_bord")
 
 
-    # =========================
-    # 🗑️ SUPPRESSION
-    # =========================
-    if request.method == "POST" and "supprimer" in request.POST:
+def supprimer_entreprise(request, user_id):
+    entreprise = get_object_or_404(User, id=user_id, role="entreprise")
 
-        entreprise_id = request.POST.get('entreprise_id')
-        entreprise = get_object_or_404(User, id=entreprise_id, role='entreprise')
-
+    if request.method == "POST":
         entreprise.delete()
+        messages.success(request, "Entreprise supprimee.")
 
-        messages.success(request, "Entreprise supprimée 🗑️")
-        return redirect('gestion_entreprises')
-
-
-    # =========================
-    # 📊 AFFICHAGE + PAGINATION
-    # =========================
-    entreprises_list = User.objects.filter(role='entreprise').order_by('-date_creation')
-
-    paginator = Paginator(entreprises_list, 10)
-    page_number = request.GET.get('page')
-    entreprises = paginator.get_page(page_number)
-
-    context = {
-        'entreprises': entreprises
-    }
-
-    return render(request, 'recrutements/contenu/main_entreprise.html', context)
+    return redirect("tableau_de_bord")

@@ -1,107 +1,132 @@
-<!-- Modal Ajouter / Modifier Demande de Recrutement -->
-<div class="modal fade" id="addJobModal" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-      <div class="modal-header border-0">
-        <h5 class="modal-title fw-bold">Ajouter / Modifier une offre</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+<div class="modal fade" id="addJobModal" tabindex="-1" aria-labelledby="addJobModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header border-0 pb-0">
+        <div>
+          <h4 class="modal-title fw-bold" id="addJobModalLabel">Publier une offre ou une opportunite</h4>
+          <p class="text-muted mb-0">Renseignez une fiche claire pour que les visiteurs puissent postuler directement.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
       </div>
-      <div class="modal-body">
-        <!-- Formulaire -->
-        <form id="jobForm" class="row g-3" method="POST" action="{% url 'ajouter_demande' %}" enctype="multipart/form-data">
+
+      <div class="modal-body pt-4">
+        <form id="jobForm" class="row g-3" method="POST" action="{% url 'ajouter_demande' %}">
           {% csrf_token %}
 
-          <!-- Entreprise (caché ou sélectionnable) -->
-          <input type="hidden" name="entreprise_id" value="{{ entreprise.id }}">
-
-          <!-- Type de besoin / poste -->
-          <div class="col-md-6">
-            <label class="form-label">Type de besoin / Poste</label>
-            <input name="type_besoin" class="form-control" required value="{{ form.type_besoin|default_if_none:'' }}">
-            {% if errors.type_besoin %}<p class="text-danger">{{ errors.type_besoin }}</p>{% endif %}
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Intitule du poste</label>
+            <input name="type_besoin" class="form-control" placeholder="Ex : Assistant administratif" required>
           </div>
 
-          <!-- Description du poste -->
-          <div class="col-md-12">
-            <label class="form-label">Description du poste</label>
-            <textarea name="description_poste" class="form-control" rows="4">{{ form.description_poste|default_if_none:'' }}</textarea>
-            {% if errors.description_poste %}<p class="text-danger">{{ errors.description_poste }}</p>{% endif %}
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Entreprise ou porteur de l'offre</label>
+            <input name="entreprise" class="form-control" placeholder="Ex : K-OZONE, Client partenaire..." required>
           </div>
 
-          <!-- Mission -->
-          <div class="col-md-6">
-            <label class="form-label">Mission</label>
-            <textarea name="mission" class="form-control">{{ form.mission|default_if_none:'' }}</textarea>
-            {% if errors.mission %}<p class="text-danger">{{ errors.mission }}</p>{% endif %}
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Lieu</label>
+            <input name="lieu" class="form-control" placeholder="Ex : Conakry">
           </div>
 
-          <!-- Compétences requises -->
-          <div class="col-md-6">
-            <label class="form-label">Compétences requises</label>
-            <textarea name="competence_requise" class="form-control">{{ form.competence_requise|default_if_none:'' }}</textarea>
-            {% if errors.competence_requise %}<p class="text-danger">{{ errors.competence_requise }}</p>{% endif %}
-          </div>
-
-          <!-- Exigences -->
-          <div class="col-md-6">
-            <label class="form-label">Exigences</label>
-            <textarea name="exigence" class="form-control">{{ form.exigence|default_if_none:'' }}</textarea>
-            {% if errors.exigence %}<p class="text-danger">{{ errors.exigence }}</p>{% endif %}
-          </div>
-
-          <!-- Salaire -->
-          <div class="col-md-6">
-            <label class="form-label">Salaire</label>
-            <input name="salaire" class="form-control" value="{{ form.salaire|default_if_none:'' }}">
-            {% if errors.salaire %}<p class="text-danger">{{ errors.salaire }}</p>{% endif %}
-          </div>
-
-          <!-- Type de contrat -->
-          <div class="col-md-6">
-            <label class="form-label">Type de contrat</label>
-            <select name="type_contrat" class="form-select">
-                <option {% if form.type_contrat|default:'' == "CDI" %}selected{% endif %}>CDI</option>
-                <option {% if form.type_contrat|default:'' == "CDD" %}selected{% endif %}>CDD</option>
-                <option {% if form.type_contrat|default:'' == "Stage" %}selected{% endif %}>Stage</option>
-
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Type de contrat</label>
+            <select name="type_contrat" class="form-select" required>
+              <option value="cdi">CDI</option>
+              <option value="cdd">CDD</option>
+              <option value="stage">Stage</option>
+              <option value="interim">Interim</option>
+              <option value="consultance">Consultance</option>
+              <option value="freelance">Freelance</option>
             </select>
-            {% if errors.type_contrat %}<p class="text-danger">{{ errors.type_contrat }}</p>{% endif %}
           </div>
 
-          <!-- Date limite -->
-          <div class="col-md-6">
-            <label class="form-label">Date limite</label>
-            <input type="date" name="date_limite" class="form-control" value="{{ form.date_limite|default_if_none:'' }}">
-            {% if errors.date_limite %}<p class="text-danger">{{ errors.date_limite }}</p>{% endif %}
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Mode de travail</label>
+            <select name="mode_travail" class="form-select" required>
+              <option value="sur_site">Sur site</option>
+              <option value="distance">A distance</option>
+              <option value="hybride">Hybride</option>
+            </select>
           </div>
 
-          <!-- Image / logo (optionnel) -->
-          <div class="col-md-6">
-            <label class="form-label">Image / Logo (optionnel)</label>
-            <input type="file" name="image" accept="image/*" class="form-control">
-            <img id="imgPreview" src="" style="display:none; max-height:120px; border-radius:8px; margin-top:5px;">
-            {% if errors.image %}<p class="text-danger">{{ errors.image }}</p>{% endif %}
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Niveau d'experience</label>
+            <input name="niveau_experience" class="form-control" placeholder="Ex : 2 ans minimum">
           </div>
 
-          <!-- Bouton soumettre -->
-          <div class="col-12 text-end">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Nombre de postes</label>
+            <input name="nombre_postes" type="number" min="1" value="1" class="form-control">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Date limite</label>
+            <input type="date" name="date_limite" class="form-control" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Remuneration</label>
+            <input name="salaire" class="form-control" placeholder="Ex : Selon profil / 2 500 000 GNF">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Email de contact</label>
+            <input name="email_contact" type="email" class="form-control" placeholder="contact@entreprise.com">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Telephone de contact</label>
+            <input name="telephone_contact" class="form-control" placeholder="622 00 00 00">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Resume de l'opportunite</label>
+            <textarea name="description_poste" rows="4" class="form-control" placeholder="Presentez le besoin, le contexte et les objectifs du poste." required></textarea>
+          </div>
+
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Missions principales</label>
+            <textarea name="mission" rows="5" class="form-control" placeholder="Une ligne par mission pour un affichage plus propre."></textarea>
+          </div>
+
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Profil recherche</label>
+            <textarea name="competence_requise" rows="5" class="form-control" placeholder="Une ligne par competence ou qualite attendue."></textarea>
+          </div>
+
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Exigences</label>
+            <textarea name="exigence" rows="4" class="form-control" placeholder="Diplome, disponibilite, contraintes, langues, etc."></textarea>
+          </div>
+
+          <div class="col-lg-6">
+            <label class="form-label fw-semibold">Avantages ou elements complementaires</label>
+            <textarea name="avantages" rows="4" class="form-control" placeholder="Avantages, environnement, primes, accompagnement, etc."></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Statut de publication</label>
+            <select name="statut" class="form-select">
+              <option value="publiee">Publiee</option>
+              <option value="brouillon">Brouillon</option>
+              <option value="fermee">Fermee</option>
+              <option value="archivee">Archivee</option>
+            </select>
+          </div>
+
+          <div class="col-md-8">
+            <div class="alert alert-info mb-0 h-100 d-flex align-items-center">
+              Cette fiche sera visible sur la page recrutement si son statut est <strong class="ms-1 me-1">Publiee</strong>.
+              Les visiteurs pourront ensuite postuler depuis la page detaillee.
+            </div>
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Publier l'offre</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 </div>
-
-<!-- Script pour prévisualiser l'image -->
-<script>
-document.querySelector('input[name="image"]').addEventListener('change', function(e){
-    const reader = new FileReader();
-    reader.onload = function(e){
-        const img = document.getElementById('imgPreview');
-        img.src = e.target.result;
-        img.style.display = 'block';
-    }
-    reader.readAsDataURL(this.files[0]);
-});
-</script>
