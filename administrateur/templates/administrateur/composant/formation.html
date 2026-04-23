@@ -1,0 +1,253 @@
+<!-- =====================================================================
+     PAGE FORMATIONS
+     ===================================================================== -->
+<div class="page" id="page-formations">
+  <div class="page-header">
+    <h1 class="page-title"><i class="bi bi-mortarboard-fill"></i> Formations</h1>
+    <button class="tb-action-btn filled" onclick="openModal('modalAddFormation')">
+      <i class="bi bi-plus-lg"></i><span>Nouvelle formation</span>
+    </button>
+  </div>
+
+  <div class="card-ui">
+    <div class="filter-bar">
+      <input class="filter-input" id="formSearch" placeholder="Rechercher une formation…">
+      <select class="filter-select" id="formCat">
+        <option value="">Toutes catégories</option>
+        <option value="Technologie">Technologie</option>
+        <option value="Gestion">Gestion</option>
+        <option value="Langues">Langues</option>
+        <option value="Finance">Finance</option>
+      </select>
+      <select class="filter-select" id="formModalite">
+        <option value="">Toutes modalités</option>
+        <option value="Présentiel">Présentiel</option>
+        <option value="En ligne">En ligne</option>
+        <option value="Hybride">Hybride</option>
+      </select>
+      <button class="btn-filter" onclick="renderFormations()">Filtrer</button>
+    </div>
+
+    <div class="grid-cards" id="formationsGrid"></div>
+    <div style="margin-top:16px;text-align:center;font-size:.82rem;color:var(--muted);" id="formTotal"></div>
+  </div>
+</div>
+
+
+<!-- =====================================================================
+     MODAL — AJOUTER UNE FORMATION
+     Champs POST → views.ajax_formation_add()
+     ===================================================================== -->
+<div class="modal-overlay" id="modalAddFormation">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-mortarboard-fill me-2"></i>Nouvelle formation</h5>
+      <button class="modal-close" onclick="closeModal('modalAddFormation')">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="modal-body-wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+        <!-- Titre → form_title -->
+        <div class="form-group">
+          <label class="form-label">Titre <span class="text-danger">*</span></label>
+          <input class="form-control" id="form_title" placeholder="Ex: Développement Web" required>
+        </div>
+
+        <!-- Catégorie → form_cat -->
+        <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <select class="form-control" id="form_cat">
+            <option value="Technologie">Technologie</option>
+            <option value="Gestion">Gestion</option>
+            <option value="Langues">Langues</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        <!-- Durée → form_dur -->
+        <div class="form-group">
+          <label class="form-label">Durée</label>
+          <input class="form-control" id="form_dur" placeholder="Ex: 3 mois">
+        </div>
+
+        <!-- Modalité → form_modalite -->
+        <div class="form-group">
+          <label class="form-label">Modalité</label>
+          <select class="form-control" id="form_modalite">
+            <option value="Présentiel">Présentiel</option>
+            <option value="En ligne">En ligne</option>
+            <option value="Hybride">Hybride</option>
+          </select>
+        </div>
+
+        <!-- Niveau → form_niveau -->
+        <div class="form-group">
+          <label class="form-label">Niveau</label>
+          <select class="form-control" id="form_niveau">
+            <option value="">-- Choisir --</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Intermédiaire">Intermédiaire</option>
+            <option value="Avancé">Avancé</option>
+          </select>
+        </div>
+
+        <!-- Prix → form_price -->
+        <div class="form-group">
+          <label class="form-label">Prix (GNF)</label>
+          <input class="form-control" id="form_price" placeholder="Ex: 500000">
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- Description → form_desc -->
+      <div class="form-group">
+        <label class="form-label">Description <span class="text-danger">*</span></label>
+        <textarea class="form-control" id="form_desc" rows="4" required
+                  placeholder="Décrivez le contenu, les objectifs…"></textarea>
+      </div>
+
+      <!-- Image → form_image -->
+      <div class="form-group">
+        <label class="form-label">Image de couverture</label>
+        <input class="form-control" type="file" id="form_image" accept="image/*">
+        <small class="text-muted">Formats acceptés : JPG, PNG, WEBP (optionnel)</small>
+      </div>
+
+      <!-- Statuts -->
+      <div style="display:flex;gap:24px;margin-top:8px;">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="form_active" checked>
+          <label class="form-check-label" for="form_active">Formation active</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="form_statut" checked>
+          <label class="form-check-label" for="form_statut">Publier</label>
+        </div>
+      </div>
+    </div><!-- /modal-body-wrap -->
+
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalAddFormation')">Annuler</button>
+      <button class="btn-modal primary" onclick="addFormation()">
+        <i class="bi bi-plus-lg me-1"></i>Publier
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================================
+     MODAL — MODIFIER UNE FORMATION
+     Champs POST → views.ajax_formation_edit(pk)
+     ===================================================================== -->
+<div class="modal-overlay" id="modalEditFormation">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-pencil-square me-2"></i>Modifier la formation</h5>
+      <button class="modal-close" onclick="closeModal('modalEditFormation')">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="modal-body-wrap">
+      <!-- ID caché -->
+      <input type="hidden" id="edit_form_id">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+        <!-- Titre → edit_form_title -->
+        <div class="form-group">
+          <label class="form-label">Titre <span class="text-danger">*</span></label>
+          <input class="form-control" id="edit_form_title" required>
+        </div>
+
+        <!-- Catégorie → edit_form_cat -->
+        <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <select class="form-control" id="edit_form_cat">
+            <option value="Technologie">Technologie</option>
+            <option value="Gestion">Gestion</option>
+            <option value="Langues">Langues</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        <!-- Durée → edit_form_dur -->
+        <div class="form-group">
+          <label class="form-label">Durée</label>
+          <input class="form-control" id="edit_form_dur" placeholder="Ex: 3 mois">
+        </div>
+
+        <!-- Modalité → edit_form_modalite -->
+        <div class="form-group">
+          <label class="form-label">Modalité</label>
+          <select class="form-control" id="edit_form_modalite">
+            <option value="Présentiel">Présentiel</option>
+            <option value="En ligne">En ligne</option>
+            <option value="Hybride">Hybride</option>
+          </select>
+        </div>
+
+        <!-- Niveau → edit_form_niveau -->
+        <div class="form-group">
+          <label class="form-label">Niveau</label>
+          <select class="form-control" id="edit_form_niveau">
+            <option value="">-- Choisir --</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Intermédiaire">Intermédiaire</option>
+            <option value="Avancé">Avancé</option>
+          </select>
+        </div>
+
+        <!-- Prix → edit_form_price -->
+        <div class="form-group">
+          <label class="form-label">Prix (GNF)</label>
+          <input class="form-control" id="edit_form_price" placeholder="Ex: 500000">
+        </div>
+
+      </div><!-- /grid -->
+
+      <!-- Description → edit_form_desc -->
+      <div class="form-group">
+        <label class="form-label">Description <span class="text-danger">*</span></label>
+        <textarea class="form-control" id="edit_form_desc" rows="4"></textarea>
+      </div>
+
+      <!-- Image → edit_form_image -->
+      <div class="form-group">
+        <label class="form-label">Image de couverture</label>
+        <!-- Aperçu de l'image actuelle -->
+        <div id="edit_form_image_preview" style="margin-bottom:8px;display:none;">
+          <img id="edit_form_image_current" src="" alt="Image actuelle"
+               style="max-height:80px;border-radius:6px;object-fit:cover;">
+          <small class="text-muted d-block">Image actuelle — choisir un fichier pour la remplacer</small>
+        </div>
+        <input class="form-control" type="file" id="edit_form_image" accept="image/*">
+      </div>
+
+      <!-- Statuts -->
+      <div style="display:flex;gap:24px;margin-top:8px;">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="edit_form_active">
+          <label class="form-check-label" for="edit_form_active">Formation active</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="edit_form_statut">
+          <label class="form-check-label" for="edit_form_statut">Publier</label>
+        </div>
+      </div>
+    </div><!-- /modal-body-wrap -->
+
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalEditFormation')">Annuler</button>
+      <button class="btn-modal primary" onclick="saveFormation()">
+        <i class="bi bi-check-lg me-1"></i>Enregistrer
+      </button>
+    </div>
+  </div>
+</div>
+
+

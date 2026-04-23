@@ -9,4 +9,5 @@ urlpatterns = [
     path("service/", TemplateView.as_view(template_name="pages/service.html"), name="services"),
     path("about/", TemplateView.as_view(template_name="pages/about.html"), name="about"),
     path("privacy/", TemplateView.as_view(template_name="pages/privacy.html"), name="privacy"),
+    path("contact/", TemplateView.as_view(template_name="pages/contact.html"), name="contact"),
 ]

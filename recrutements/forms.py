@@ -3,39 +3,9 @@ from pathlib import Path
 from django import forms
 from django.utils import timezone
 
-from .models import Candidature, DemandeRecrutement
+from .models import Candidature
 
 
-class DemandeRecrutementForm(forms.ModelForm):
-    class Meta:
-        model = DemandeRecrutement
-        fields = [
-            "type_besoin",
-            "entreprise",
-            "lieu",
-            "type_contrat",
-            "mode_travail",
-            "niveau_experience",
-            "nombre_postes",
-            "salaire",
-            "email_contact",
-            "telephone_contact",
-            "date_limite",
-            "description_poste",
-            "mission",
-            "competence_requise",
-            "exigence",
-            "avantages",
-            "statut",
-        ]
-
-    def clean_date_limite(self):
-        date_limite = self.cleaned_data["date_limite"]
-        if date_limite < timezone.localdate():
-            raise forms.ValidationError(
-                "La date limite doit etre aujourd'hui ou dans le futur."
-            )
-        return date_limite
 
 
 class CandidatureForm(forms.ModelForm):
@@ -54,6 +24,7 @@ class CandidatureForm(forms.ModelForm):
             "telephone",
             "ville",
             "niveau_etude",
+            "age",
             "experience",
             "disponibilite",
             "cv_fichier",

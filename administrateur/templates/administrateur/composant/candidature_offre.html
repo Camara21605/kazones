@@ -1,0 +1,46 @@
+ <div class="page" id="page-candidatures-offres">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-person-lines-fill"></i> Candidatures — Offres d'emploi</h1>
+      <button class="tb-action-btn outline" onclick="showToast('Export en cours…','success')"><i class="bi bi-download"></i><span>Exporter</span></button>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+      <div class="stat-card"><div class="stat-icon blue"><i class="bi bi-people-fill"></i></div><div><div class="stat-num" id="candOffTotal">0</div><div class="stat-label">Total candidatures</div></div></div>
+      <div class="stat-card"><div class="stat-icon amber"><i class="bi bi-hourglass-split"></i></div><div><div class="stat-num" id="candOffPending">0</div><div class="stat-label">En attente</div></div></div>
+      <div class="stat-card"><div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div><div><div class="stat-num" id="candOffAccepted">0</div><div class="stat-label">Acceptées</div></div></div>
+      <div class="stat-card"><div class="stat-icon red"><i class="bi bi-x-circle-fill"></i></div><div><div class="stat-num" id="candOffRejected">0</div><div class="stat-label">Refusées</div></div></div>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="candOffSearch" placeholder="Nom, email, offre…" oninput="renderCandOffres()">
+        <select class="filter-select" id="candOffStatus" onchange="renderCandOffres()">
+          <option value="">Tous les statuts</option>
+          <option value="pending">En attente</option>
+          <option value="accepted">Acceptée</option>
+          <option value="rejected">Refusée</option>
+          <option value="interview">Entretien</option>
+        </select>
+        <select class="filter-select" id="candOffOffre" onchange="renderCandOffres()">
+          <option value="">Toutes les offres</option>
+        </select>
+        <select class="filter-select" id="candOffOrder" onchange="renderCandOffres()">
+          <option value="recent">Plus récents</option>
+          <option value="old">Plus anciens</option>
+          <option value="name">Nom A-Z</option>
+        </select>
+        <button class="btn-filter" onclick="renderCandOffres()"><i class="bi bi-funnel me-1"></i>Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Candidat</th><th>Offre postulée</th><th>Date</th><th>Statut</th><th>Réponse</th><th>Actions</th></tr></thead>
+          <tbody id="candOffresTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-wrap">
+        <div style="font-size:.82rem;color:var(--muted);">Total : <strong id="candOffCount">0</strong> candidatures</div>
+        <div class="pager" id="candOffPager"></div>
+      </div>
+    </div>
+  </div>
+
+
+ 

@@ -1,0 +1,105 @@
+ <div class="page" id="page-utilisateurs">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-people-fill"></i> Utilisateurs</h1>
+      
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="userSearch" placeholder="Nom, email…">
+        <select class="filter-select" id="userRole">
+          <option value="">Tous les rôles</option>
+          <option value="admin">Admin</option>
+          <option value="user">Utilisateur</option>
+          <option value="recruteur">Recruteur</option>
+        </select>
+        <button class="btn-filter" onclick="renderUsers()">Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr><th>Utilisateur</th><th>Email</th><th>Rôle</th><th>Inscrit le</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-wrap">
+        <div style="font-size:.82rem;color:var(--muted);">Total : <strong id="userTotal">0</strong> utilisateurs</div>
+        <div class="pager" id="usersPages"></div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- ADD USER -->
+<div class="modal-overlay" id="modalAddUser">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h5><i class="bi bi-person-plus-fill me-2"></i>Ajouter un utilisateur</h5>
+      <button class="modal-close" onclick="closeModal('modalAddUser')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <!-- ✅ Deux champs séparés prenom / nom -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group"><label class="form-label">Prénom *</label>
+          <input class="form-control" id="user_prenom" required>
+        </div>
+        <div class="form-group"><label class="form-label">Nom *</label>
+          <input class="form-control" id="user_nom" required>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Email *</label>
+        <input class="form-control" type="email" id="user_email" required>
+      </div>
+      <!-- ✅ Ajout du téléphone (requis par le modèle User) -->
+      <div class="form-group"><label class="form-label">Téléphone</label>
+        <input class="form-control" id="user_telephone" placeholder="+224 6XX XXX XXX">
+      </div>
+      <div class="form-group"><label class="form-label">Rôle</label>
+        <select class="form-control" id="user_role">
+          <!-- ✅ Valeurs qui correspondent exactement aux ROLE_CHOICES du modèle -->
+          <option value="secretaire">Secrétaire</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Mot de passe *</label>
+        <input class="form-control" type="password" id="user_pwd" placeholder="Minimum 6 caractères">
+      </div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalAddUser')">Annuler</button>
+      <button class="btn-modal primary" onclick="addUser()"><i class="bi bi-person-check me-1"></i>Créer</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- EDIT USER -->
+<div class="modal-overlay" id="modalEditUser">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h5><i class="bi bi-person-gear me-2"></i>Modifier l'utilisateur</h5>
+      <button class="modal-close" onclick="closeModal('modalEditUser')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <input type="hidden" id="edit_user_id">
+      <div class="form-group"><label class="form-label">Nom complet *</label><input class="form-control" id="edit_user_name" required></div>
+      <div class="form-group"><label class="form-label">Email *</label><input class="form-control" type="email" id="edit_user_email" required></div>
+      <div class="form-group"><label class="form-label">Rôle</label>
+        <select class="form-control" id="edit_user_role">
+          <option value="secretaire">Secrétaire</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Statut</label>
+        <select class="form-control" id="edit_user_status">
+          <option value="active">Actif</option>
+          <option value="inactive">Inactif</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalEditUser')">Annuler</button>
+      <button class="btn-modal primary" onclick="saveUser()"><i class="bi bi-check-lg me-1"></i>Enregistrer</button>
+    </div>
+  </div>
+</div>

@@ -34,7 +34,7 @@
                 <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-4">
                     <div>
                         <h2 class="h4 fw-bold mb-1">Rechercher une opportunite</h2>
-                        <p class="text-muted mb-0">Affinez les offres par mot-cle, contrat, mode de travail et lieu.</p>
+                        <p class="text-muted mb-0">Affinez les offres par mot-cle, contrat, mode de travail et localisation.</p>
                     </div>
                     <span class="result-pill">
                         <i class="bi bi-stars"></i>
@@ -72,11 +72,11 @@
                         </select>
                     </div>
                     <div class="col-md-4 col-lg-2">
-                        <label class="fw-semibold mb-2" for="lieu">Lieu</label>
-                        <select id="lieu" name="lieu" class="form-select">
+                        <label class="fw-semibold mb-2" for="localisation">localisation</label>
+                        <select id="localisation" name="localisation" class="form-select">
                             <option value="">Tous</option>
                             {% for item in locations %}
-                                <option value="{{ item }}" {% if selected_lieu == item %}selected{% endif %}>{{ item }}</option>
+                                <option value="{{ item }}" {% if selected_localisation == item %}selected{% endif %}>{{ item }}</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -106,7 +106,7 @@
                             <div class="job-card-body">
                                 <div class="job-card-head">
                                     <div>
-                                        <h3 class="fw-bold">{{ job.type_besoin }}</h3>
+                                        <h3 class="fw-bold">{{ job.titre }}</h3>
                                         <p class="company">{{ job.entreprise }}</p>
                                     </div>
                                     <span class="soft-tag {% if job.est_ouverte %}open{% else %}closed{% endif %}">
@@ -119,10 +119,10 @@
                                     <span class="soft-tag">{{ job.get_mode_travail_display }}</span>
                                 </div>
 
-                                <p class="summary">{{ job.description_poste|truncatewords:24 }}</p>
+                                <p class="summary">{{ job.description|truncatewords:24 }}</p>
 
                                 <div class="job-meta">
-                                    <span><i class="bi bi-geo-alt"></i>{{ job.lieu|default:"Lieu a preciser" }}</span>
+                                    <span><i class="bi bi-geo-alt"></i>{{ job.localisation|default:"localisation a preciser" }}</span>
                                     <span><i class="bi bi-calendar-event"></i>Limite : {{ job.date_limite|date:"d/m/Y" }}</span>
                                     <span><i class="bi bi-people"></i>{{ job.nombre_postes }} poste{{ job.nombre_postes|pluralize }}</span>
                                 </div>

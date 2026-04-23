@@ -2,9 +2,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
-<<<<<<< HEAD
-from recrutements.models import Offre, Entreprise
-=======
+
 from django.core.mail import send_mail
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -12,18 +10,18 @@ from django.utils import timezone
 
 from administrateur.forms import RetourVisiteurForm
 
-from .forms import CandidatureForm, DemandeRecrutementForm
-from .models import Candidature, DemandeRecrutement
+from .forms import CandidatureForm
+from .models import Candidature, Offre
 
 PENDING_FEEDBACK_SESSION_KEY = "pending_feedback"
->>>>>>> developpeur
+
 
 
 def _jobs_public_queryset():
     return (
-        DemandeRecrutement.objects.filter(statut=DemandeRecrutement.STATUS_PUBLISHED)
+        Offre.objects.filter(status=Offre.STATUS_PUBLISHED)
         .annotate(nombre_candidatures=Count("candidatures"))
-        .order_by("-date_publication")
+        .order_by("-date_creation")
     )
 
 
@@ -48,9 +46,9 @@ def _job_detail_context(
     feedback_prompt=None,
 ):
     related_jobs = _jobs_public_queryset().exclude(pk=job.pk)
-    if job.lieu or job.type_contrat:
+    if job.localisation or job.type_contrat:
         related_jobs = related_jobs.filter(
-            Q(lieu__iexact=job.lieu) | Q(type_contrat=job.type_contrat)
+            Q(localisation__iexact=job.localisation) | Q(type_contrat=job.type_contrat)
         )
 
     related_jobs = list(related_jobs[:3])
@@ -60,7 +58,7 @@ def _job_detail_context(
             _jobs_public_queryset()
             .exclude(pk=job.pk)
             .exclude(pk__in=fallback_ids)
-            .order_by("-date_publication")[: 3 - len(related_jobs)]
+            .order_by("-date_creation")[: 3 - len(related_jobs)]
         )
         related_jobs.extend(fallback_jobs)
 
@@ -79,22 +77,22 @@ def liste_job(request):
     query = request.GET.get("q", "").strip()
     contrat = request.GET.get("contrat", "").strip()
     mode = request.GET.get("mode", "").strip()
-    lieu = request.GET.get("lieu", "").strip()
+    localisation = request.GET.get("localisation", "").strip()
 
     jobs = _jobs_public_queryset()
     if query:
         jobs = jobs.filter(
-            Q(type_besoin__icontains=query)
+            Q(titre__icontains=query)
             | Q(entreprise__icontains=query)
-            | Q(description_poste__icontains=query)
+            | Q(description__icontains=query)
             | Q(competence_requise__icontains=query)
         )
     if contrat:
         jobs = jobs.filter(type_contrat=contrat)
     if mode:
         jobs = jobs.filter(mode_travail=mode)
-    if lieu:
-        jobs = jobs.filter(lieu__icontains=lieu)
+    if localisation:
+        jobs = jobs.filter(localisation__icontains=localisation)
 
     all_public_jobs = _jobs_public_queryset()
     today = timezone.localdate()
@@ -104,11 +102,11 @@ def liste_job(request):
         "query": query,
         "selected_contrat": contrat,
         "selected_mode": mode,
-        "selected_lieu": lieu,
-        "contract_choices": DemandeRecrutement.TYPE_CONTRAT_CHOICES,
-        "mode_choices": DemandeRecrutement.MODE_TRAVAIL_CHOICES,
-        "locations": all_public_jobs.exclude(lieu="").order_by("lieu").values_list(
-            "lieu", flat=True
+        "selected_lieu": localisation,
+        "contract_choices": Offre.TYPE_CONTRAT_CHOICES,
+        "mode_choices": Offre.MODE_TRAVAIL_CHOICES,
+        "locations": all_public_jobs.exclude(localisation="").order_by("localisation").values_list(
+            "localisation", flat=True
         ).distinct(),
         "jobs_total": all_public_jobs.count(),
         "jobs_ouvertes": all_public_jobs.filter(date_limite__gte=today).count(),
@@ -257,29 +255,3 @@ def retour_job(request, job_id):
         status=400,
     )
 
-
-def ajouter_demande(request):
-    if request.method != "POST":
-        return redirect("tableau_de_bord")
-
-    if not request.session.get("admin_id"):
-        messages.error(
-            request,
-            "Vous devez etre connecte a l'administration pour publier une offre.",
-        )
-        return redirect("login")
-
-    form = DemandeRecrutementForm(request.POST)
-    if form.is_valid():
-        form.save()
-        messages.success(request, "L'offre a ete publiee avec succes.")
-    else:
-        messages.error(
-            request,
-            "Impossible d'enregistrer l'offre. Verifiez les champs du formulaire.",
-        )
-        for errors in form.errors.values():
-            for error in errors:
-                messages.error(request, error)
-
-    return redirect("tableau_de_bord")

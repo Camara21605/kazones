@@ -177,7 +177,7 @@
         <p class="muted mb-0">Abonnez-vous pour recevoir les offres d'emploi, formations et evenements.</p>
       </div>
 
-      <form id="newsletterForm" method="POST" action="{% url 'newsletter_subscribe' %}" class="contact-newsletter-form d-flex flex-column gap-2 align-items-stretch">
+      <form id="newsletterForm" method="POST" action="{% url 'admin_kozone:newsletter_subscribe' %}" class="contact-newsletter-form d-flex flex-column gap-2 align-items-stretch">
         {% csrf_token %}
         <div class="d-flex gap-2 align-items-center">
           <label for="newsletterEmail" class="visually-hidden">Email</label>

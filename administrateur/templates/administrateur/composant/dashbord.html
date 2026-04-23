@@ -1,0 +1,162 @@
+<div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-speedometer2"></i> Tableau de bord</h1>
+      <div style="font-size:.82rem;color:var(--muted);" id="currentDate"></div>
+    </div>
+
+
+
+
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashUserCount">{{ stats.total_users }}</div>
+          <div class="stat-label">Utilisateurs inscrits</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Total inscrits</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-briefcase-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashOffresCount">{{ stats.total_offres_actives }}</div>
+          <div class="stat-label">Offres actives</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>{{ stats.total_offres }} total</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashFormCount">{{ stats.total_formations }}</div>
+          <div class="stat-label">Formations publiées</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>{{ stats.formations_completes }} complètes</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="bi bi-envelope-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashMsgCount">{{ stats.total_messages }}</div>
+          <div class="stat-label">Messages reçus</div>
+          <div class="stat-change up" id="dashUnreadChange"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i class="bi bi-person-check-fill"></i></div>
+        <div>
+          <div class="stat-num" id="dashCandCount">{{ stats.total_candidatures }}</div>
+          <div class="stat-label">Candidatures total</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up-short"></i>Offres + formations</div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="dashboard-grid">
+      <div class="card-ui">
+        <div class="card-header-ui">
+          <div class="card-title">Activité récente</div>
+          <span class="badge badge-active">En direct</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-dot blue"></div>
+            <div>
+              <div class="activity-text">Nouvel utilisateur inscrit — <strong>Fatoumata Diallo</strong></div>
+              <div class="activity-time">Il y a 5 minutes</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div>
+              <div class="activity-text">Offre publiée — <strong>Développeur Full Stack</strong></div>
+              <div class="activity-time">Il y a 23 minutes</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot amber"></div>
+            <div>
+              <div class="activity-text">Message reçu de <strong>Ousmane Barry</strong> — Partenariat</div>
+              <div class="activity-time">Il y a 2 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot red"></div>
+            <div>
+              <div class="activity-text">Formation <strong>GRH Avancé</strong> mise à jour</div>
+              <div class="activity-time">Il y a 3 heures</div>
+            </div>
+          </div>
+          
+          <div class="activity-item">
+            <div class="activity-dot green"></div>
+            <div>
+              <div class="activity-text">Nouvelle inscription à la formation <strong>Python IA</strong></div>
+              <div class="activity-time">Hier, 10h30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card-ui">
+          <div class="card-header-ui">
+            <div class="card-title">Aperçu rapide</div>
+          </div>
+          <div class="quick-stat-row">
+            <div class="quick-stat">
+              <div class="num">94%</div>
+              <div class="lbl">Taux remplissage</div>
+            </div>
+            <div class="quick-stat" style="background:linear-gradient(135deg,#10b981,#059669)">
+              <div class="num">4.8</div>
+              <div class="lbl">Note moyenne</div>
+            </div>
+          </div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Offres pourvues</span>
+              <span style="font-weight:700;">68 / 94</span>
+            </div>
+            <!-- Barre offres pourvues -->
+          <div style="height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;">
+            {% if stats.total_offres > 0 %}
+            <div style="width:{% widthratio stats.offres_pourvues stats.total_offres 100 %}%;height:100%;background:linear-gradient(90deg,var(--primary),#6366f1);border-radius:3px;"></div>
+            {% endif %}
+          </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <span>Formations complètes</span>
+              <span style="font-weight:700;">18 / 27</span>
+            </div>
+            <div style="height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;">
+              <div style="width:67%;height:100%;background:linear-gradient(90deg,var(--success),#34d399);border-radius:3px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-ui">
+          <div class="card-header-ui">
+            <div class="card-title">Accès rapides</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button onclick="navigate('offres')" style="padding:10px;background:var(--primary-light);border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--primary);">
+              <i class="bi bi-plus-circle me-1"></i>Ajouter offre
+            </button>
+            <button onclick="navigate('formations')" style="padding:10px;background:#fef3c7;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#d97706;">
+              <i class="bi bi-plus-circle me-1"></i>Ajouter formation
+            </button>
+            <button onclick="navigate('candidatures-offres')" style="padding:10px;background:#fee2e2;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#dc2626;">
+              <i class="bi bi-person-lines-fill me-1"></i>Candidatures offres
+            </button>
+            <button onclick="navigate('candidatures-formations')" style="padding:10px;background:#ede9fe;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#7c3aed;">
+              <i class="bi bi-person-badge-fill me-1"></i>Candidatures formations
+            </button>
+            <button onclick="openMsgAdmin()" style="padding:10px;background:#d1fae5;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;color:#059669;">
+              <i class="bi bi-envelope me-1"></i>Nouveau message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from administrateur.models import RetourVisiteur
 from formations.models import Formation
-from recrutements.models import DemandeRecrutement
+from recrutements.models import Offre
 
 
 def home(request):
@@ -14,11 +14,11 @@ def home(request):
         .order_by("-date_creation")[:3]
     )
     opportunities = (
-        DemandeRecrutement.objects.filter(
-            statut=DemandeRecrutement.STATUS_PUBLISHED,
+        Offre.objects.filter(
+            status=Offre.STATUS_PUBLISHED,
             date_limite__gte=today,
         )
-        .order_by("date_limite", "-date_publication")[:3]
+        .order_by("date_limite", "-date_creation")[:3]
     )
     testimonials = RetourVisiteur.objects.filter(
         statut=RetourVisiteur.STATUS_PUBLISHED
@@ -29,11 +29,11 @@ def home(request):
         "opportunities_preview": opportunities,
         "testimonials": testimonials,
         "formations_total": Formation.objects.filter(is_active=True).count(),
-        "jobs_total": DemandeRecrutement.objects.filter(
-            statut=DemandeRecrutement.STATUS_PUBLISHED
+        "jobs_total": Offre.objects.filter(
+            status=Offre.STATUS_PUBLISHED
         ).count(),
-        "jobs_open_total": DemandeRecrutement.objects.filter(
-            statut=DemandeRecrutement.STATUS_PUBLISHED,
+        "jobs_open_total": Offre.objects.filter(
+            status=Offre.STATUS_PUBLISHED,
             date_limite__gte=today,
         ).count(),
     }

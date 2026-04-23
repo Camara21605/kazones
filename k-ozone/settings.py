@@ -148,7 +148,7 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # Email de contact (destination)
-CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'yyh73325@gmail.com')
+# CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'yyh73325@gmail.com')
 
 
 # =========================================
@@ -161,3 +161,7 @@ NOM_DU_SITE = "K-OZONE"
 # AUTO FIELD
 # =========================================
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Dans settings.py — pour que @login_required redirige vers ta page login
+LOGIN_URL = '/login/'          # ou le nom d'URL exact de ta vue login
+LOGIN_REDIRECT_URL = '/'       # après connexion, redirige vers le dashboard

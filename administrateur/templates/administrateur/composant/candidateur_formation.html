@@ -1,0 +1,45 @@
+<div class="page" id="page-candidatures-formations">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-person-badge-fill"></i> Candidatures — Formations</h1>
+      <button class="tb-action-btn outline" onclick="showToast('Export en cours…','success')"><i class="bi bi-download"></i><span>Exporter</span></button>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+      <div class="stat-card"><div class="stat-icon blue"><i class="bi bi-people-fill"></i></div><div><div class="stat-num" id="candFormTotal">0</div><div class="stat-label">Total inscriptions</div></div></div>
+      <div class="stat-card"><div class="stat-icon amber"><i class="bi bi-hourglass-split"></i></div><div><div class="stat-num" id="candFormPending">0</div><div class="stat-label">En attente</div></div></div>
+      <div class="stat-card"><div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div><div><div class="stat-num" id="candFormAccepted">0</div><div class="stat-label">Confirmées</div></div></div>
+      <div class="stat-card"><div class="stat-icon red"><i class="bi bi-x-circle-fill"></i></div><div><div class="stat-num" id="candFormRejected">0</div><div class="stat-label">Refusées</div></div></div>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="candFormSearch" placeholder="Nom, email, formation…" oninput="renderCandFormations()">
+        <select class="filter-select" id="candFormStatus" onchange="renderCandFormations()">
+          <option value="">Tous les statuts</option>
+          <option value="pending">En attente</option>
+          <option value="accepted">Confirmée</option>
+          <option value="rejected">Refusée</option>
+          <option value="completed">Terminée</option>
+        </select>
+        <select class="filter-select" id="candFormFormation" onchange="renderCandFormations()">
+          <option value="">Toutes les formations</option>
+        </select>
+        <select class="filter-select" id="candFormOrder" onchange="renderCandFormations()">
+          <option value="recent">Plus récents</option>
+          <option value="old">Plus anciens</option>
+          <option value="name">Nom A-Z</option>
+        </select>
+        <button class="btn-filter" onclick="renderCandFormations()"><i class="bi bi-funnel me-1"></i>Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Candidat</th><th>Formation</th><th>Date</th><th>Statut</th><th>Réponse</th><th>Actions</th></tr></thead>
+          <tbody id="candFormationsTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-wrap">
+        <div style="font-size:.82rem;color:var(--muted);">Total : <strong id="candFormCount">0</strong> inscriptions</div>
+        <div class="pager" id="candFormPager"></div>
+      </div>
+    </div>
+  </div>
+
+

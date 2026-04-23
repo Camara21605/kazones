@@ -77,25 +77,24 @@ def register(request):
                 },
             )
 
+        # ✅ CORRECTION — Laisser Django gérer l'upload directement
+        # Supprimer tout le bloc FileSystemStorage et passer le fichier directement
         User.objects.create_user(
             prenom=prenom,
             nom=nom,
             email=email,
             telephone=telephone,
             role="admin",
-            profil=photo_name,
+            profil=photo,        # ← passer request.FILES directement, Django gère upload_to='avatars/'
             password=password,
             is_staff=True,
             is_superuser=True,
             is_active=True,
         )
 
-<<<<<<< HEAD
-        messages.success(request, "Compte super administrateur créé avec succès 🎉")
+
+        messages.success(request, "Compte administrateur créé avec succès 🎉")
         return redirect("admin_kozone:login")
-=======
-        messages.success(request, "Compte administrateur cree avec succes.")
-        return redirect("login")
->>>>>>> developpeur
+
 
     return render(request, "administrateur/register.html")

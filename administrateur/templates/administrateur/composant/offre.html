@@ -1,0 +1,227 @@
+<div class="page" id="page-offres">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-briefcase-fill"></i> Offres d'emploi</h1>
+      <button class="tb-action-btn filled" onclick="openModal('modalAddOffre')">
+        <i class="bi bi-plus-lg"></i><span>Nouvelle offre</span>
+      </button>
+    </div>
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="offreSearch" placeholder="Rechercher une offre…">
+        <select class="filter-select" id="offreStatus">
+          <option value="">Tous les statuts</option>
+          <option value="active">Actif</option>
+          <option value="pending">En attente</option>
+          <option value="closed">Clôturé</option>
+        </select>
+        <button class="btn-filter" onclick="renderOffres()">Filtrer</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table" id="offresTable">
+          <thead>
+            <tr>
+              <th>Titre du poste</th>
+              <th>Entreprise</th>
+              <th>Localisation</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="offresTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-wrap">
+        <div style="font-size:.82rem;color:var(--muted);">
+          Total : <strong id="offreTotal">0</strong> offres
+        </div>
+        <div class="pager" id="offresPages"></div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- ADD OFFRE -->
+<div class="modal-overlay" id="modalAddOffre">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-briefcase-fill me-2"></i>Nouvelle offre</h5>
+      <button class="modal-close" onclick="closeModal('modalAddOffre')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group"><label class="form-label">Titre du poste</label><input class="form-control" id="off_title" required></div>
+        <div class="form-group">
+          <label class="form-label">Entreprise</label>
+          <select class="form-control" id="off_company" required>
+            <option value="">— Choisir une entreprise —</option>
+            {% for e in entreprises %}
+              <option value="{{ e.name }}">{{ e.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Localisation</label><input class="form-control" id="off_loc" value="Conakry, Guinée"></div>
+        <div class="form-group"><label class="form-label">Type de contrat</label>
+          <select class="form-control" id="off_type">
+            <option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Salaire (optionnel)</label><input class="form-control" id="off_salary" placeholder="Ex: 2 000 000 GNF"></div>
+        <div class="form-group"><label class="form-label">Date limite</label><input class="form-control" type="date" id="off_deadline"></div>
+        <div class="form-group">
+          <label class="form-label">Mode de travail</label>
+          <select class="form-control" id="off_work_mode">
+            <option value="sur_site">Sur site</option>
+            <option value="distance">À distance</option>
+            <option value="hybride">Hybride</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Niveau d'expérience</label>
+          <input class="form-control" id="off_experience" placeholder="Ex: 2 ans minimum">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nombre de postes</label>
+          <input class="form-control" type="number" id="off_postes" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image (optionnel)</label>
+          <input class="form-control" type="file" id="off_image" accept="image/*">
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="off_desc" rows="5" required></textarea></div>
+      <div class="form-group">
+        <label class="form-label">Missions</label>
+        <textarea class="form-control" id="off_mission" rows="3" 
+                  placeholder="Une mission par ligne"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Compétences requises</label>
+        <textarea class="form-control" id="off_competences" rows="3"
+                  placeholder="Une compétence par ligne"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exigences</label>
+        <textarea class="form-control" id="off_exigences" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Avantages</label>
+        <textarea class="form-control" id="off_avantages" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalAddOffre')">Annuler</button>
+      <button class="btn-modal primary" onclick="addOffre()"><i class="bi bi-plus-lg me-1"></i>Publier</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- EDIT OFFRE -->
+<div class="modal-overlay" id="modalEditOffre">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-pencil-square me-2"></i>Modifier l'offre</h5>
+      <button class="modal-close" onclick="closeModal('modalEditOffre')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <input type="hidden" id="edit_off_id">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+        <div class="form-group">
+          <label class="form-label">Titre du poste *</label>
+          <input class="form-control" id="edit_off_title" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Entreprise *</label>
+          <select class="form-control" id="edit_off_company" required>
+            <option value="">— Choisir une entreprise —</option>
+            {% for e in entreprises %}
+              <option value="{{ e.name }}">{{ e.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Localisation</label>
+          <input class="form-control" id="edit_off_loc">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type de contrat</label>
+          <select class="form-control" id="edit_off_type">
+            <option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Salaire</label>
+          <input class="form-control" id="edit_off_salary">
+        </div>
+        <div class="form-group"><label class="form-label">Date limite</label><input class="form-control" type="date" id="edit_off_date"></div>
+
+        <div class="form-group">
+          <label class="form-label">Statut</label>
+          <select class="form-control" id="edit_off_status">
+            <option value="active">Actif</option>
+            <option value="pending">En attente</option>
+            <option value="closed">Clôturé</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mode de travail</label>
+          <select class="form-control" id="edit_off_work_mode">
+            <option value="sur_site">Sur site</option>
+            <option value="distance">À distance</option>
+            <option value="hybride">Hybride</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Niveau d'expérience</label>
+          <input class="form-control" id="edit_off_experience" placeholder="Ex: 2 ans minimum">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nombre de postes</label>
+          <input class="form-control" type="number" id="edit_off_postes" min="1">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Image (optionnel)</label>
+          <input class="form-control" type="file" id="edit_off_image" accept="image/*">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" id="edit_off_desc" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Missions</label>
+        <textarea class="form-control" id="edit_off_mission" rows="3" placeholder="Une mission par ligne"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Compétences requises</label>
+        <textarea class="form-control" id="edit_off_competences" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Exigences</label>
+        <textarea class="form-control" id="edit_off_exigences" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Avantages</label>
+        <textarea class="form-control" id="edit_off_avantages" rows="3"></textarea>
+      </div>
+
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalEditOffre')">Annuler</button>
+      <button class="btn-modal primary" onclick="saveOffre()"><i class="bi bi-check-lg me-1"></i>Enregistrer</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,305 @@
+<div class="page" id="page-messagerie">
+    <div class="page-header">
+      <h1 class="page-title"><i class="bi bi-envelope-paper-fill"></i> Messagerie</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="tb-action-btn outline" onclick="openMsgAdmin()">
+          <i class="bi bi-envelope-plus"></i><span>Nouveau message</span>
+        </button>
+        <button class="tb-action-btn filled" onclick="openMsgAdmin()">
+          <i class="bi bi-send-fill"></i><span>Message général</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="bi bi-envelope-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgTotalStat">0</div>
+          <div class="stat-label">Total messages</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i class="bi bi-envelope-exclamation-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgUnreadStat">0</div>
+          <div class="stat-label">Non lus</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="bi bi-envelope-check-fill"></i></div>
+        <div>
+          <div class="stat-num" id="msgReadStat">0</div>
+          <div class="stat-label">Lus</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-ui">
+      <div class="filter-bar">
+        <input class="filter-input" id="msgSearch" placeholder="Nom, email, sujet…" oninput="if(this.value==='')renderMessages()">
+        <select class="filter-select" id="msgStatus">
+          <option value="">Tous les statuts</option>
+          <option value="nonlu">Non lu</option>
+          <option value="lu">Lu</option>
+        </select>
+        <select class="filter-select" id="msgOrder">
+          <option value="recent">Plus récents</option>
+          <option value="old">Plus anciens</option>
+        </select>
+        <button class="btn-filter" onclick="applyMsgFilters()">Filtrer</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table" id="messagesTable">
+          <thead>
+            <tr>
+              <th style="width:9%">État</th>
+              <th style="width:22%">Expéditeur</th>
+              <th style="width:38%">Objet</th>
+              <th style="width:16%">Date</th>
+              <th style="width:15%">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="messagesTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-wrap">
+        <div class="page-size-sel">
+          Afficher
+          <select id="pageSize" onchange="msgState.pageSize=parseInt(this.value);msgState.page=1;renderMessages()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+          </select>
+          par page — Total : <strong id="msgTotalCount">0</strong>
+        </div>
+        <div class="pager" id="msgPager"></div>
+      </div>
+    </div>
+  </div>
+
+
+
+<div class="modal-overlay" id="modalView">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h5 id="viewSubject"><i class="bi bi-envelope-open text-primary me-2"></i>Message</h5>
+      <button class="modal-close" onclick="closeModal('modalView')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+        <div><div style="font-size:.75rem;color:var(--muted);margin-bottom:2px;">DE</div><div id="viewFrom" style="font-weight:700;font-size:.9rem;"></div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);margin-bottom:2px;">EMAIL</div><div id="viewEmail" style="font-size:.87rem;"></div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);margin-bottom:2px;">DATE</div><div id="viewDate" style="font-size:.87rem;"></div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);margin-bottom:2px;">PIÈCE JOINTE</div><div id="viewAttach" style="font-size:.87rem;color:var(--muted);">Aucune</div></div>
+      </div>
+      <div style="background:#f8fafc;border-radius:8px;padding:16px;font-size:.88rem;line-height:1.7;" id="viewBody"></div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button id="btnMarkUnread" class="btn-modal secondary" onclick="markUnread()">Marquer non lu</button>
+      <button class="btn-modal primary" onclick="openReplyFromView()"><i class="bi bi-reply me-1"></i>Répondre</button>
+      <button class="btn-modal secondary" onclick="closeModal('modalView')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPLY -->
+<div class="modal-overlay" id="modalReply">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h5><i class="bi bi-reply me-2"></i>Répondre</h5>
+      <button class="modal-close" onclick="closeModal('modalReply')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div class="form-group"><label class="form-label">À</label><input id="reply_to" class="form-control" readonly></div>
+      <div class="form-group"><label class="form-label">Sujet</label><input id="reply_subject" class="form-control"></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea id="reply_body" class="form-control" rows="6"></textarea></div>
+      <div class="form-group"><label class="form-label">Pièce jointe (optionnel)</label><input type="file" class="form-control"></div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalReply')">Annuler</button>
+      <button class="btn-modal success" onclick="sendReply()"><i class="bi bi-send me-1"></i>Envoyer</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modalMsgAdmin">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-envelope-plus-fill me-2"></i>Nouveau message</h5>
+      <button class="modal-close" onclick="closeModal('modalMsgAdmin')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div style="margin-bottom:14px;">
+        <div style="font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;">Destinataire</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" onclick="setMsgAdminType('user')" id="btnMsgUser" class="btn-modal secondary" style="font-size:.8rem;padding:6px 14px;border:1.5px solid var(--primary);color:var(--primary);">
+            <i class="bi bi-person me-1"></i>Utilisateur
+          </button>
+          <button type="button" onclick="setMsgAdminType('entreprise')" id="btnMsgEnt" class="btn-modal secondary" style="font-size:.8rem;padding:6px 14px;">
+            <i class="bi bi-building me-1"></i>Entreprise
+          </button>
+          <button type="button" onclick="setMsgAdminType('all')" id="btnMsgAll" class="btn-modal secondary" style="font-size:.8rem;padding:6px 14px;">
+            <i class="bi bi-broadcast me-1"></i>Message général
+          </button>
+        </div>
+        <div id="msgAdminRecipientBlock">
+          <div class="form-group">
+            <label class="form-label">Sélectionner un destinataire</label>
+            <select class="form-control" id="msgAdminRecipient" onchange="fillMsgAdminEmail()">
+              <option value="">— Choisir —</option>
+            </select>
+          </div>
+        </div>
+        <div id="msgAdminAllBlock" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Groupe destinataire</label>
+            <select class="form-control" id="msgAdminGroup">
+              <option value="all_users">Tous les utilisateurs</option>
+              <option value="all_entreprises">Toutes les entreprises</option>
+              <option value="all">Tout le monde</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="msgAdmin_to" placeholder="email@destinataire.com" type="email"></div>
+      <div class="form-group"><label class="form-label">Sujet *</label><input class="form-control" id="msgAdmin_subject" required></div>
+      <div class="form-group"><label class="form-label">Message *</label><textarea class="form-control" id="msgAdmin_body" rows="7" required></textarea></div>
+      <div class="form-group"><label class="form-label">Pièce jointe (optionnel)</label><input type="file" class="form-control" id="msgAdmin_file" onchange="showMsgAdminFile(this)"></div>
+      <div id="msgAdminFilePreview" style="display:none;font-size:.82rem;color:var(--primary);margin-top:4px;"></div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalMsgAdmin')">Annuler</button>
+      <button class="btn-modal primary" onclick="sendMsgAdmin()"><i class="bi bi-send me-1"></i>Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP MESSAGE -->
+<div class="modal-overlay" id="modalGroup">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-send-fill me-2"></i>Message général</h5>
+      <button class="modal-close" onclick="closeModal('modalGroup')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div class="form-group"><label class="form-label">Destinataires</label>
+        <select class="form-control">
+          <option>Tous les utilisateurs</option>
+          <option>Utilisateurs actifs seulement</option>
+          <option>Recruteurs</option>
+          <option>Candidats</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Sujet</label><input class="form-control" id="grp_subject" required></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" id="grp_body" rows="6" required></textarea></div>
+      <div class="form-group"><label class="form-label">Pièce jointe (optionnel)</label><input type="file" class="form-control"></div>
+      <div style="background:#fef3c7;border-radius:8px;padding:10px 14px;font-size:.81rem;color:#92400e;">
+        <i class="bi bi-info-circle me-1"></i>Ce message sera envoyé à tous les utilisateurs de la liste sélectionnée.
+      </div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalGroup')">Annuler</button>
+      <button class="btn-modal primary" onclick="sendGroup()"><i class="bi bi-send me-1"></i>Envoyer à tous</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- PRIVATE MESSAGE -->
+<div class="modal-overlay" id="modalPrivate">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-envelope-plus me-2"></i>Message individuel</h5>
+      <button class="modal-close" onclick="closeModal('modalPrivate')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group"><label class="form-label">Nom du destinataire</label><input class="form-control" id="priv_name" required></div>
+        <div class="form-group"><label class="form-label">Email du destinataire</label><input class="form-control" id="priv_email" type="email" required></div>
+      </div>
+      <div class="form-group"><label class="form-label">Sujet</label><input class="form-control" id="priv_subject" required></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" id="priv_body" rows="6" required></textarea></div>
+      <div class="form-group"><label class="form-label">Pièce jointe (optionnel)</label><input type="file" class="form-control" id="priv_file" onchange="showPrivFile(this)"></div>
+      <div id="privFilePreview" style="display:none;font-size:.82rem;color:var(--primary);margin-top:4px;"></div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalPrivate')">Annuler</button>
+      <button class="btn-modal primary" onclick="sendPrivate()"><i class="bi bi-send me-1"></i>Envoyer</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modalReplyCand">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <h5><i class="bi bi-reply-fill me-2"></i>Répondre au candidat</h5>
+      <button class="modal-close" onclick="closeModal('modalReplyCand')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-wrap">
+      <div style="background:#f0f4ff;border-radius:10px;padding:14px 16px;margin-bottom:16px;border-left:4px solid var(--primary);">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:4px;">CANDIDAT</div>
+        <div style="font-weight:700;font-size:.95rem;" id="rcand_name"></div>
+        <div style="font-size:.83rem;color:var(--muted);" id="rcand_info"></div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:6px;">POSTULATION</div>
+        <div style="font-weight:600;font-size:.88rem;" id="rcand_poste"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Statut de la candidature</label>
+        <select class="form-control" id="rcand_status">
+          <option value="nouvelle">Nouvelle</option>
+          <option value="analyse">En analyse</option>
+          <option value="preselection">Présélectionnée</option>
+          <option value="retenue">Retenue ✓</option>
+          <option value="rejetee">Refusée ✗</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">À (email)</label>
+        <input class="form-control" id="rcand_to" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sujet</label>
+        <input class="form-control" id="rcand_subject">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-control" id="rcand_body" rows="6"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn-filter" style="background:#10b981;border-radius:8px;padding:8px 14px;font-size:.82rem;" onclick="applyTemplate('accept')"><i class="bi bi-check me-1"></i>Modèle acceptation</button>
+        <button type="button" class="btn-filter" style="background:#ef4444;border-radius:8px;padding:8px 14px;font-size:.82rem;" onclick="applyTemplate('reject')"><i class="bi bi-x me-1"></i>Modèle refus</button>
+        <button type="button" class="btn-filter" style="background:#6366f1;border-radius:8px;padding:8px 14px;font-size:.82rem;" onclick="applyTemplate('interview')"><i class="bi bi-calendar me-1"></i>Modèle entretien</button>
+        <button type="button" class="btn-filter" style="background:#f59e0b;border-radius:8px;padding:8px 14px;font-size:.82rem;" onclick="applyTemplate('info')"><i class="bi bi-info-circle me-1"></i>Modèle infos</button>
+      </div>
+    </div>
+    <div class="modal-footer-wrap">
+      <button class="btn-modal secondary" onclick="closeModal('modalReplyCand')">Annuler</button>
+      <button class="btn-modal success" onclick="sendCandReply()"><i class="bi bi-send me-1"></i>Envoyer la réponse</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="modal-overlay" id="modalNotifications">
+  <div class="modal-box" style="max-width:480px;margin-left:auto;margin-right:24px;margin-top:70px;align-self:flex-start;">
+    <div class="modal-head">
+      <h5><i class="bi bi-bell-fill me-2" style="color:var(--primary)"></i>Notifications</h5>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-modal secondary" style="padding:5px 12px;font-size:.76rem;" onclick="markAllRead()">Tout marquer lu</button>
+        <button class="modal-close" onclick="closeModal('modalNotifications')"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div id="notifList" style="max-height:420px;overflow-y:auto;">
+    </div>
+    <div class="modal-footer-wrap" style="justify-content:center;">
+      <button class="btn-modal secondary" onclick="clearNotifications()"><i class="bi bi-trash me-1"></i>Vider tout</button>
+    </div>
+  </div>
+</div>

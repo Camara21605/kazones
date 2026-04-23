@@ -1,0 +1,86 @@
+ <div class="page" id="page-parametres">
+      <div class="page-header">
+        <h1 class="page-title"><i class="bi bi-gear-fill"></i> Paramètres</h1>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+
+       <!-- Card 1 : Informations du site -->
+      <div class="card-ui">
+        <div class="card-title" style="margin-bottom:16px">Informations du site</div>
+        
+        <div class="form-group">
+          <label class="form-label">Nom du site</label>
+          <input class="form-control" name="site_name" value="{{ parametres.site_name }}">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Email de contact</label>
+          <input class="form-control" name="contact_email" value="{{ parametres.contact_email }}" type="email">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input class="form-control" name="param_phone" value="{{ parametres.telephone|default:'' }}">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Adresse</label>
+          <textarea class="form-control" name="adresse" rows="2">{{ parametres.adresse }}</textarea>
+        </div>
+        
+        <button class="btn-modal primary" onclick="saveParamSite()">Enregistrer</button>
+      </div>
+
+        <!-- Card 2 : Sécurité -->
+        <div class="card-ui">
+          <div class="card-title" style="margin-bottom:16px">Sécurité</div>
+          <!-- ✅ Ajout de name= sur chaque champ -->
+          <div class="form-group"><label class="form-label">Mot de passe actuel</label>
+            <input class="form-control" name="old_pwd" type="password">
+          </div>
+          <div class="form-group"><label class="form-label">Nouveau mot de passe</label>
+            <input class="form-control" name="new_pwd" type="password">
+          </div>
+          <div class="form-group"><label class="form-label">Confirmer</label>
+            <input class="form-control" name="confirm_pwd" type="password">
+          </div>
+          <!-- ✅ Appelle saveParamPassword() au lieu de showToast() -->
+          <button class="btn-modal primary" onclick="saveParamPassword()">Mettre à jour</button>
+        </div>
+
+        <!-- Card 3 : Notifications -->
+        <div class="card-ui">
+          <div class="card-title" style="margin-bottom:16px">Notifications</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <!-- ✅ Ajout de name= sur chaque checkbox, et état depuis Django -->
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+              <input type="checkbox" name="notif_messages"
+                {% if parametres.notif_messages %}checked{% endif %}
+                style="accent-color:var(--primary);width:16px;height:16px;">
+              Nouveaux messages
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+              <input type="checkbox" name="notif_inscriptions"
+                {% if parametres.notif_inscriptions %}checked{% endif %}
+                style="accent-color:var(--primary);width:16px;height:16px;">
+              Nouvelles inscriptions
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+              <input type="checkbox" name="notif_securite"
+                {% if parametres.notif_securite %}checked{% endif %}
+                style="accent-color:var(--primary);width:16px;height:16px;">
+              Alertes de sécurité
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.87rem;">
+              <input type="checkbox" name="notif_rapports"
+                {% if parametres.notif_rapports %}checked{% endif %}
+                style="accent-color:var(--primary);width:16px;height:16px;">
+              Rapports hebdomadaires
+            </label>
+          </div>
+          <!-- ✅ Appelle saveParamNotifs() au lieu de showToast() -->
+          <button class="btn-modal primary" style="margin-top:16px;" onclick="saveParamNotifs()">Sauvegarder</button>
+        </div>
+
+      </div>
+    </div>

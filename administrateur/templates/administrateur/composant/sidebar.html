@@ -1,4 +1,3 @@
-<!-- ══════ SIDEBAR ══════ -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-scroll">
     <div class="sidebar-section">Navigation</div>
@@ -19,14 +18,28 @@
           <i class="bi bi-mortarboard-fill"></i><span>Formations</span>
         </button>
       </li>
-      <li class="nav-item">
-        <button class="nav-link" data-page="actualites">
-          <i class="bi bi-newspaper"></i><span>Actualités</span>
-        </button>
-      </li>
+      
       <li class="nav-item">
         <button class="nav-link" data-page="utilisateurs">
           <i class="bi bi-people-fill"></i><span>Utilisateurs</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="entreprises">
+          <i class="bi bi-building"></i><span>Entreprises</span>
+          <span class="nav-badge" id="badgeEntreprises" style="display:none">0</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="candidatures-offres">
+          <i class="bi bi-briefcase-fill"></i><span>Candidatures offres</span>
+          <span class="nav-badge" id="badgeCandOffres">0</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-page="candidatures-formations">
+          <i class="bi bi-mortarboard-fill"></i><span>Candidatures formations</span>
+          <span class="nav-badge" id="badgeCandFormations">0</span>
         </button>
       </li>
       <li class="nav-item">
@@ -48,11 +61,12 @@
   </div>
   <div class="sidebar-footer">
     <div class="user-card" onclick="openModal('modalProfile')">
-      <div class="user-avatar">AD</div>
+      <div class="user-avatar">{{ admin_info.initials }}</div>
       <div class="user-info">
-        <div class="name">Admin K-OZONE</div>
+        <div class="name">{{ admin_info.fname }} {{ admin_info.lname }}</div>
         <div class="role">Super administrateur</div>
       </div>
     </div>
   </div>
 </aside>
+
